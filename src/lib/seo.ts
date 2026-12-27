@@ -10,8 +10,8 @@ export interface PageMetadataInput {
 
 /**
  * Generates consistent, unique Metadata per public route.
- * Canonical and Open Graph URLs are emitted only when NEXT_PUBLIC_SITE_URL is set,
- * preventing accidental `localhost` canonicals in production builds.
+ * Canonical and Open Graph URLs use the configured site URL or Vercel's
+ * production hostname. Preview deployment URLs are never used as a fallback.
  */
 export function buildPageMetadata({
   title,

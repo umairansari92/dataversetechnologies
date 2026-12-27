@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Vercel deployment (2026-12-28)
+
+- Select the Next.js framework and its `.next` build directory in `vercel.json`. The previous deployment expected a static `public` directory after compilation.
+- Use Vercel's project production domain for canonical, social, sitemap and robots URLs when `NEXT_PUBLIC_SITE_URL` is unset.
+
 ### Phase 5 — Complete Public Company Website (Implemented Locally)
 
 - Implemented `/about`, `/founder`, `/services`, 6 individual `/services/[serviceSlug]` pages, `/industries`, `/portfolio`, `/process`, `/insights`, `/contact`, `/privacy-policy`, and `/terms`.

@@ -1,10 +1,14 @@
 # Release Notes
 
-No public production releases of the new Next.js platform have been deployed yet.
+## Phase 5 deployment configuration (2026-12-28)
+
+The Vercel build for `0965928` finished compilation and then failed while looking for a static `public` directory. The repository now selects the Next.js framework and `.next` output. Vercel supplies the canonical production hostname unless an explicit site URL is configured.
+
+For each release, check the deployment status, the homepage, a service detail page, contact, robots and the sitemap. The previous production deployment remains the rollback target. No data migration is required.
 
 ## Pre-Release Milestones
 
-### Phase 5 — Complete Public Website (Implemented Locally, Pending Commit)
+### Phase 5 — Complete Public Website (Implemented)
 
 - Implemented 16 new public routes: `/about`, `/founder`, `/services`, 6 individual `/services/[serviceSlug]` pages, `/industries`, `/portfolio`, `/process`, `/insights`, `/contact`, `/privacy-policy`, and `/terms`.
 - Added centralized CMS-ready content structures (`src/lib/public-content.ts`) and consistent SEO metadata builder (`src/lib/seo.ts`).

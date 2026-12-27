@@ -53,7 +53,10 @@ export interface ProcessStep {
   description: string;
 }
 
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const vercelProductionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+const configuredSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  (vercelProductionHost ? `https://${vercelProductionHost}` : undefined);
 
 function resolveConfiguredSiteUrl(): string | undefined {
   if (!configuredSiteUrl) {

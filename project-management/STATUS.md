@@ -1,7 +1,7 @@
 # Project Status — DataVerse Technologies
 
 **Current Phase:** Phase 5 — Complete Public Company Website (Implemented & QA Verified; awaiting owner review)  
-**Last Updated:** 2026-12-27
+**Last Updated:** 2026-12-28
 
 ## Phase Summary
 
@@ -21,6 +21,7 @@
 - Per-page SEO metadata builder (`src/lib/seo.ts`), dynamic `sitemap.ts`, `robots.ts`
 - Reusable components: `PageHero`, `CaseStudyCard`, `SiteHeader`, `MobileNavigation`, `SiteFooter`, `SectionHeading`, `Button`, `Container`, `Skeleton`
 - HTTP security headers in `next.config.ts`
+- Vercel Next.js deployment preset in `vercel.json`. The production hostname is the default site URL when `NEXT_PUBLIC_SITE_URL` is unset on Vercel.
 
 ## Not Yet Implemented
 
