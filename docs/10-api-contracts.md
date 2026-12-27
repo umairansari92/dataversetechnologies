@@ -1,7 +1,9 @@
 # 10 — API Contracts (Design Only)
 
 ## Purpose
-Defines planned Next.js Route Handler endpoints, conventions, and response shapes. **No API endpoints are implemented yet.**
+Defines planned Next.js Route Handler endpoints (`route.ts`), conventions, and response shapes. **No API endpoints are implemented yet.**
+
+> **Boundary rule (`ADR-005`):** Server Components should call `src/server/services/*` directly for internal reads instead of fetching these routes over HTTP. Use Route Handlers as the explicit API boundary for browser requests (forms, filters, admin mutations) and external integrations.
 
 ## Standard Response Envelope
 ```json

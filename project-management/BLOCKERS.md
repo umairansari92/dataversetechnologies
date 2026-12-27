@@ -9,5 +9,6 @@ No hard technical blockers prevent Phase 2 completion. The following owner decis
 | PEN-003 | Curated list of verified existing projects to publish (*CVify Pro*, *Edu Liaquatabad*, *LifeSync Hub*, *Nikhaar*, etc.) | Portfolio & Case Study accuracy | Phase 5 |
 | PEN-004 | Whether to retain legacy integrations (GA4 `G-0K5EEQB813`, Tawk.to, HubSpot) | Privacy policy, performance, script strategy | Phase 4 / 6 |
 | PEN-005 | Official public business email, phone/WhatsApp, and social links | Header/footer/contact/legal pages | Phase 4 / 6 |
-| PEN-006 | Blog URL slug (`/insights` vs. `/blog`) and email notification provider | Routing & contact notifications | Phase 5 / 6 |
-| ADR-101 | Confirm Next.js Route Handlers (recommended) vs. separate Express.js server | Backend & deployment architecture | Phase 3 |
+| PEN-006 | URL slugs (`/insights` vs. `/blog`, `/portfolio` vs. `/projects`) and email notification provider | Routing & contact notifications | Phase 5 / 6 |
+
+*(Resolved: `ADR-005` confirms single Next.js App Router full-stack application with separated frontend/backend folders and server-only modules.)*

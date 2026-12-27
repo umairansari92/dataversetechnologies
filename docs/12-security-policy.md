@@ -33,7 +33,8 @@ Every byte of an uploaded file must pass applicable inspection before trusted us
 - Never use vague marketing claims like "military-grade encryption" — specify exact vetted controls: **TLS 1.2+/1.3** in transit, **MongoDB Atlas / Cloudinary** encryption at rest (verify shared responsibility), **Argon2id** password hashing, **CSPRNG** session/reset tokens, platform-managed key storage, documented key rotation, and zero custom crypto algorithms.
 - Configure baseline response headers in `next.config.ts` / `proxy.ts` (pending Phase 3/4): `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `frame-ancestors 'none'` / `X-Frame-Options: DENY`.
 
-## Secret Management
+## Secret Management & Server-Only Boundary
+- Database access, credentials, auth, authorization, and sensitive business logic must live strictly inside `src/server/` and be guarded against Client Component imports (`server-only` module boundary once Phase 7 starts).
 - Store local secrets in `.env.local` (never committed).
 - Maintain placeholder keys only in `.env.example`.
 - Store preview and production secrets in Vercel Environment Variables.

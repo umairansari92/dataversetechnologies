@@ -10,11 +10,11 @@ Tracks **confirmed**, **recommended**, **pending**, and **rejected** decisions s
 | ADR-002 | Brand identity & design tokens | Midnight `#0B1220`, Navy `#14233D`, Primary Blue `#2563EB`, Sky Blue `#38BDF8`, White `#F8FAFC`, Slate `#94A3B8`; `Manrope` + `Inter`. |
 | ADR-003 | Service structure = 3 divisions / 6 core services | Web Development, AI Solutions, Business Automation. No standalone Data Analytics or native mobile apps as core services. |
 | ADR-004 | Preserve `legacy/` non-destructively | Moved out of root `pages/` to unblock Next.js build while keeping all original files intact. |
+| ADR-005 | **Single Next.js App Router Full-Stack Application** *(promoted from ADR-101, 2026-12-27)* | Public site, private admin dashboard, API Route Handlers (`route.ts`), auth, authz, validation, and server-side business logic live in one repo/deployment with strict folder & server/client module boundaries. Do **not** introduce Express.js or a separate backend without documented architectural justification and owner approval. |
 
 ## 2. Recommended Decisions (Not Yet Finalized)
 | ID | Recommendation | Rationale / Trigger to Revisit |
 |---|---|---|
-| ADR-101 | **Next.js Route Handlers** instead of a separate Express.js backend | Single repo, single Vercel deployment, shared types/validation. Revisit only if persistent WebSockets or heavy background workers are required. |
 | ADR-102 | **MongoDB Atlas** as database + **Cloudinary** for media | Fits dynamic CMS/portfolio/CRM requirements with serverless hosting. |
 | ADR-103 | **Zod** for runtime validation | Strong TypeScript inference and consistent API/form validation. |
 | ADR-104 | **Database-backed opaque HTTP-only cookie sessions** over default JWT | Instant server-side revocation for private admin security. |
@@ -27,7 +27,7 @@ Tracks **confirmed**, **recommended**, **pending**, and **rejected** decisions s
 | PEN-003 | Which existing projects to curate and publish (verify *CVify Pro*, *Edu Liaquatabad*, *LifeSync Hub*, *Nikhaar*, etc.) | Phase 5 |
 | PEN-004 | Which legacy third-party integrations to keep (GA4 `G-0K5EEQB813`, Tawk.to, HubSpot) | Phase 4 / 6 |
 | PEN-005 | Official public business contact details (email, phone/WhatsApp, social links) | Phase 4 / 6 |
-| PEN-006 | Blog URL path (`/insights` vs. `/blog`) and email notification provider | Phase 5 / 6 |
+| PEN-006 | URL slugs: `/insights` vs. `/blog`, `/portfolio` vs. `/projects`, and email notification provider | Phase 5 / 6 |
 
 ## 4. Rejected Alternatives
 | Alternative | Reason Rejected |

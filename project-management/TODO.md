@@ -8,7 +8,7 @@ Only genuine, pending tasks are listed here. Planned features are **not** marked
 - [ ] Resolve pending decisions (`PEN-001` through `PEN-006`) in [../docs/24-decisions-log.md](../docs/24-decisions-log.md).
 
 ## Upcoming Phases
-- [ ] **Phase 3:** Confirm final backend choice (Next.js Route Handlers vs. Express), DB schema, API contracts, domain, and HTTP security header policy (`KI-06`).
+- [ ] **Phase 3:** Confirm remaining decisions (`PEN-001`–`PEN-006`, `ADR-102`–`ADR-104`), final DB schema, API contracts, and HTTP security header policy (`KI-06`). *(`ADR-005` single Next.js full-stack architecture confirmed.)*
 - [ ] **Phase 4:** Build layout shell, design system components, security headers in `next.config.ts`, and approved homepage.
 - [ ] **Phase 5:** Build About, Founder, Services (6 pages), Industries, Process, Portfolio, and verified Case Studies.
 - [ ] **Phase 6:** Build validated Contact and Get a Quote flows with spam protection and rate limiting.

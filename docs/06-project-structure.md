@@ -39,24 +39,47 @@ DataVerseTechnologies/
 └── tsconfig.json
 ```
 
-## Planned Future Additions (Not Yet Created)
+## Planned Future Additions (Confirmed Architecture — Not Yet Created)
+Route groups `(public)` and `(admin)` organize files logically without appearing in URLs.
+
 ```text
 src/
 ├── app/
-│   ├── (public)/            # Grouped public website routes
+│   ├── (public)/            # Public website routes (Server Components by default)
+│   │   ├── about/
+│   │   ├── services/
+│   │   ├── portfolio/       # Confirm final slug: /portfolio vs /projects
+│   │   ├── contact/
+│   │   └── insights/        # Confirm final slug: /insights vs /blog (PEN-006)
 │   ├── (admin)/admin/       # Private noindex admin dashboard routes
-│   └── api/                 # Next.js Route Handlers (public + /api/admin/**)
+│   │   ├── dashboard/
+│   │   ├── projects/
+│   │   ├── inquiries/
+│   │   └── settings/
+│   └── api/                 # Explicit Route Handler API boundary (route.ts)
+│       ├── contact/route.ts
+│       ├── projects/route.ts
+│       └── auth/route.ts
 ├── components/
+│   ├── ui/                  # Reusable base primitives
 │   ├── layout/              # Header, Footer, Navigation
-│   ├── sections/            # Reusable marketing sections
-│   ├── forms/               # Contact & Quote forms
+│   ├── public/              # Public marketing sections
 │   └── admin/               # Admin tables, editors, media picker
-├── server/                  # Server-only modules (never imported in client code)
-│   ├── db/                  # MongoDB connection & models
-│   ├── auth/                # Session & RBAC helpers
-│   ├── services/            # Domain logic (projects, inquiries, blog, media)
-│   └── validation/          # Zod schemas
-└── lib/                     # Pure shared helpers & SEO metadata builders
+├── features/                # Co-located domain UI & helpers
+│   ├── projects/
+│   ├── services/
+│   ├── inquiries/
+│   └── authentication/
+├── server/                  # Strictly server-only (never imported in Client Components)
+│   ├── database/            # MongoDB Atlas connection & models
+│   ├── authentication/      # Session management & password hashing
+│   ├── authorization/       # RBAC & permission guards
+│   ├── validation/          # Zod schemas (shared contract source)
+│   ├── security/            # Rate limiting, CSRF, header & upload helpers
+│   └── services/            # Domain business logic
+├── lib/                     # Pure shared helpers & SEO metadata builders
+├── hooks/                   # Client-side React hooks
+└── types/                   # Shared TypeScript types
 ```
 
-Keep route groups clean and only create folders when their corresponding phase begins.
+Keep route groups clean and create folders only when their corresponding phase begins. Do not import anything from `src/server/` into Client Components.

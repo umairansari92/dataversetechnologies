@@ -12,34 +12,39 @@ Keep the platform simple, single-repo, strongly typed, and maintainable. Introdu
 | Frontend & SSR | Next.js `16.5.3` (App Router) + React `19.3.1` | Installed |
 | Language | TypeScript `6.0.3` (strict) | Installed |
 | Styling | Tailwind CSS `4.3.5` | Installed |
-| Backend API | Next.js Route Handlers (`src/app/api/**`) | **Recommended** (vs. separate Express.js server) |
-| Database | MongoDB Atlas | **Proposed** (pending Phase 3 approval) |
+| Backend API | Next.js Route Handlers (`src/app/api/**/route.ts`) | **Confirmed (`ADR-005`)** — single full-stack app initially |
+| Database | MongoDB Atlas | **Proposed** (pending approval/setup) |
 | Validation | Zod | **Proposed** (not yet installed) |
 | Media storage | Cloudinary | **Proposed** (not yet installed) |
 | Auth | HTTP-only cookie sessions + server-side RBAC | **Proposed** (not yet implemented) |
 | Hosting | Vercel | **Planned** |
+
+## Confirmed Architecture Rules (`ADR-005`)
+- **One repository, one Next.js App Router application, one deployment initially** — strict logical separation via folders and server/client boundaries.
+- **Server Components by default:** Use Client Components (`"use client"`) only when browser interactivity, event handlers, browser APIs, or client state is required.
+- **Direct server-side reads in Server Components:** Call `src/server/services/**` directly rather than making unnecessary internal HTTP calls to `/api/**`.
+- **Route Handlers as the explicit API boundary:** Use `route.ts` for browser mutations/requests (forms, admin actions) and external integrations.
+- **Strict server-only isolation:** Database access, credentials, auth, authorization, and sensitive business logic live exclusively in `src/server/` (guarded with `server-only` when Phase 7 starts) and must never be imported into Client Components.
+- **When to split into a separate backend:** Only consider Express/NestJS or dedicated services later if a genuine independent mobile API, heavy long-running background worker, or independent scaling need arises — with documented ADR justification and owner approval.
 
 ## High-Level Diagram
 ```text
 Browser (International Visitors / Admin)
         │
         ▼
-Next.js 16 App Router on Vercel
-  ├── Public Routes (SSG / ISR / SSR)  ──► Optimized SEO HTML + Metadata
-  ├── Admin Routes (/admin/**, noindex) ─► Server-side Auth & RBAC Check
-  └── Route Handlers (/api/**)
-        ├── Validation (Zod)
-        ├── Rate Limiting / CSRF checks
-        └── Server Services (src/server/**)
-              ├── MongoDB Atlas (content, portfolio, CRM, audit logs)
-              ├── Cloudinary (media uploads & transformations)
-              └── Email Provider (inquiry alerts — provider TBD)
+Next.js 16 App Router (One Repo / One Deployment)
+  ├── (public)/  Server Components by default  ──► Direct calls to src/server/services/
+  ├── (admin)/   Private noindex routes        ──► Server-side Auth & RBAC check
+  └── api/       Route Handlers (route.ts)     ──► Explicit boundary for browser/external calls
+        │
+        ▼
+src/server/ (Strictly Server-Only)
+  ├── validation/      (Zod — independent of frontend UX validation)
+  ├── security/        (Rate limiting, CSRF/Origin checks, upload inspection)
+  ├── authentication/  (Opaque DB-backed HTTP-only cookie sessions)
+  ├── authorization/   (Deny-by-default RBAC & scoped access)
+  ├── services/        (Domain business logic)
+  └── database/        (MongoDB Atlas — private server connection only)
 ```
 
-## Why Next.js Route Handlers First (Instead of Express.js)?
-- Single repository, single Vercel deployment, zero CORS complexity between frontend and API.
-- Shared TypeScript types and validation schemas across forms and endpoints.
-- Sufficient for CRUD, CMS, CRM, auth, and webhook/email integrations.
-- A separate Express.js service should only be introduced later if persistent WebSockets, heavy background workers, or independent scaling become real requirements.
-
-See [24-decisions-log.md](./24-decisions-log.md) (ADR-002) — this remains a recommendation until Phase 3 sign-off.
+See [24-decisions-log.md](./24-decisions-log.md) (`ADR-005`).

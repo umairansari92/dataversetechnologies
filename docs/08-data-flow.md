@@ -3,10 +3,12 @@
 ## Purpose
 Documents how data moves through the planned public website, inquiry pipeline, and private admin CMS. *(Target design — not yet implemented.)*
 
-## 1. Public Content Read Flow
+## 1. Public Content Read Flow (Direct Server-Side Access)
 ```text
-Visitor requests /projects or /projects/[slug]
-  → Next.js Server Component reads published records only (status === "published")
+Visitor requests /services, /portfolio (or /projects), or /[slug]
+  → Next.js Server Component calls src/server/services/* directly
+    (no unnecessary internal HTTP fetch to /api/*)
+  → Query enforces status === "published"
   → Generates dynamic SEO metadata & JSON-LD
   → Renders HTML on server (SSG/ISR with cache revalidation on admin publish/update)
   → Delivers fast, crawlable response
