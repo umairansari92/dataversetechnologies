@@ -41,6 +41,22 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/founder"
+                  className="text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  Founder
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -52,7 +68,7 @@ export function SiteFooter() {
               {serviceDivisions.map((division) => (
                 <li key={division.id}>
                   <Link
-                    href={`#division-${division.id}`}
+                    href={`/services#division-${division.id}`}
                     className="text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
                   >
                     {division.title}
@@ -117,9 +133,20 @@ export function SiteFooter() {
           <p>
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
-          <p>
-            Privacy Policy and Terms &amp; Conditions pages scheduled before launch.
-          </p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-brand-white focus-visible:ring-brand-sky rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className="hover:text-brand-white focus-visible:ring-brand-sky rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              Terms &amp; Conditions
+            </Link>
+          </div>
         </div>
       </Container>
     </footer>

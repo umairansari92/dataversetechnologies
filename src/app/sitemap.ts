@@ -1,17 +1,41 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { coreServices, siteConfig } from "@/lib/site-config";
+
+const staticPublicRoutes = [
+  "",
+  "/about",
+  "/founder",
+  "/services",
+  "/industries",
+  "/portfolio",
+  "/process",
+  "/insights",
+  "/contact",
+  "/privacy-policy",
+  "/terms",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteConfig.configuredUrl) {
     return [];
   }
 
-  return [
-    {
-      url: siteConfig.configuredUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-  ];
+  const baseUrl = siteConfig.configuredUrl;
+  const lastModified = new Date();
+
+  const staticEntries: MetadataRoute.Sitemap = staticPublicRoutes.map((routePath) => ({
+    url: `${baseUrl}${routePath}`,
+    lastModified,
+    changeFrequency: routePath === "" ? "weekly" : "monthly",
+    priority: routePath === "" ? 1 : routePath === "/services" ? 0.9 : 0.8,
+  }));
+
+  const serviceEntries: MetadataRoute.Sitemap = coreServices.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  return [...staticEntries, ...serviceEntries];
 }

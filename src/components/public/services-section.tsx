@@ -27,10 +27,10 @@ export function ServicesSection() {
             tone="light"
           />
           <Link
-            href="#contact"
+            href="/services"
             className="text-brand-blue hover:text-brand-blue-hover focus-visible:ring-brand-blue inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
-            <span>Discuss the right fit</span>
+            <span>Explore all services</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -80,7 +80,12 @@ export function ServicesSection() {
                             {service.number}
                           </span>
                           <h4 className="font-display text-ink-primary text-lg leading-snug font-semibold">
-                            {service.title}
+                            <Link
+                              href={`/services/${service.slug}`}
+                              className="hover:text-brand-blue focus-visible:ring-brand-blue rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                            >
+                              {service.title}
+                            </Link>
                           </h4>
                           <p className="text-ink-secondary text-sm leading-relaxed">
                             {service.summary}

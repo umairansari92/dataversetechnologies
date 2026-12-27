@@ -1,37 +1,35 @@
 # Project Status — DataVerse Technologies
 
-**Current Phase:** Phase 4 — Design System & Public Website Shell (Implemented locally; pending browser visual check & Phase 3 remaining approvals)  
+**Current Phase:** Phase 5 — Complete Public Company Website (Implemented & QA Verified; awaiting owner review)  
 **Last Updated:** 2026-12-27
 
 ## Phase Summary
 
-| Phase                                           | Status                                     | Notes                                                                                                                                       |
-| ----------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase 1 — Repository Audit & Initial Foundation | Completed locally                          | Next.js 16.5.3, React 19.3.1, TS 6.0.3, Tailwind v4, ESLint, Prettier, `legacy/` preserved                                                  |
-| Phase 2 — Documentation & AI Governance         | Completed                                  | Root governance, `.agents/`, `docs/00`–`33`, `project-management/`, `.github/`                                                              |
-| Phase 3 — Architecture Review & Approval        | Partial (`ADR-005` confirmed)              | Single Next.js full-stack app confirmed; `PEN-001`–`006` & `ADR-102`–`104` still pending                                                    |
-| Phase 4 — Design System & Public Website Shell  | Implemented (pending browser visual check) | Brand tokens, `SiteHeader`, `MobileNavigation`, `SiteFooter`, 7 homepage sections, `not-found.tsx`, security headers, legacy loader retired |
-| Phases 5–12                                     | Not Started                                | Public subpages, contact/quote forms, MongoDB Atlas, admin auth, CMS, CRM                                                                   |
+| Phase                                           | Status                                              | Notes                                                                                                                                                                                                                                |
+| ----------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Phase 1 — Repository Audit & Initial Foundation | Completed                                           | Next.js 16.5.3, React 19.3.1, TS 6.0.3, Tailwind v4, ESLint, Prettier, `legacy/` preserved                                                                                                                                           |
+| Phase 2 — Documentation & AI Governance         | Completed                                           | Root governance, `.agents/`, `docs/00`–`33`, `project-management/`, `.github/`                                                                                                                                                       |
+| Phase 3 — Architecture Review & Approval        | Partial (`ADR-005`, `ADR-006` confirmed)            | Single Next.js full-stack app & public route slugs confirmed; `PEN-001`–`006` & `ADR-102`–`104` pending                                                                                                                              |
+| Phase 4 — Design System & Public Website Shell  | Completed & Approved                                | Brand tokens, `SiteHeader`, `MobileNavigation`, `SiteFooter`, 7-section homepage, `not-found.tsx`, HTTP security headers                                                                                                             |
+| Phase 5 — Complete Public Website               | Implemented & QA Verified (awaiting owner approval) | All 16 new public routes (`/about`, `/founder`, `/services`, 6 service detail pages, `/industries`, `/portfolio`, `/process`, `/insights`, `/contact`, `/privacy-policy`, `/terms`), updated `sitemap.ts`, headless Chrome QA passed |
+| Phases 6–12                                     | Not Started                                         | Interactive inquiry API/form, MongoDB Atlas, admin auth, CMS, CRM, hardening                                                                                                                                                         |
 
 ## Implemented
 
-- Next.js 16 App Router `(public)` route group, `layout.tsx` (skip link, `Manrope`/`Inter` fonts, conditional `NEXT_PUBLIC_SITE_URL` metadata), `not-found.tsx`, `robots.ts`, `sitemap.ts`
-- HTTP security headers in `next.config.ts` (`CSP`, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `poweredByHeader: false`)
-- Brand & neutral design tokens + reduced-motion support in `src/app/globals.css`
-- UI primitives: `Container`, `Button` / `getButtonClassName`, `SectionHeading`, `Skeleton`
-- Public layout & homepage sections: `BrandMark`, `SiteHeader`, `MobileNavigation`, `SiteFooter`, `HeroSection`, `CompanyIntroSection`, `ServicesSection` (3 divisions / 6 services), `IndustriesSection`, `ProcessSection`, `PortfolioPreviewSection`, `ContactCtaSection`
-- Complete documentation & AI governance system
+- Full public website across **17 public routes** (`/` + 16 Phase 5 routes)
+- Centralized CMS-ready content layer in `src/lib/public-content.ts` & `src/lib/site-config.ts`
+- Per-page SEO metadata builder (`src/lib/seo.ts`), dynamic `sitemap.ts`, `robots.ts`
+- Reusable components: `PageHero`, `CaseStudyCard`, `SiteHeader`, `MobileNavigation`, `SiteFooter`, `SectionHeading`, `Button`, `Container`, `Skeleton`
+- HTTP security headers in `next.config.ts`
 
 ## Not Yet Implemented
 
-- Individual public pages (`/about`, `/founder`, `/services/*`, `/industries`, `/projects/*`, `/process`, `/contact`, `/quote`, `/insights`, `/privacy`, `/terms`)
-- Interactive Contact & Quote forms + `/api/inquiries` Route Handler
-- MongoDB Atlas connection, schemas, and `src/server/` services
-- Admin authentication, RBAC, CMS dashboard, Media library, CRM pipeline, activity logs
-- Cloudinary & email integrations
-- Automated unit/integration/E2E test suites
+- Interactive Contact / Get a Quote form submission & `/api/inquiries` Route Handler (Phase 6)
+- MongoDB Atlas connection, schemas, and `src/server/` services (Phase 7)
+- Admin authentication, RBAC, CMS dashboard, Media library, CRM pipeline, activity logs (Phases 8–10)
+- Verified case-study entries in `/portfolio` and articles in `/insights` (pending `PEN-003` & editorial content)
+- Legal/business sign-off on `/privacy-policy`, `/terms`, and provisional contact details (`PEN-005`)
 
 ## Next Action
 
-1. Review the Phase 4 homepage in a local browser (`npm run dev` → `http://localhost:3000`).
-2. Confirm remaining decisions in [BLOCKERS.md](./BLOCKERS.md) (`PEN-001`–`006`, `ADR-102`–`104`) before starting Phase 5.
+Review Phase 5 public pages and confirm remaining `PEN-*` / `ADR-102`–`104` items in [BLOCKERS.md](./BLOCKERS.md) before starting Phase 6 / Phase 7.

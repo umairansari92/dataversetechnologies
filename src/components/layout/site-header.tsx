@@ -28,7 +28,7 @@ export function SiteHeader() {
 
         <div className="hidden lg:block">
           <Link
-            href="#contact"
+            href="/contact"
             className={getButtonClassName({ variant: "primary", size: "sm" })}
           >
             Discuss Your Project
@@ -38,7 +38,7 @@ export function SiteHeader() {
         <MobileNavigation
           links={primaryNavigationLinks}
           ctaLabel="Discuss Your Project"
-          ctaHref="#contact"
+          ctaHref="/contact"
         />
       </Container>
     </header>

@@ -9,7 +9,9 @@ import { ServicesSection } from "@/components/public/services-section";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — ${siteConfig.positioning}`,
+  title: {
+    absolute: `${siteConfig.name} — ${siteConfig.positioning}`,
+  },
   description: siteConfig.description,
 };
 

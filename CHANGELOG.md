@@ -6,7 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-### Phase 4 — Design System & Public Website Shell (Implemented Locally)
+### Phase 5 — Complete Public Company Website (Implemented Locally)
+
+- Implemented `/about`, `/founder`, `/services`, 6 individual `/services/[serviceSlug]` pages, `/industries`, `/portfolio`, `/process`, `/insights`, `/contact`, `/privacy-policy`, and `/terms`.
+- Added `src/lib/public-content.ts` (CMS-ready content layer with zero fabricated projects, articles, or credentials) and `src/lib/seo.ts` (`buildPageMetadata`).
+- Added `PageHero` and `CaseStudyCard` reusable components; updated `SiteHeader`, `SiteFooter`, `ServicesSection`, `PortfolioPreviewSection`, and `src/app/sitemap.ts`.
+- Verified all 17 public routes (`200`), 404 routes (`404`), unique metadata, single `<h1>`, and responsive layouts across `1440×900` and `390×844` in headless Chromium.
+
+### Phase 4 — Design System & Public Website Shell (Completed & Approved)
 
 - Added HTTP security headers (`CSP`, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) in `next.config.ts`.
 - Expanded Tailwind CSS v4 tokens in `src/app/globals.css` with balanced light/dark surface tokens and `prefers-reduced-motion` support.

@@ -4,7 +4,14 @@ No public production releases of the new Next.js platform have been deployed yet
 
 ## Pre-Release Milestones
 
-### Phase 4 — Design System & Public Homepage (Implemented Locally, Pending Commit)
+### Phase 5 — Complete Public Website (Implemented Locally, Pending Commit)
+
+- Implemented 16 new public routes: `/about`, `/founder`, `/services`, 6 individual `/services/[serviceSlug]` pages, `/industries`, `/portfolio`, `/process`, `/insights`, `/contact`, `/privacy-policy`, and `/terms`.
+- Added centralized CMS-ready content structures (`src/lib/public-content.ts`) and consistent SEO metadata builder (`src/lib/seo.ts`).
+- Updated `SiteHeader`, `SiteFooter`, homepage cross-links, and `src/app/sitemap.ts` to cover all 17 public routes.
+- Verified all 17 routes (`200`), 404 routes (`404`), `0` console/network errors, and zero desktop/mobile overflow in headless Chromium.
+
+### Phase 4 — Design System & Public Homepage (Completed & Approved)
 
 - Implemented full brand & neutral design token system (`src/app/globals.css`) with `prefers-reduced-motion` support.
 - Retired the legacy blocking rotating-image loader (`#custom-loader`); added lightweight `Skeleton` primitive.

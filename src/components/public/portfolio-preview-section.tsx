@@ -40,13 +40,13 @@ export function PortfolioPreviewSection() {
               during a discovery conversation.
             </p>
             <Link
-              href="#contact"
+              href="/portfolio"
               className={getButtonClassName({
                 variant: "outlineLight",
                 size: "md",
               })}
             >
-              Request Project Samples
+              Visit Portfolio Page
             </Link>
           </div>
         </div>

@@ -12,8 +12,17 @@ export interface NavigationLink {
   href: string;
 }
 
+export type ServiceSlug =
+  | "website-development"
+  | "custom-web-applications"
+  | "ai-chatbots-agents"
+  | "ai-integration"
+  | "business-automation"
+  | "business-management-software";
+
 export interface CoreService {
   id: string;
+  slug: ServiceSlug;
   divisionId: ServiceDivisionId;
   number: string;
   title: string;
@@ -94,11 +103,12 @@ export const siteConfig = {
 } as const;
 
 export const primaryNavigationLinks: readonly NavigationLink[] = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Industries", href: "#industries" },
-  { label: "Process", href: "#process" },
-  { label: "Work", href: "#work" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Industries", href: "/industries" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Process", href: "/process" },
+  { label: "Insights", href: "/insights" },
 ] as const;
 
 export const serviceDivisions: readonly ServiceDivision[] = [
@@ -131,6 +141,7 @@ export const serviceDivisions: readonly ServiceDivision[] = [
 export const coreServices: readonly CoreService[] = [
   {
     id: "website-development-modernization",
+    slug: "website-development",
     divisionId: "web-development",
     number: "01",
     title: "Website Development & Modernization",
@@ -144,6 +155,7 @@ export const coreServices: readonly CoreService[] = [
   },
   {
     id: "custom-web-applications",
+    slug: "custom-web-applications",
     divisionId: "web-development",
     number: "02",
     title: "Custom Web Applications",
@@ -157,6 +169,7 @@ export const coreServices: readonly CoreService[] = [
   },
   {
     id: "ai-chatbots-ai-agents",
+    slug: "ai-chatbots-agents",
     divisionId: "ai-solutions",
     number: "03",
     title: "AI Chatbots & AI Agents",
@@ -170,6 +183,7 @@ export const coreServices: readonly CoreService[] = [
   },
   {
     id: "ai-integration-system-integration",
+    slug: "ai-integration",
     divisionId: "ai-solutions",
     number: "04",
     title: "AI Integration & System Integration",
@@ -183,6 +197,7 @@ export const coreServices: readonly CoreService[] = [
   },
   {
     id: "business-process-automation",
+    slug: "business-automation",
     divisionId: "business-automation",
     number: "05",
     title: "Business Process Automation",
@@ -196,6 +211,7 @@ export const coreServices: readonly CoreService[] = [
   },
   {
     id: "custom-business-management-software",
+    slug: "business-management-software",
     divisionId: "business-automation",
     number: "06",
     title: "Custom Business Management Software",
@@ -251,27 +267,27 @@ export const industriesServed: readonly IndustryItem[] = [
 export const developmentProcessSteps: readonly ProcessStep[] = [
   {
     stepNumber: "01",
-    title: "Discovery & Problem Mapping",
+    title: "Discovery & Requirements",
     description:
       "We start by understanding your business goals, operational bottlenecks, and audience before recommending any technology.",
   },
   {
     stepNumber: "02",
-    title: "Architecture & Clear Scope",
+    title: "Planning & Solution Design",
     description:
       "You receive a practical solution plan defining deliverables, security boundaries, SEO structure, and realistic milestones.",
   },
   {
     stepNumber: "03",
-    title: "Iterative Build & Verification",
+    title: "Development & Integration",
     description:
       "Solutions are built in clean, maintainable increments with strict typing, validation, accessibility, and regular progress reviews.",
   },
   {
     stepNumber: "04",
-    title: "Launch & Ongoing Support",
+    title: "Testing, Deployment & Ongoing Support",
     description:
-      "We deploy with production checks, clear handover documentation, and optional ongoing maintenance or enhancements.",
+      "We deploy after verification checks, provide clear handover documentation, and support ongoing maintenance or enhancements.",
   },
 ] as const;
 
