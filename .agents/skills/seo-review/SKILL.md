@@ -6,9 +6,11 @@ description: Reviews public pages, metadata, sitemap, robots.txt, structured dat
 # SEO Review Skill
 
 ## Purpose
+
 Ensure DataVerse Technologies public pages are crawlable, fast, properly structured, and aligned with international organic search intent.
 
 ## Steps
+
 1. Review [09-seo-accessibility.md](../../rules/09-seo-accessibility.md), [docs/16-seo-strategy.md](../../../docs/16-seo-strategy.md), and [docs/32-seo-technical-audit.md](../../../docs/32-seo-technical-audit.md).
 2. Verify every indexable public route defines unique `title`, `description`, descriptive URL, canonical URL, Open Graph metadata, crawlable HTML links, and single `<h1>` with logical heading hierarchy.
 3. Check JavaScript SEO: confirm primary public content renders in server HTML/SSG/ISR (not gated behind client-only fetches).
@@ -19,9 +21,11 @@ Ensure DataVerse Technologies public pages are crawlable, fast, properly structu
 8. Review Core Web Vitals targets (`LCP ≤ 2.5s`, `INP ≤ 200ms`, `CLS ≤ 0.1` at p75) and WCAG 2.2 AA accessibility.
 
 ## Required Checks
+
 - Zero accidental `noindex` on public pages; guaranteed `noindex` + auth on admin routes.
 - No duplicate titles/descriptions, doorway pages, thin content, or fake keyword claims.
 - Never promise rankings or guaranteed indexing.
 
 ## Deliverables
+
 - SEO technical audit report listing passes, issues found, unverified items, and concrete improvements.

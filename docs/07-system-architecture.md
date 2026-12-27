@@ -1,25 +1,29 @@
 # 07 — System Architecture
 
 ## Purpose
+
 Describes the current architecture and recommended target architecture for DataVerse Technologies.
 
 ## Architectural Principle
+
 Keep the platform simple, single-repo, strongly typed, and maintainable. Introduce extra infrastructure only when a concrete requirement justifies it.
 
 ## Stack Status
-| Component | Technology | Status |
-|---|---|---|
-| Frontend & SSR | Next.js `16.5.3` (App Router) + React `19.3.1` | Installed |
-| Language | TypeScript `6.0.3` (strict) | Installed |
-| Styling | Tailwind CSS `4.3.5` | Installed |
-| Backend API | Next.js Route Handlers (`src/app/api/**/route.ts`) | **Confirmed (`ADR-005`)** — single full-stack app initially |
-| Database | MongoDB Atlas | **Proposed** (pending approval/setup) |
-| Validation | Zod | **Proposed** (not yet installed) |
-| Media storage | Cloudinary | **Proposed** (not yet installed) |
-| Auth | HTTP-only cookie sessions + server-side RBAC | **Proposed** (not yet implemented) |
-| Hosting | Vercel | **Planned** |
+
+| Component      | Technology                                         | Status                                                      |
+| -------------- | -------------------------------------------------- | ----------------------------------------------------------- |
+| Frontend & SSR | Next.js `16.5.3` (App Router) + React `19.3.1`     | Installed                                                   |
+| Language       | TypeScript `6.0.3` (strict)                        | Installed                                                   |
+| Styling        | Tailwind CSS `4.3.5`                               | Installed                                                   |
+| Backend API    | Next.js Route Handlers (`src/app/api/**/route.ts`) | **Confirmed (`ADR-005`)** — single full-stack app initially |
+| Database       | MongoDB Atlas                                      | **Proposed** (pending approval/setup)                       |
+| Validation     | Zod                                                | **Proposed** (not yet installed)                            |
+| Media storage  | Cloudinary                                         | **Proposed** (not yet installed)                            |
+| Auth           | HTTP-only cookie sessions + server-side RBAC       | **Proposed** (not yet implemented)                          |
+| Hosting        | Vercel                                             | **Planned**                                                 |
 
 ## Confirmed Architecture Rules (`ADR-005`)
+
 - **One repository, one Next.js App Router application, one deployment initially** — strict logical separation via folders and server/client boundaries.
 - **Server Components by default:** Use Client Components (`"use client"`) only when browser interactivity, event handlers, browser APIs, or client state is required.
 - **Direct server-side reads in Server Components:** Call `src/server/services/**` directly rather than making unnecessary internal HTTP calls to `/api/**`.
@@ -28,6 +32,7 @@ Keep the platform simple, single-repo, strongly typed, and maintainable. Introdu
 - **When to split into a separate backend:** Only consider Express/NestJS or dedicated services later if a genuine independent mobile API, heavy long-running background worker, or independent scaling need arises — with documented ADR justification and owner approval.
 
 ## High-Level Diagram
+
 ```text
 Browser (International Visitors / Admin)
         │

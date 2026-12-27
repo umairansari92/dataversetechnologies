@@ -1,47 +1,51 @@
 # 29 — Security Verification Matrix
 
 ## Purpose
+
 Maps **DataVerse Technologies** security controls to current official industry standards, records authoritative source versions and review dates, and tracks implementation status honestly.
 
 > **Assurance Disclaimer:** Security goals are built around defence-in-depth, zero trust, and verifiable controls. DataVerse Technologies does **not** claim to be "100% unhackable", "bank-certified", or formally ASVS-compliant until verification evidence is completed.
 
 ## Authoritative Standards Registry (Reviewed: 2026-12-27)
 
-| Standard | Version / Status | Official Source | Primary Docs Using It |
-|---|---|---|---|
-| **OWASP ASVS** | `5.0.0` (Stable, released May 30, 2025; 17 chapters) | [asvs.owasp.org](https://asvs.owasp.org/) | `11`, `12`, `29`, `31` |
-| **OWASP Top 10** | `2025` (Current released edition) | [top10.owasp.org](https://top10.owasp.org/) | `12`, `29`, `30`, `31` |
-| **OWASP WSTG** | `v4.2` (Stable; v5.0 in development — not baseline) | [wstg.owasp.org/v4.2](https://wstg.owasp.org/v4.2/) | `19`, `31` |
-| **OWASP Cheat Sheet Series** | Living reference | [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/) | `11`, `12`, `31` |
-| **NIST SSDF (SP 800-218)** | `v1.1` Final (Feb 2022) *(Rev. 1 / v1.2 Draft Dec 2025 noted as draft; SP 800-218A Jul 2024 for AI)* | [csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf) | `29`, `19`, `20`, `33` |
-| **Next.js / Node.js / MongoDB / Cloudinary / Vercel Docs** | Current official platform docs | `node_modules/next/dist/docs/`, `nodejs.org`, `mongodb.com/docs`, `cloudinary.com/documentation`, `vercel.com/docs` | `07`, `09`, `12`, `20`, `23` |
+| Standard                                                   | Version / Status                                                                                     | Official Source                                                                                                     | Primary Docs Using It        |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| **OWASP ASVS**                                             | `5.0.0` (Stable, released May 30, 2025; 17 chapters)                                                 | [asvs.owasp.org](https://asvs.owasp.org/)                                                                           | `11`, `12`, `29`, `31`       |
+| **OWASP Top 10**                                           | `2025` (Current released edition)                                                                    | [top10.owasp.org](https://top10.owasp.org/)                                                                         | `12`, `29`, `30`, `31`       |
+| **OWASP WSTG**                                             | `v4.2` (Stable; v5.0 in development — not baseline)                                                  | [wstg.owasp.org/v4.2](https://wstg.owasp.org/v4.2/)                                                                 | `19`, `31`                   |
+| **OWASP Cheat Sheet Series**                               | Living reference                                                                                     | [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/)                                                   | `11`, `12`, `31`             |
+| **NIST SSDF (SP 800-218)**                                 | `v1.1` Final (Feb 2022) _(Rev. 1 / v1.2 Draft Dec 2025 noted as draft; SP 800-218A Jul 2024 for AI)_ | [csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)                                                  | `29`, `19`, `20`, `33`       |
+| **Next.js / Node.js / MongoDB / Cloudinary / Vercel Docs** | Current official platform docs                                                                       | `node_modules/next/dist/docs/`, `nodejs.org`, `mongodb.com/docs`, `cloudinary.com/documentation`, `vercel.com/docs` | `07`, `09`, `12`, `20`, `23` |
 
 ## Verification Level Strategy
+
 - **Minimum Application Baseline:** **OWASP ASVS 5.0.0 Level 2 (L2)** for all public and admin features handling business data, inquiries, CMS content, and sessions.
 - **Level 3 (L3) Evaluation Targets (High-Risk Areas):** Admin authentication, privileged operations, account recovery, session management, RBAC/authorization, sensitive CRM data access, and security-critical administrative settings.
 
 ## OWASP Top 10:2025 Mapping & Current Status
 
-| Category | Key Control Area | Target Level | Current Status |
-|---|---|---|---|
-| **A01:2025 — Broken Access Control** *(now includes SSRF)* | Server-side RBAC, deny-by-default, IDOR/BOLA checks, DB-scoped queries, SSRF URL allowlists, redirect validation | L2 (L3 for admin authz) | Planned (no admin/API yet) |
-| **A02:2025 — Security Misconfiguration** | HTTP security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protection), `poweredByHeader: false`, prod defaults | L2 | Partial (`poweredByHeader: false` set; headers pending) |
-| **A03:2025 — Software Supply Chain Failures** | Lockfile integrity, `npm audit`, dependency review before install, license/provenance checks, CI/CD hygiene | L2 | Active (`npm audit`: `0` vulns on 2026-12-27) |
-| **A04:2025 — Cryptographic Failures** | TLS in transit, Atlas encryption at rest, Argon2id password hashing, CSPRNG session tokens, key rotation, no custom crypto | L2 (L3 for admin credentials) | Planned (Phase 7–8) |
-| **A05:2025 — Injection** | Strict Zod schemas, NoSQL operator injection defense, parameterized/safe queries, context-specific output encoding, XSS prevention | L2 | Planned (no DB/forms yet; `0` dangerous sinks in `src/`) |
-| **A06:2025 — Insecure Design** | Threat modeling, abuse-case review, rate limiting, business logic & state-transition guards, fail-closed upload quarantine | L2 | Active (documented in `30-threat-model.md`) |
-| **A07:2025 — Authentication Failures** | Opaque DB sessions, HTTP-only/Secure/SameSite cookies, login rate limits, lockouts, enumeration resistance, MFA evaluation for admins | L2 (L3 evaluated) | Planned (Phase 8) |
-| **A08:2025 — Software or Data Integrity Failures** | Complete file-byte inspection, malware scanning, archive bomb checks, safe CI builds, mass-assignment rejection | L2 | Planned (Phase 7–9) |
-| **A09:2025 — Security Logging and Alerting Failures** | Tamper-resistant `activity_logs`, auth/authz failure logs, alerting on spikes/lockouts, zero secrets/PII in logs | L2 | Planned (Phase 8–11) |
-| **A10:2025 — Mishandling of Exceptional Conditions** | Centralized error handling, fail-secure behavior, request timeouts, bounded payloads, zero stack traces leaked | L2 | Planned (Phase 7+); doc baseline active |
+| Category                                                   | Key Control Area                                                                                                                                          | Target Level                  | Current Status                                           |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------- |
+| **A01:2025 — Broken Access Control** _(now includes SSRF)_ | Server-side RBAC, deny-by-default, IDOR/BOLA checks, DB-scoped queries, SSRF URL allowlists, redirect validation                                          | L2 (L3 for admin authz)       | Planned (no admin/API yet)                               |
+| **A02:2025 — Security Misconfiguration**                   | HTTP security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protection), `poweredByHeader: false`, prod defaults | L2                            | Partial (`poweredByHeader: false` set; headers pending)  |
+| **A03:2025 — Software Supply Chain Failures**              | Lockfile integrity, `npm audit`, dependency review before install, license/provenance checks, CI/CD hygiene                                               | L2                            | Active (`npm audit`: `0` vulns on 2026-12-27)            |
+| **A04:2025 — Cryptographic Failures**                      | TLS in transit, Atlas encryption at rest, Argon2id password hashing, CSPRNG session tokens, key rotation, no custom crypto                                | L2 (L3 for admin credentials) | Planned (Phase 7–8)                                      |
+| **A05:2025 — Injection**                                   | Strict Zod schemas, NoSQL operator injection defense, parameterized/safe queries, context-specific output encoding, XSS prevention                        | L2                            | Planned (no DB/forms yet; `0` dangerous sinks in `src/`) |
+| **A06:2025 — Insecure Design**                             | Threat modeling, abuse-case review, rate limiting, business logic & state-transition guards, fail-closed upload quarantine                                | L2                            | Active (documented in `30-threat-model.md`)              |
+| **A07:2025 — Authentication Failures**                     | Opaque DB sessions, HTTP-only/Secure/SameSite cookies, login rate limits, lockouts, enumeration resistance, MFA evaluation for admins                     | L2 (L3 evaluated)             | Planned (Phase 8)                                        |
+| **A08:2025 — Software or Data Integrity Failures**         | Complete file-byte inspection, malware scanning, archive bomb checks, safe CI builds, mass-assignment rejection                                           | L2                            | Planned (Phase 7–9)                                      |
+| **A09:2025 — Security Logging and Alerting Failures**      | Tamper-resistant `activity_logs`, auth/authz failure logs, alerting on spikes/lockouts, zero secrets/PII in logs                                          | L2                            | Planned (Phase 8–11)                                     |
+| **A10:2025 — Mishandling of Exceptional Conditions**       | Centralized error handling, fail-secure behavior, request timeouts, bounded payloads, zero stack traces leaked                                            | L2                            | Planned (Phase 7+); doc baseline active                  |
 
 ## NIST SSDF (SP 800-218 v1.1) Alignment
+
 - **PO (Prepare Organization):** Governance (`AGENTS.md`, `AI_RULES.md`, `.agents/rules/`), role definitions, security release gates.
 - **PS (Protect Software):** Git hygiene, secret scanning, branch discipline, least-privilege Vercel/Atlas access.
 - **PW (Produce Well-Secured Software):** Threat modeling (`30-threat-model.md`), Zod + server authz, `npm audit`, WSTG testing (`31-security-testing-plan.md`).
 - **RV (Respond to Vulnerabilities):** Incident response playbook (`33-security-incident-response.md`), regression tests, retest verification before closure.
 
 ## Related Documents
+
 - [11-authentication-and-authorization.md](./11-authentication-and-authorization.md)
 - [12-security-policy.md](./12-security-policy.md)
 - [30-threat-model.md](./30-threat-model.md)

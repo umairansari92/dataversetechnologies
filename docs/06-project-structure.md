@@ -1,9 +1,11 @@
 # 06 — Project Structure
 
 ## Purpose
+
 Documents the current repository layout and the planned target layout under `src/` as future phases are built.
 
 ## Current Structure (Actual)
+
 ```text
 DataVerseTechnologies/
 ├── .agents/                 # AI rules (12), skills (8), workflows (5)
@@ -40,6 +42,7 @@ DataVerseTechnologies/
 ```
 
 ## Planned Future Additions (Confirmed Architecture — Not Yet Created)
+
 Route groups `(public)` and `(admin)` organize files logically without appearing in URLs.
 
 ```text

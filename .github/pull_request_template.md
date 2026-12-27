@@ -1,7 +1,9 @@
 ## Summary
+
 <!-- Briefly explain what this PR changes and why. -->
 
 ## Type of Change
+
 - [ ] Feature (`feat`)
 - [ ] Bug fix (`fix`)
 - [ ] Documentation (`docs`)
@@ -10,6 +12,7 @@
 - [ ] Test / Tooling (`test` / `chore`)
 
 ## Affected Areas
+
 - [ ] Public website
 - [ ] Private admin dashboard
 - [ ] API / Route Handlers
@@ -17,6 +20,7 @@
 - [ ] Documentation / AI Governance
 
 ## Verification Checklist
+
 - [ ] `npm run typecheck` passed
 - [ ] `npm run lint` passed
 - [ ] `npm run format:check` passed
@@ -27,4 +31,5 @@
 - [ ] Relevant `docs/`, `CHANGELOG.md`, or `project-management/STATUS.md` updated
 
 ## Screenshots / Notes
+
 <!-- Attach screenshots for UI changes or note any pending decisions. -->

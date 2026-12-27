@@ -3,13 +3,16 @@
 Only genuine, pending tasks are listed here. Planned features are **not** marked complete.
 
 ## Immediate (Before Phase 3)
+
 - [ ] Review and approve Phase 2 documentation and `AI_RULES.md`.
 - [ ] Commit Phase 1 foundation changes and Phase 2 documentation cleanly.
 - [ ] Resolve pending decisions (`PEN-001` through `PEN-006`) in [../docs/24-decisions-log.md](../docs/24-decisions-log.md).
 
 ## Upcoming Phases
-- [ ] **Phase 3:** Confirm remaining decisions (`PEN-001`–`PEN-006`, `ADR-102`–`ADR-104`), final DB schema, API contracts, and HTTP security header policy (`KI-06`). *(`ADR-005` single Next.js full-stack architecture confirmed.)*
-- [ ] **Phase 4:** Build layout shell, design system components, security headers in `next.config.ts`, and approved homepage.
+
+- [ ] **Phase 3:** Confirm remaining decisions (`PEN-001`–`PEN-006`, `ADR-102`–`ADR-104`), final DB schema, and API contracts. _(`ADR-005` single Next.js full-stack architecture confirmed.)_
+- [x] **Phase 4:** Implemented design tokens, `SiteHeader`/`MobileNavigation`/`SiteFooter`, 7 homepage sections, `not-found.tsx`, and HTTP security headers in `next.config.ts`.
+- [ ] **Phase 4 Follow-up:** Visually verify rendered homepage in Chrome (desktop & mobile) and confirm provisional contact details (`PEN-005`).
 - [ ] **Phase 5:** Build About, Founder, Services (6 pages), Industries, Process, Portfolio, and verified Case Studies.
 - [ ] **Phase 6:** Build validated Contact and Get a Quote flows with spam protection and rate limiting.
 - [ ] **Phase 7:** Set up MongoDB Atlas, Zod, and server-side services under `src/server/`.

@@ -6,7 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-### Phase 2 — Documentation & AI Governance (In Progress)
+### Phase 4 — Design System & Public Website Shell (Implemented Locally)
+
+- Added HTTP security headers (`CSP`, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) in `next.config.ts`.
+- Expanded Tailwind CSS v4 tokens in `src/app/globals.css` with balanced light/dark surface tokens and `prefers-reduced-motion` support.
+- Updated `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, and `src/lib/site-config.ts` so canonical URLs and sitemaps never hardcode `localhost`.
+- Added UI primitives (`SectionHeading`, `Skeleton`, enhanced `Button` / `getButtonClassName`), `not-found.tsx`, and `(public)` layout (`BrandMark`, `SiteHeader`, `MobileNavigation`, `SiteFooter`).
+- Implemented the 7-section DataVerse Technologies public homepage (`HeroSection`, `CompanyIntroSection`, `ServicesSection`, `IndustriesSection`, `ProcessSection`, `PortfolioPreviewSection`, `ContactCtaSection`) and retired the legacy rotating-image preloader.
+
+### Phase 2 — Documentation & AI Governance (Completed Locally)
+
 - Updated `AGENTS.md` to serve as the concise entry point referencing `AI_RULES.md`, `.agents/`, `docs/`, and `project-management/`.
 - Added `AI_RULES.md` as the central AI operating constitution.
 - Rewrote `README.md` to reflect the current Next.js 16 foundation and documentation structure.
@@ -18,6 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Added GitHub PR and issue templates in `.github/`.
 
 ### Phase 1 — Repository Audit & Initial Foundation (Completed locally; pending commit)
+
 - Audited the legacy static HTML/CSS/JS portfolio and assets.
 - Non-destructively moved legacy static site files (`index.html`, `manifest.json`, `css/`, `js/`, `pages/`, `img/`) into `legacy/` to avoid colliding with Next.js App Router.
 - Initialized Next.js `16.5.3` (App Router), React `19.3.1`, TypeScript `6.0.3` (strict mode), Tailwind CSS `4.3.5`, `lucide-react`, ESLint `9`, and Prettier `3`.

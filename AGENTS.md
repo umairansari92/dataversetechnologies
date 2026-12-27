@@ -32,7 +32,7 @@ Before planning or editing any file in this repository, read:
 
 ## Quick Project Facts
 
-- **Company:** DataVerse Technologies — *Innovate. Automate. Accelerate.*
+- **Company:** DataVerse Technologies — _Innovate. Automate. Accelerate._
 - **Positioning:** Web Development | AI Solutions | Business Automation (founder-led by Umair, based in Pakistan, serving international clients).
 - **Security & SEO baselines (reviewed 2026-12-27):** OWASP ASVS `5.0.0` (L2 baseline, L3 evaluated for high-risk admin/auth), OWASP Top 10:2025, OWASP WSTG `v4.2`, NIST SP 800-218 (SSDF v1.1), Google Search Essentials / Core Web Vitals, **WCAG 2.2 AA**.
 - **Current stack (installed):** Next.js `16.5.3` (App Router), React `19.3.1`, TypeScript `6.0.3` (strict), Tailwind CSS `4.3.5`, Lucide React, ESLint `9`, Prettier `3`, Node.js `22`, npm.

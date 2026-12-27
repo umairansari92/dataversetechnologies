@@ -26,24 +26,24 @@ Do **not** use vague, single-letter, or cryptic abbreviations:
 
 ## Preferred Replacements
 
-| Avoid | Prefer |
-|---|---|
-| `data` | `loginFormData`, `inquiryPayload` |
-| `obj` | `userRecord`, `projectRecord` |
-| `val` | `inputValue` |
-| `info` | `documentMetadata` |
-| `u` | `userAccount` |
-| `req` | `request` |
-| `res` | `response` |
-| `next` | `nextFunction` |
-| `auth` | `isAuthenticated` |
-| `active` | `isActive` |
-| `valid` | `isValid` |
-| `perm` | `requiredPermission` |
-| `act` | `requestingActor` |
-| `tgt` | `targetUser` |
-| `lvl` | `actorRoleLevel` |
-| `p` | `requiredPermission` |
+| Avoid    | Prefer                            |
+| -------- | --------------------------------- |
+| `data`   | `loginFormData`, `inquiryPayload` |
+| `obj`    | `userRecord`, `projectRecord`     |
+| `val`    | `inputValue`                      |
+| `info`   | `documentMetadata`                |
+| `u`      | `userAccount`                     |
+| `req`    | `request`                         |
+| `res`    | `response`                        |
+| `next`   | `nextFunction`                    |
+| `auth`   | `isAuthenticated`                 |
+| `active` | `isActive`                        |
+| `valid`  | `isValid`                         |
+| `perm`   | `requiredPermission`              |
+| `act`    | `requestingActor`                 |
+| `tgt`    | `targetUser`                      |
+| `lvl`    | `actorRoleLevel`                  |
+| `p`      | `requiredPermission`              |
 
 ## Function Naming
 

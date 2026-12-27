@@ -1,9 +1,11 @@
 # 08 — Data Flow
 
 ## Purpose
-Documents how data moves through the planned public website, inquiry pipeline, and private admin CMS. *(Target design — not yet implemented.)*
+
+Documents how data moves through the planned public website, inquiry pipeline, and private admin CMS. _(Target design — not yet implemented.)_
 
 ## 1. Public Content Read Flow (Direct Server-Side Access)
+
 ```text
 Visitor requests /services, /portfolio (or /projects), or /[slug]
   → Next.js Server Component calls src/server/services/* directly
@@ -13,9 +15,11 @@ Visitor requests /services, /portfolio (or /projects), or /[slug]
   → Renders HTML on server (SSG/ISR with cache revalidation on admin publish/update)
   → Delivers fast, crawlable response
 ```
+
 Draft and archived records **never** enter public queries or sitemap output.
 
 ## 2. Public Inquiry & Quote Submission Flow
+
 ```text
 Visitor submits /contact or /quote form
   → Client-side UX validation (accessibility + instant feedback)
@@ -27,6 +31,7 @@ Visitor submits /contact or /quote form
 ```
 
 ## 3. Admin Content Mutation Flow
+
 ```text
 Admin submits create/edit/publish/archive/reorder action in /admin/**
   → Route Handler verifies HTTP-only session cookie
@@ -39,6 +44,7 @@ Admin submits create/edit/publish/archive/reorder action in /admin/**
 ```
 
 ## 4. Media Upload Flow (Cloudinary — Proposed)
+
 ```text
 Admin selects file in Media Library
   → Server checks auth + permission + MIME/size allowlist

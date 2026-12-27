@@ -1,6 +1,7 @@
 # 05 — Implementation Plan
 
 ## Purpose
+
 Breaks the roadmap into concrete deliverables, verification gates, and sequencing rules.
 
 ## Phase-by-Phase Execution Plan
@@ -17,4 +18,5 @@ Breaks the roadmap into concrete deliverables, verification gates, and sequencin
 - **Phase 12 — Release:** Automated test verification, Vercel environment setup, backup verification, preview deployment checks, production launch, and Search Console submission.
 
 ## Verification Gate Rule
+
 Every phase ends with: `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run build`, relevant tests, documentation sync, and owner review before starting the next phase.

@@ -1,9 +1,11 @@
 # 19 — Testing Strategy
 
 ## Purpose
+
 Defines quality gates now and automated testing layers to adopt as application logic expands.
 
 ## Current Verification Baseline (Active Now)
+
 - TypeScript strict check: `npm run typecheck` (`tsc --noEmit`)
 - Linting: `npm run lint` (`eslint`)
 - Formatting: `npm run format:check` (`prettier --check .`)
@@ -13,15 +15,17 @@ Defines quality gates now and automated testing layers to adopt as application l
 See [31-security-testing-plan.md](./31-security-testing-plan.md) for the authorized OWASP WSTG `v4.2` methodology, continuous 12-step security loop, validation test matrix, and CVSS finding report template.
 
 ## Planned Automated Testing Layers (Future Phases)
-| Layer | Tooling (Proposed) | Scope |
-|---|---|---|
-| **Unit tests** | Vitest | Zod schemas, slug helpers, status transitions, RBAC decision functions, utilities |
-| **Integration tests** | Vitest + test DB / mocked services | Route Handlers (`/api/inquiries`, `/api/projects`, `/api/admin/**`), auth/authz enforcement |
-| **E2E tests** | Playwright | Public navigation, contact/quote submission, admin login, create/preview/publish project flow |
-| **Security & SEO checks** | Manual + automated checks | Unauthenticated `/admin` redirects, `401`/`403` responses, `robots.txt`, sitemap, meta tags |
-| **Accessibility checks** | Lighthouse / axe | Contrast, keyboard focus, headings, form labels |
+
+| Layer                     | Tooling (Proposed)                 | Scope                                                                                         |
+| ------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| **Unit tests**            | Vitest                             | Zod schemas, slug helpers, status transitions, RBAC decision functions, utilities             |
+| **Integration tests**     | Vitest + test DB / mocked services | Route Handlers (`/api/inquiries`, `/api/projects`, `/api/admin/**`), auth/authz enforcement   |
+| **E2E tests**             | Playwright                         | Public navigation, contact/quote submission, admin login, create/preview/publish project flow |
+| **Security & SEO checks** | Manual + automated checks          | Unauthenticated `/admin` redirects, `401`/`403` responses, `robots.txt`, sitemap, meta tags   |
+| **Accessibility checks**  | Lighthouse / axe                   | Contrast, keyboard focus, headings, form labels                                               |
 
 ## Key Rules
+
 - Always test negative paths (invalid input, expired session, wrong role, draft hidden publicly).
 - Never claim tests passed if they were not run or do not exist yet.
 - Fix root causes instead of weakening assertions or disabling rules.

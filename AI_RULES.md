@@ -6,7 +6,7 @@
 
 DataVerse Technologies is a founder-led digital solutions company operated by **Umair** from Pakistan, serving clients worldwide.
 
-- **Slogan:** *Innovate. Automate. Accelerate.*
+- **Slogan:** _Innovate. Automate. Accelerate._
 - **Positioning:** Web Development | AI Solutions | Business Automation
 - **Core message:** "We don't just build digital products. We solve business problems through technology."
 - **Homepage headline:** "We Build Digital Solutions That Move Businesses Forward."
@@ -70,20 +70,20 @@ Authoritative standards, threat model, and testing references:
 
 Rather than duplicating every technical rule here, follow the specialized documents:
 
-| Area | Authoritative Rule / Doc |
-|---|---|
-| Core engineering & separation of concerns | [.agents/rules/01-core-engineering.md](./.agents/rules/01-core-engineering.md) |
-| Meaningful naming & human readability (**mandatory**) | [.agents/rules/02-code-quality-naming.md](./.agents/rules/02-code-quality-naming.md) |
-| Frontend, React 19, Next.js 16 App Router | [.agents/rules/03-frontend-nextjs.md](./.agents/rules/03-frontend-nextjs.md) |
-| Backend & Route Handlers (Node.js) | [.agents/rules/04-backend-nodejs.md](./.agents/rules/04-backend-nodejs.md) |
-| API contracts, validation & error format | [.agents/rules/05-api-design.md](./.agents/rules/05-api-design.md) |
-| MongoDB Atlas schema & data lifecycle | [.agents/rules/06-database-mongodb.md](./.agents/rules/06-database-mongodb.md) |
-| Security, auth, cookies, uploads & privacy | [.agents/rules/07-security.md](./.agents/rules/07-security.md) & [docs/12-security-policy.md](./docs/12-security-policy.md) |
-| Visual identity & UI/UX standards | [.agents/rules/08-ui-ux-design.md](./.agents/rules/08-ui-ux-design.md) & [docs/13-design-system.md](./docs/13-design-system.md) |
-| SEO & accessibility | [.agents/rules/09-seo-accessibility.md](./.agents/rules/09-seo-accessibility.md) & [docs/16-seo-strategy.md](./docs/16-seo-strategy.md) |
-| Testing & verification | [.agents/rules/10-testing-quality.md](./.agents/rules/10-testing-quality.md) & [docs/19-testing-strategy.md](./docs/19-testing-strategy.md) |
-| Git discipline & documentation sync | [.agents/rules/11-git-documentation.md](./.agents/rules/11-git-documentation.md) & [CONTRIBUTING.md](./CONTRIBUTING.md) |
-| Performance & Core Web Vitals | [.agents/rules/12-performance.md](./.agents/rules/12-performance.md) & [docs/18-performance-budget.md](./docs/18-performance-budget.md) |
+| Area                                                  | Authoritative Rule / Doc                                                                                                                    |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core engineering & separation of concerns             | [.agents/rules/01-core-engineering.md](./.agents/rules/01-core-engineering.md)                                                              |
+| Meaningful naming & human readability (**mandatory**) | [.agents/rules/02-code-quality-naming.md](./.agents/rules/02-code-quality-naming.md)                                                        |
+| Frontend, React 19, Next.js 16 App Router             | [.agents/rules/03-frontend-nextjs.md](./.agents/rules/03-frontend-nextjs.md)                                                                |
+| Backend & Route Handlers (Node.js)                    | [.agents/rules/04-backend-nodejs.md](./.agents/rules/04-backend-nodejs.md)                                                                  |
+| API contracts, validation & error format              | [.agents/rules/05-api-design.md](./.agents/rules/05-api-design.md)                                                                          |
+| MongoDB Atlas schema & data lifecycle                 | [.agents/rules/06-database-mongodb.md](./.agents/rules/06-database-mongodb.md)                                                              |
+| Security, auth, cookies, uploads & privacy            | [.agents/rules/07-security.md](./.agents/rules/07-security.md) & [docs/12-security-policy.md](./docs/12-security-policy.md)                 |
+| Visual identity & UI/UX standards                     | [.agents/rules/08-ui-ux-design.md](./.agents/rules/08-ui-ux-design.md) & [docs/13-design-system.md](./docs/13-design-system.md)             |
+| SEO & accessibility                                   | [.agents/rules/09-seo-accessibility.md](./.agents/rules/09-seo-accessibility.md) & [docs/16-seo-strategy.md](./docs/16-seo-strategy.md)     |
+| Testing & verification                                | [.agents/rules/10-testing-quality.md](./.agents/rules/10-testing-quality.md) & [docs/19-testing-strategy.md](./docs/19-testing-strategy.md) |
+| Git discipline & documentation sync                   | [.agents/rules/11-git-documentation.md](./.agents/rules/11-git-documentation.md) & [CONTRIBUTING.md](./CONTRIBUTING.md)                     |
+| Performance & Core Web Vitals                         | [.agents/rules/12-performance.md](./.agents/rules/12-performance.md) & [docs/18-performance-budget.md](./docs/18-performance-budget.md)     |
 
 ## 5. Git & Change Safety
 

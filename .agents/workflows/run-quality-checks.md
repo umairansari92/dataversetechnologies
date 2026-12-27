@@ -10,6 +10,7 @@ npm run build
 ```
 
 ## Rules
+
 - Record the exact exit status of each command.
 - Fix root causes of failures; never disable lint rules or TS checks to bypass errors.
 - If a check is intentionally skipped (for example, docs-only change where build is unaffected), state that explicitly.

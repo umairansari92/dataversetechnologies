@@ -18,22 +18,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  ...(siteConfig.configuredUrl
+    ? { metadataBase: new URL(siteConfig.configuredUrl) }
+    : {}),
   title: {
     default: `${siteConfig.name} — ${siteConfig.positioning}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  ...(siteConfig.configuredUrl ? { alternates: { canonical: "/" } } : {}),
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} — ${siteConfig.slogan}`,
     description: siteConfig.description,
-    url: siteConfig.url,
+    ...(siteConfig.configuredUrl ? { url: siteConfig.configuredUrl } : {}),
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} — ${siteConfig.slogan}`,
     description: siteConfig.description,
   },
   robots: {
@@ -50,6 +53,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
       <body className="bg-brand-midnight text-brand-white font-sans antialiased">
+        <a
+          href="#main-content"
+          className="bg-brand-blue text-brand-white focus-visible:ring-brand-sky sr-only rounded-md px-4 py-2 text-sm font-medium focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:ring-2 focus:outline-none"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>

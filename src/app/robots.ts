@@ -10,6 +10,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/"],
       },
     ],
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    ...(siteConfig.configuredUrl
+      ? { sitemap: `${siteConfig.configuredUrl}/sitemap.xml` }
+      : {}),
   };
 }

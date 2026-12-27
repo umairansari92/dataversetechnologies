@@ -1,22 +1,26 @@
 # 20 — Deployment and Environments
 
 ## Purpose
+
 Defines environment separation and the planned **Vercel** deployment process.
 
 ## Environments
-| Environment | Purpose | Database (Planned) | Search Indexing |
-|---|---|---|---|
-| **Development** | Local machine (`http://localhost:3000`) | Dedicated dev cluster / local | `noindex` |
-| **Preview** | Vercel PR/branch preview URLs | Staging/preview DB (never prod writes) | `noindex` |
-| **Production** | Live public domain (pending confirmation) | MongoDB Atlas production cluster | Public routes indexed; `/admin/` blocked |
+
+| Environment     | Purpose                                   | Database (Planned)                     | Search Indexing                          |
+| --------------- | ----------------------------------------- | -------------------------------------- | ---------------------------------------- |
+| **Development** | Local machine (`http://localhost:3000`)   | Dedicated dev cluster / local          | `noindex`                                |
+| **Preview**     | Vercel PR/branch preview URLs             | Staging/preview DB (never prod writes) | `noindex`                                |
+| **Production**  | Live public domain (pending confirmation) | MongoDB Atlas production cluster       | Public routes indexed; `/admin/` blocked |
 
 ## Environment Variable Management
+
 - Template: [.env.example](../.env.example) (placeholders only).
 - Local values live in `.env.local` (gitignored).
 - Preview and Production secrets are configured exclusively in Vercel Project Settings.
 - Only intentionally public, non-sensitive values may use the `NEXT_PUBLIC_` prefix.
 
 ## Release Flow (Phase 12)
+
 1. Pass all checks in [19-testing-strategy.md](./19-testing-strategy.md) and `.agents/workflows/prepare-release.md`.
 2. Merge/push to `main` (or preview branch first).
 3. Inspect Vercel preview deployment and run smoke checks.

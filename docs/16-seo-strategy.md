@@ -1,11 +1,13 @@
 # 16 — SEO Strategy
 
 ## Purpose
+
 Defines the technical and content SEO foundation for attracting qualified international organic traffic.
 
 > **Important:** Next.js supports strong technical SEO, but rankings depend on useful content, search intent alignment, site quality, performance, and authority — not framework choice alone.
 
 ## Technical SEO Foundation
+
 - **Current (Phase 1):** `src/app/layout.tsx` base Metadata API, `src/app/robots.ts` (disallowing `/admin/` and `/api/`), `src/app/sitemap.ts` (baseline root URL).
 - **Planned (Phases 4–11):**
   - Unique `title`, `description`, canonical URL, and Open Graph / Twitter metadata on every public page.
@@ -17,6 +19,7 @@ Defines the technical and content SEO foundation for attracting qualified intern
   - Google Search Console verification & sitemap submission at launch.
 
 ## Content SEO Priorities
+
 - Dedicated, search-intent-focused pages for each of the 6 core services rather than one generic "Services" wall of text.
 - Deep case studies explaining verified business problem → solution → architecture → actual outcome.
 - Original, helpful, expert-informed Blog / Insights articles — **no** mass-generated low-value AI articles or keyword stuffing.

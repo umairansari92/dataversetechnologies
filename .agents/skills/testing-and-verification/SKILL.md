@@ -6,9 +6,11 @@ description: Runs type checking, linting, formatting, build verification, and au
 # Testing & Verification Skill
 
 ## Purpose
+
 Guarantee every reported change has been honestly verified against project quality gates.
 
 ## Steps
+
 1. Run static and supply-chain checks:
    - `npm run typecheck`
    - `npm run lint`
@@ -22,8 +24,10 @@ Guarantee every reported change has been honestly verified against project quali
 6. For failures, diagnose and fix the root cause — never silence errors or disable rules.
 
 ## Required Checks
+
 - Exact command results and exit codes recorded.
 - Explicitly distinguish **executed** vs. **skipped / not yet configured** checks.
 
 ## Deliverables
+
 - Concise verification summary listing every executed command and its result.

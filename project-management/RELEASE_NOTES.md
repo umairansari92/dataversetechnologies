@@ -4,11 +4,20 @@ No public production releases of the new Next.js platform have been deployed yet
 
 ## Pre-Release Milestones
 
+### Phase 4 — Design System & Public Homepage (Implemented Locally, Pending Commit)
+
+- Implemented full brand & neutral design token system (`src/app/globals.css`) with `prefers-reduced-motion` support.
+- Retired the legacy blocking rotating-image loader (`#custom-loader`); added lightweight `Skeleton` primitive.
+- Built `SiteHeader`, `MobileNavigation`, `BrandMark`, `SiteFooter`, `SectionHeading`, `not-found.tsx`, and 7 homepage sections covering positioning, 3 divisions, 6 core services, industries, process, verified-only work preview, and contact CTA.
+- Added baseline HTTP security headers in `next.config.ts` and updated `robots.ts` / `sitemap.ts` / `layout.tsx` to avoid hardcoding `localhost` in canonical URLs.
+
 ### Phase 2 — Documentation & AI Governance (Pending Commit)
+
 - Established full engineering governance (`AGENTS.md`, `AI_RULES.md`, 12 `.agents/rules/`, 8 `.agents/skills/`, 5 `.agents/workflows/`).
 - Documented product requirements, architecture, schema design, API contracts, security, SEO, design system, and roadmap in `docs/00`–`28`.
 - Added project tracking (`project-management/`) and GitHub PR/issue templates (`.github/`).
 
 ### Phase 1 — Initial Foundation (Completed Locally, Pending Commit)
+
 - Initialized Next.js 16.5.3 (App Router), React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, ESLint 9, and Prettier 3.
 - Preserved original static portfolio safely inside `legacy/`.
