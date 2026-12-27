@@ -13,7 +13,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
           {primaryNavigationLinks.map((navigationLink) => (
             <Link
@@ -26,7 +26,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Link
             href="#contact"
             className={getButtonClassName({ variant: "primary", size: "sm" })}

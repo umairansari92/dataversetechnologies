@@ -15,7 +15,7 @@ export function ServicesSection() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-surface-light text-ink-primary border-border-light border-b py-20 sm:py-28"
+      className="bg-surface-light text-ink-primary border-border-light scroll-mt-18 border-b py-20 sm:py-28"
     >
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

@@ -9,7 +9,7 @@ export function ContactCtaSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bg-brand-midnight relative overflow-hidden py-20 sm:py-28"
+      className="bg-brand-midnight relative scroll-mt-18 overflow-hidden py-20 sm:py-28"
     >
       <div
         aria-hidden="true"

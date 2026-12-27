@@ -14,7 +14,7 @@ export function PortfolioPreviewSection() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="bg-surface-subtle text-ink-primary border-border-light border-b py-20 sm:py-24"
+      className="bg-surface-subtle text-ink-primary border-border-light scroll-mt-18 border-b py-20 sm:py-24"
     >
       <Container>
         <div className="bg-surface-light border-border-light grid gap-8 rounded-lg border p-8 sm:p-10 lg:grid-cols-12 lg:items-center">

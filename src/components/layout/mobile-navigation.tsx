@@ -35,7 +35,7 @@ export function MobileNavigation({ links, ctaLabel, ctaHref }: MobileNavigationP
   }
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setIsMenuOpen((previousState) => !previousState)}

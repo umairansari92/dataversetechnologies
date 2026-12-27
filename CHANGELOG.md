@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Updated `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, and `src/lib/site-config.ts` so canonical URLs and sitemaps never hardcode `localhost`.
 - Added UI primitives (`SectionHeading`, `Skeleton`, enhanced `Button` / `getButtonClassName`), `not-found.tsx`, and `(public)` layout (`BrandMark`, `SiteHeader`, `MobileNavigation`, `SiteFooter`).
 - Implemented the 7-section DataVerse Technologies public homepage (`HeroSection`, `CompanyIntroSection`, `ServicesSection`, `IndustriesSection`, `ProcessSection`, `PortfolioPreviewSection`, `ContactCtaSection`) and retired the legacy rotating-image preloader.
+- Completed browser QA across `1440×900`, `768×1024`, and `390×844`; fixed tablet header overflow (`md:` → `lg:` breakpoint) and added `scroll-mt-18` sticky-header offset to anchored sections.
 
 ### Phase 2 — Documentation & AI Governance (Completed Locally)
 

@@ -7,7 +7,7 @@ export function IndustriesSection() {
     <section
       id="industries"
       aria-labelledby="industries-heading"
-      className="bg-brand-navy border-b border-white/10 py-20 sm:py-24"
+      className="bg-brand-navy scroll-mt-18 border-b border-white/10 py-20 sm:py-24"
     >
       <Container>
         <SectionHeading

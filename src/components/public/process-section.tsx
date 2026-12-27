@@ -7,7 +7,7 @@ export function ProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="bg-brand-white text-ink-primary border-border-light border-b py-20 sm:py-24"
+      className="bg-brand-white text-ink-primary border-border-light scroll-mt-18 border-b py-20 sm:py-24"
     >
       <Container>
         <SectionHeading
