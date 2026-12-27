@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to the DataVerse Technologies platform are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
+
+## [Unreleased]
+
+### Phase 2 — Documentation & AI Governance (In Progress)
+- Updated `AGENTS.md` to serve as the concise entry point referencing `AI_RULES.md`, `.agents/`, `docs/`, and `project-management/`.
+- Added `AI_RULES.md` as the central AI operating constitution.
+- Rewrote `README.md` to reflect the current Next.js 16 foundation and documentation structure.
+- Added `CHANGELOG.md` and `CONTRIBUTING.md`.
+- Added 12 specialized AI rule files in `.agents/rules/`, including mandatory meaningful naming standards (`02-code-quality-naming.md`).
+- Added 8 AI skills in `.agents/skills/` and 5 workflows in `.agents/workflows/`.
+- Added full project documentation suite in `docs/` (`00` through `28`).
+- Added project tracking files in `project-management/`.
+- Added GitHub PR and issue templates in `.github/`.
+
+### Phase 1 — Repository Audit & Initial Foundation (Completed locally; pending commit)
+- Audited the legacy static HTML/CSS/JS portfolio and assets.
+- Non-destructively moved legacy static site files (`index.html`, `manifest.json`, `css/`, `js/`, `pages/`, `img/`) into `legacy/` to avoid colliding with Next.js App Router.
+- Initialized Next.js `16.5.3` (App Router), React `19.3.1`, TypeScript `6.0.3` (strict mode), Tailwind CSS `4.3.5`, `lucide-react`, ESLint `9`, and Prettier `3`.
+- Added `.env.example`, `.gitignore`, brand design tokens in `src/app/globals.css`, `Manrope`/`Inter` font loading in `src/app/layout.tsx`, baseline `robots.ts` and `sitemap.ts`, `src/lib/site-config.ts`, `src/lib/utils.ts`, `Container`, and `Button`.
+- Verified `typecheck`, `lint`, `format:check`, `build`, and dev server smoke test.

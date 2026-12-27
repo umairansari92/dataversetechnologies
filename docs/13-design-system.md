@@ -1,0 +1,34 @@
+# 13 — Design System
+
+## Purpose
+Defines the visual language and token foundation already wired into [src/app/globals.css](../src/app/globals.css) and [src/app/layout.tsx](../src/app/layout.tsx).
+
+## Brand Personality
+Premium, confident, technically sophisticated, authentic, and founder-led — never a student portfolio, generic template, gaming theme, or flashy AI hype page.
+
+## Color Palette (Configured Tokens)
+| Token Name | CSS Variable | Hex | Role |
+|---|---|---|---|
+| Midnight | `--color-brand-midnight` | `#0B1220` | Primary dark hero & surface |
+| Navy | `--color-brand-navy` | `#14233D` | Elevated dark cards/sections |
+| Primary Blue | `--color-brand-blue` | `#2563EB` | Primary CTAs & active accents |
+| Sky Blue | `--color-brand-sky` | `#38BDF8` | Subtle eyebrows & dark-surface highlights |
+| White | `--color-brand-white` | `#F8FAFC` | Light backgrounds & dark-surface text |
+| Slate | `--color-brand-slate` | `#94A3B8` | Secondary/muted text on dark surfaces |
+
+*(Balanced light sections will introduce dark slate/navy foreground ink with WCAG AA contrast.)*
+
+## Typography
+- **Headings:** `Manrope` (`--font-manrope`, weights 500–800)
+- **Body:** `Inter` (`--font-inter`, weights 400–700)
+- Maintain clear scale hierarchy: strong hero headline, structured section headings, comfortable `16px`+ body line height (`1.6`).
+
+## Layout Rhythm & Restraint
+- Container max width: `max-w-7xl` with generous horizontal padding (`px-6 lg:px-8`).
+- Alternate dark hero/statement bands with clean light content bands.
+- Restrained border radius (avoid overly pill-shaped/bubble cards everywhere).
+- Subtle gradients and refined hover transitions only — **no** excessive glow, glassmorphism spam, or heavy distracting animations.
+
+## Existing Foundation Primitives
+- [src/components/ui/container.tsx](../src/components/ui/container.tsx)
+- [src/components/ui/button.tsx](../src/components/ui/button.tsx)

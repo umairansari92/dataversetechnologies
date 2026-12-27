@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/**
+ * DataVerse Technologies — Brand Design Tokens (Tailwind CSS v4)
+ * Initial approved palette and typography foundation.
+ */
+@theme inline {
+  /* Core Brand Colors */
+  --color-brand-midnight: #0b1220;
+  --color-brand-navy: #14233d;
+  --color-brand-navy-light: #1b2f52;
+  --color-brand-blue: #2563eb;
+  --color-brand-blue-hover: #1d4ed8;
+  --color-brand-sky: #38bdf8;
+  --color-brand-white: #f8fafc;
+  --color-brand-slate: #94a3b8;
+
+  /* Semantic Defaults */
+  --color-background: var(--color-brand-midnight);
+  --color-foreground: var(--color-brand-white);
+  --color-muted: var(--color-brand-slate);
+
+  /* Typography (wired to next/font CSS variables in layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}

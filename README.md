@@ -1,185 +1,85 @@
-# DataVerse Technologies - Portfolio Website
+# DataVerse Technologies
 
-A dynamic and professional portfolio website for Umair Ahmed Ansari, showcasing web development and chatbot development projects.
+**Innovate. Automate. Accelerate.**  
+*Web Development | AI Solutions | Business Automation*
 
-## 🚀 Features
+DataVerse Technologies is a founder-led digital solutions company operated by Umair from Pakistan, serving clients internationally. This repository hosts the Next.js platform replacing the preserved legacy static portfolio (`legacy/`).
 
-### ✅ **Dynamic Features Implemented**
-- **Project Filtering & Search**: Filter projects by category and search by name
-- **Live Chat Widget**: Tawk.to integration for real-time customer support
-- **Dark/Light Mode Toggle**: User preference saved in localStorage
-- **Enhanced Contact Form**: Real-time validation and spam protection
-- **Scroll Animations**: Smooth fade-in animations on scroll
-- **Analytics Tracking**: Page visits, form submissions, and project clicks
-- **SEO Optimization**: Meta tags, Open Graph, and performance optimization
-- **Responsive Design**: Mobile-first approach with modern UI
+> **Current Status:** Phase 2 — Documentation & AI Governance (foundation initialized; public website pages, backend APIs, CMS, and admin dashboard are **not yet implemented**). See [project-management/STATUS.md](./project-management/STATUS.md).
 
-### 🎯 **Technical Stack**
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **Styling**: Custom CSS with CSS Variables
-- **Animations**: CSS Transitions & JavaScript Intersection Observer
-- **Forms**: Formspree integration
-- **Chat**: Tawk.to live chat widget
-- **Analytics**: Google Analytics + Custom tracking
-- **Performance**: Preloading, DNS prefetching, optimization
+## Current Tech Stack
 
-## 📁 Project Structure
+| Layer | Technology | Status |
+|---|---|---|
+| Framework | Next.js `16.5.3` (App Router, Turbopack) | Installed |
+| UI Runtime | React `19.3.1` | Installed |
+| Language | TypeScript `6.0.3` (strict mode) | Installed |
+| Styling | Tailwind CSS `4.3.5` (`@tailwindcss/postcss`) | Installed |
+| Icons & Utilities | `lucide-react`, `clsx`, `tailwind-merge` | Installed |
+| Quality Tooling | ESLint `9`, Prettier `3` (+ Tailwind plugin) | Installed |
+| Runtime | Node.js `22` / npm `10` | Configured |
+| Backend API | Next.js Route Handlers | Recommended (not yet built) |
+| Database | MongoDB Atlas | Proposed (pending approval/setup) |
+| Validation | Zod | Proposed (not yet installed) |
+| Media | Cloudinary | Proposed (not yet installed) |
+| Deployment | Vercel | Planned |
 
-```
-DataVerse-Technologies/
-├── index.html              # Main landing page
-├── css/
-│   ├── style.css           # Main styles with dark/light mode
-│   ├── media.css           # Responsive design
-│   └── button.css          # Button animations
-├── js/
-│   ├── script.js           # Typing animation
-│   └── app.js              # Main functionality
-├── pages/
-│   ├── about.html          # About page
-│   ├── projects.html       # Portfolio with filtering
-│   ├── resume.html         # Resume page
-│   ├── contact.html        # Contact form
-│   └── blog.html           # Blog page (placeholder)
-├── img/                    # Images and assets
-└── src/
-    └── data/
-        └── portfolioData.js # Portfolio data structure
+## Getting Started
+
+```powershell
+# Install dependencies
+npm install
+
+# Copy environment template
+Copy-Item .env.example .env.local
+
+# Run development server
+npm run dev
 ```
 
-## 🛠️ Setup Instructions
+Open `http://localhost:3000`.
 
-### **Local Development**
-1. Clone the repository
-2. Open `index.html` in your browser
-3. Or use a local server:
-   ```bash
-   # Python
-   python -m http.server 8000
-   
-   # Node.js
-   npx live-server
-   ```
+## Available Scripts
 
-### **Deployment**
-- **GitHub Pages**: Push to GitHub and enable Pages
-- **Netlify**: Drag and drop the folder
-- **Vercel**: Connect your GitHub repository
-- **Any Web Hosting**: Upload files to your server
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start Next.js development server |
+| `npm run build` | Create production build |
+| `npm run start` | Run production server locally |
+| `npm run lint` | Run ESLint checks |
+| `npm run typecheck` | Run TypeScript compiler check (`tsc --noEmit`) |
+| `npm run format` | Format files with Prettier |
+| `npm run format:check` | Verify formatting without modifying files |
 
-## 🎨 Customization
+## Project Structure
 
-### **Colors & Themes**
-Edit CSS variables in `css/style.css`:
-```css
-:root {
-  --color-primary: #191d2b;
-  --color-secondary: #64ffda;
-  --color-white: #ffffff;
-  /* ... more variables */
-}
+```text
+DataVerseTechnologies/
+├── .agents/               # AI rules, skills, and repeatable workflows
+├── .github/               # Pull request and issue templates
+├── docs/                  # Product, architecture, design, security, and SEO specs
+├── project-management/    # Status, roadmap milestones, backlog, blockers
+├── legacy/                # Preserved original static HTML/CSS/JS portfolio
+├── src/
+│   ├── app/               # Next.js App Router (layout, globals, robots, sitemap)
+│   ├── components/ui/     # Reusable UI primitives
+│   ├── lib/               # Site configuration and shared helpers
+│   └── types/             # Shared TypeScript types
+├── AGENTS.md              # AI coding agent entry point
+├── AI_RULES.md            # Central AI operating constitution
+├── CHANGELOG.md           # Notable project changes
+└── CONTRIBUTING.md        # Contribution and PR guidelines
 ```
 
-### **Projects**
-Add new projects in `pages/projects.html`:
-```html
-<div class="portfolio-item" data-category="web" data-title="Your Project">
-  <!-- Project content -->
-</div>
-```
+## Documentation Entry Points
 
-### **Contact Form**
-Update Formspree email in `pages/contact.html`:
-```html
-<form action="https://formsubmit.co/YOUR_EMAIL" method="POST">
-```
+- **AI Agents:** Start with [AGENTS.md](./AGENTS.md) and [AI_RULES.md](./AI_RULES.md).
+- **Overview & Scope:** [docs/00-project-overview.md](./docs/00-project-overview.md) and [docs/03-scope-and-features.md](./docs/03-scope-and-features.md).
+- **Architecture & Decisions:** [docs/07-system-architecture.md](./docs/07-system-architecture.md) and [docs/24-decisions-log.md](./docs/24-decisions-log.md).
+- **Roadmap:** [docs/04-roadmap.md](./docs/04-roadmap.md) and [project-management/MILESTONES.md](./project-management/MILESTONES.md).
+- **Progress:** [project-management/STATUS.md](./project-management/STATUS.md).
+- **Contributing:** [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-## 📊 Analytics & Tracking
+## License
 
-### **Google Analytics**
-1. Create a Google Analytics account
-2. Replace `G-XXXXXXXXXX` in `index.html` with your tracking ID
-
-### **Custom Analytics**
-- Page visits tracked in localStorage
-- Form submissions counted
-- Project clicks monitored
-- Access analytics via browser console
-
-## 🔧 Configuration
-
-### **Live Chat Widget**
-Update Tawk.to widget code in all HTML files:
-```javascript
-s1.src='https://embed.tawk.to/YOUR_WIDGET_CODE';
-```
-
-### **SEO Meta Tags**
-Update meta tags in `index.html`:
-- Description
-- Keywords
-- Open Graph tags
-- Twitter Card tags
-
-## 🚀 Performance Features
-
-- **Image Optimization**: Optimize images before uploading
-- **CSS Minification**: Use online tools to minify CSS
-- **JavaScript Minification**: Minify JS files for production
-- **CDN**: Use Cloudflare for better performance
-- **Caching**: Implement browser caching
-
-## 📱 Responsive Design
-
-- **Mobile-First**: Designed for mobile devices first
-- **Breakpoints**: 768px, 1024px, 1200px
-- **Flexible Layout**: CSS Grid and Flexbox
-- **Touch-Friendly**: Optimized for touch interactions
-
-## 🔒 Security Features
-
-- **Form Validation**: Client-side validation
-- **Spam Protection**: Formspree built-in protection
-- **HTTPS Ready**: Secure connections
-- **XSS Protection**: Input sanitization
-
-## 📈 Future Enhancements
-
-- [ ] Blog system with JSON-based content
-- [ ] Project management dashboard
-- [ ] Multi-language support
-- [ ] Advanced analytics dashboard
-- [ ] PWA features
-- [ ] Push notifications
-- [ ] Offline support
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 👨‍💻 Author
-
-**Umair Ahmed Ansari**
-- Email: umair.ansari.92@gmail.com
-- LinkedIn: [Umair Ansari](https://www.linkedin.com/in/umair-ansari-a55251b2/)
-- GitHub: [umairansari92](https://github.com/umairansari92)
-
-## 🙏 Acknowledgments
-
-- Font Awesome for icons
-- Google Fonts for typography
-- Tawk.to for live chat
-- Formspree for form handling
-- Vercel for hosting
-
----
-
-**DataVerse Technologies** - Delivering innovative solutions with cutting-edge technologies. 
+Private / Proprietary — DataVerse Technologies.
