@@ -1,0 +1,219 @@
+.art {
+  aspect-ratio: 1.57;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff24;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.product {
+  background: linear-gradient(
+    41deg,
+    #212044,
+    #6462b0 35%,
+    #b2b5f5 65%,
+    #8884c5 70%,
+    #4d488e 89%,
+    #34305f
+  );
+}
+.product:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 16%, #9997ed, transparent 56%),
+    linear-gradient(
+      34deg,
+      transparent 39%,
+      #c5cfff55 47%,
+      #eeeaff55 49%,
+      transparent 65%
+    );
+}
+.cvBrand,
+.farmTitle {
+  position: absolute;
+  top: 11%;
+  left: 7%;
+  font-size: 5.5cqw;
+  letter-spacing: -0.07em;
+  font-weight: 630;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+.cvMark {
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #5e50cb;
+  width: 5.95cqw;
+  height: 5.95cqw;
+  border-radius: 1.55cqw;
+  font-size: 4.6cqw;
+  font-weight: 850;
+  letter-spacing: 0;
+  font-style: italic;
+  padding-right: 0.35cqw;
+}
+.productView {
+  display: flex;
+  gap: 1.7cqw;
+  position: absolute;
+  top: 30%;
+  left: 9%;
+  width: 85%;
+  transform: perspective(700px) rotate(-7deg) rotateY(-6deg);
+  transition: transform 0.8s cubic-bezier(0.18, 0.65, 0.2, 1);
+  align-items: flex-start;
+}
+.miniSidebar,
+.miniResume {
+  box-shadow:
+    0 2cqw 5cqw #12133144,
+    0 1cqw 1.5cqw #1213311a;
+  overflow: hidden;
+  border-radius: 1.9cqw;
+}
+.miniSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  background: #1d1d31;
+  color: #c4c5d8;
+  padding: 2cqw 1.55cqw 4cqw;
+  font-size: 2.1cqw;
+  width: 34%;
+  margin-top: 6cqw;
+}
+.miniSidebar b {
+  margin: 1.2cqw 1cqw 2.5cqw;
+  color: white;
+  font-size: 2.55cqw;
+}
+.miniSidebar > span {
+  border-radius: 1cqw;
+  padding: 1.25cqw 1.5cqw;
+}
+.miniActive {
+  background: #7263e7;
+  color: #fff;
+}
+.miniResume {
+  width: 66%;
+  container-type: inline-size;
+}
+.farm {
+  background: #382315;
+}
+.farm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+.farm:before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, #100a0580, transparent 65%);
+}
+.farmTitle {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 0.97;
+  font-size: 8.2cqw;
+  letter-spacing: -0.058em;
+  text-shadow: 0 2px 8px #190f1c21;
+  z-index: 2;
+}
+.farmChat {
+  position: absolute;
+  bottom: 10%;
+  left: 7%;
+  padding: 2.2cqw 3.5cqw;
+  display: flex;
+  gap: 1.5cqw;
+  align-items: center;
+  border-radius: 5cqw;
+  color: #fff;
+  font-size: 2.5cqw;
+  font-weight: 520;
+  background: #181308aa;
+  backdrop-filter: blur(10px);
+  border: 1px solid #fff4;
+  z-index: 2;
+}
+button:hover .farm img {
+  transform: scale(1.06);
+}
+button:hover .productView {
+  transform: perspective(700px) translateY(-3cqw) rotate(-3deg) scale(1.02);
+}
+.paper {
+  display: flex;
+  flex-direction: column;
+  color: #343445;
+  background: white;
+  letter-spacing: -0.02em;
+  padding: 8cqw;
+  gap: 1.4cqw;
+  font-size: 3.4cqw;
+  line-height: 1.48;
+  --color: var(--accent, #5343b6);
+}
+.paperName {
+  font-size: 8cqw;
+  font-weight: 680;
+  color: var(--color);
+  letter-spacing: -0.06em;
+  line-height: 1.2;
+}
+.paper b {
+  font-size: 3.6cqw;
+  color: var(--color);
+  margin-top: 3.5cqw;
+  border-bottom: 1px solid #d2d2db;
+  padding-bottom: 0.6cqw;
+}
+.paper .role {
+  font-size: 4.2cqw;
+  font-weight: 545;
+}
+.paper .contact {
+  font-size: 3cqw;
+  color: #636375;
+}
+.classic .paper {
+  font-family: Georgia, serif;
+  font-size: 3.8cqw;
+}
+.classic .paperName,
+.classic .role,
+.classic .contact {
+  text-align: center;
+}
+.classic .paper b {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.compact .paper {
+  padding: 6cqw;
+  gap: 1cqw;
+  border-left: 3cqw solid var(--color);
+}
+.compact .paper b {
+  margin-top: 2.6cqw;
+  border: none;
+}

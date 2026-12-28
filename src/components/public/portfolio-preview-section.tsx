@@ -1,54 +1,35 @@
-import Link from "next/link";
-import { FolderKanban } from "lucide-react";
-import { getButtonClassName } from "@/components/ui/button";
+import { CirclePlay } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { ProjectDemo } from "./home/demos";
 
-/**
- * Intentionally displays no fabricated projects, client logos, or unverified metrics.
- * Published case studies will appear here automatically once verified and managed
- * through the upcoming portfolio CMS (Phases 5 & 9).
- */
+// Simulations stay separate from verified entries on the portfolio route.
 export function PortfolioPreviewSection() {
   return (
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="bg-surface-subtle text-ink-primary border-border-light scroll-mt-18 border-b py-20 sm:py-24"
+      className="scroll-mt-24 pb-16 lg:pb-24"
     >
-      <Container>
-        <div className="bg-surface-light border-border-light grid gap-8 rounded-lg border p-8 sm:p-10 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-4 lg:col-span-8">
-            <SectionHeading
-              id="work-heading"
-              eyebrow="Selected Work"
-              title="Verified Case Studies Are Being Prepared"
-              description="We publish only real, verified project details — complete with the business problem, solution architecture, and actual outcomes. Our curated case-study library is currently under review before publication."
-              tone="light"
-            />
-          </div>
-
-          <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">
-            <span
+      <Container className="px-[5.5%] lg:px-8">
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-9">
+          <h2
+            id="work-heading"
+            className="text-[1.65rem] font-semibold tracking-[-.05em] sm:text-4xl lg:text-[2.6rem]"
+          >
+            Selected work
+          </h2>
+          <span className="flex items-center gap-2 text-sm text-slate-300">
+            <CirclePlay
+              className="hidden min-[400px]:block"
+              size={18}
               aria-hidden="true"
-              className="bg-brand-blue/10 text-brand-blue inline-flex h-12 w-12 items-center justify-center rounded-md"
-            >
-              <FolderKanban className="h-6 w-6" />
-            </span>
-            <p className="text-ink-secondary text-sm lg:text-right">
-              Want to review relevant work samples directly? Request a walkthrough
-              during a discovery conversation.
-            </p>
-            <Link
-              href="/portfolio"
-              className={getButtonClassName({
-                variant: "outlineLight",
-                size: "md",
-              })}
-            >
-              Visit Portfolio Page
-            </Link>
-          </div>
+            />
+            Interactive demos
+          </span>
+        </div>
+        <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
+          <ProjectDemo kind="resume" />
+          <ProjectDemo kind="farm" />
         </div>
       </Container>
     </section>

@@ -1,61 +1,81 @@
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { Globe2, Mail } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { companyValuePillars, siteConfig } from "@/lib/site-config";
+import { getButtonClassName } from "@/components/ui/button";
+import { siteConfig } from "@/lib/site-config";
+import { ProjectBrief } from "./home/project-brief";
 
 export function CompanyIntroSection() {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="bg-brand-white text-ink-primary border-border-light scroll-mt-18 border-b py-20 sm:py-24"
+      className="scroll-mt-16 py-16 lg:py-22"
     >
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-6 lg:col-span-6">
-            <SectionHeading
-              id="about-heading"
-              eyebrow="About DataVerse Technologies"
-              title="Technology Built Around Real Business Problems."
-              description={siteConfig.coreMessage}
-              tone="light"
-            />
-            <p className="text-ink-secondary max-w-xl text-base leading-relaxed">
-              Founded by{" "}
-              <strong className="text-ink-primary font-semibold">
-                {siteConfig.founder.name}
-              </strong>{" "}
-              and operating from {siteConfig.founder.location}, DataVerse Technologies
-              partners with businesses through remote, contract, and project-based
-              engagements — bringing practical engineering without agency bloat.
-            </p>
-          </div>
-
-          <div className="grid gap-5 lg:col-span-6">
-            {companyValuePillars.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="bg-surface-light border-border-light rounded-lg border p-6"
-              >
-                <div className="flex items-start gap-3">
-                  <CheckCircle2
-                    className="text-brand-blue mt-0.5 h-5 w-5 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-ink-primary text-lg font-semibold">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-ink-secondary text-sm leading-relaxed">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
+      <Container className="grid gap-8 px-[5.5%] md:grid-cols-[2fr_3fr] md:gap-[6%] lg:px-8">
+        <div>
+          <h2
+            id="about-heading"
+            className="text-3xl font-semibold tracking-[-.045em] md:text-[2.65rem]"
+          >
+            Meet {siteConfig.founder.name}
+          </h2>
+          <p className="mt-4 flex items-center gap-2 text-sm text-slate-300">
+            <Globe2 size={17} aria-hidden="true" />
+            Pakistan · Working worldwide
+          </p>
+        </div>
+        <div>
+          <p className="text-xl leading-relaxed tracking-tight text-slate-100">
+            I’m {siteConfig.founder.name}, the founder and developer behind DataVerse
+            Technologies. I work with business owners to turn the way they handle
+            inquiries, bookings, and orders into software their teams can use.
+          </p>
+          <p className="mt-5 text-lg leading-relaxed text-slate-300">
+            You’ll work with me directly. We’ll walk through each prototype together so
+            you can see exactly what changes for your customers and your team.
+          </p>
+          <div className="mt-6 flex gap-6 text-sky-300">
+            <Link href="/founder" className="hover:underline">
+              About Umair
+            </Link>
+            <Link href="/about" className="hover:underline">
+              Why DataVerse
+            </Link>
           </div>
         </div>
       </Container>
+    </section>
+  );
+}
+
+export function HomepageContact() {
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="scroll-mt-20 bg-[radial-gradient(ellipse_55%_95%_at_bottom,#142d56,transparent)] px-5 py-20 text-center lg:py-28"
+    >
+      <h2
+        id="contact-heading"
+        className="text-4xl font-semibold tracking-[-.05em] text-balance lg:text-6xl"
+      >
+        What would you like to build?
+      </h2>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <ProjectBrief />
+        <a
+          className={getButtonClassName({
+            size: "lg",
+            variant: "outline",
+            className: "rounded-xl px-4 text-sm lg:text-base",
+          })}
+          href={"mailto:" + siteConfig.provisionalContact.email}
+        >
+          <Mail size={17} aria-hidden="true" />
+          Email us
+        </a>
+      </div>
     </section>
   );
 }

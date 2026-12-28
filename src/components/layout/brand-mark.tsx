@@ -1,3 +1,7 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -7,6 +11,29 @@ export interface BrandMarkProps {
 }
 
 export function BrandMark({ className }: BrandMarkProps) {
+  if (usePathname() === "/")
+    return (
+      <Link
+        href="/"
+        className={cn(
+          "inline-flex items-center gap-2 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400",
+          className,
+        )}
+        aria-label={siteConfig.name + " home"}
+      >
+        <Image
+          src="/home/dataverse.svg"
+          alt=""
+          width={44}
+          height={30}
+          unoptimized
+          className="w-9 sm:w-11"
+        />
+        <span className="font-display text-[1.2rem] font-bold tracking-[-.05em] text-white sm:text-2xl">
+          DataVerse
+        </span>
+      </Link>
+    );
   return (
     <Link
       href="/"

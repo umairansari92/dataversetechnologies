@@ -11,7 +11,7 @@ Establishes interaction, layout, and usability standards for both the public web
 - **Scannable hierarchy:** Use concise paragraphs, structured grids, clean dividers, and generous whitespace.
 - **Mobile-first responsiveness:** Test layouts cleanly across phone, tablet, laptop, and wide desktop breakpoints.
 
-## Homepage Section Blueprint (Target — Not Yet Built)
+## Homepage Section Blueprint (Target)
 
 1. Hero (eyebrow, headline, supporting copy, primary/secondary CTA)
 2. What we build / positioning statement
@@ -23,6 +23,14 @@ Establishes interaction, layout, and usability standards for both the public web
 8. Founder introduction (Umair — factual only)
 9. Frequently asked questions
 10. Strong conversion CTA & structured footer
+
+## Homepage preview for owner review
+
+The cinematic option keeps the approved headline fixed and animates the division label above it. The canvas supports dragging and arrow keys. Motion can be paused and starts off for visitors who request reduced motion. A local poster appears before rendering, and a short silent video loads only for browsers without usable WebGL when motion is enabled.
+
+Interactive examples appear directly after the hero. The resume uses sample content and the farm visit is a simulation. Neither is a published client case study. The services panel links to all six existing service pages. The industry examples, process, founder, FAQ and contact sections explain the next steps.
+
+The project brief stays in the open dialog. Only the visitor can open an external draft and send it. There is no form submission, booking, database write, or inquiry API. Contact details remain provisional under PEN-005. This option is awaiting approval.
 
 ## Admin Dashboard UX Principles
 

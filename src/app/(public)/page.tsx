@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { CompanyIntroSection } from "@/components/public/company-intro-section";
-import { ContactCtaSection } from "@/components/public/contact-cta-section";
+import {
+  CompanyIntroSection,
+  HomepageContact,
+} from "@/components/public/company-intro-section";
 import { HeroSection } from "@/components/public/hero-section";
 import { IndustriesSection } from "@/components/public/industries-section";
 import { PortfolioPreviewSection } from "@/components/public/portfolio-preview-section";
@@ -10,9 +12,12 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${siteConfig.name} — ${siteConfig.positioning}`,
+    absolute: `${siteConfig.name} | ${siteConfig.positioning}`,
   },
   description: siteConfig.description,
+  ...(process.env.VERCEL_ENV === "preview"
+    ? { robots: { index: false, follow: false } }
+    : {}),
 };
 
 /**
@@ -51,12 +56,13 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: organizationStructuredData }}
       />
       <HeroSection />
-      <CompanyIntroSection />
+      <PortfolioPreviewSection />
       <ServicesSection />
       <IndustriesSection />
       <ProcessSection />
-      <PortfolioPreviewSection />
-      <ContactCtaSection />
+      <CompanyIntroSection />
+      <ProcessSection faq />
+      <HomepageContact />
     </>
   );
 }

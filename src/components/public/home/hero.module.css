@@ -1,0 +1,154 @@
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse 50% 70% at 76% 44%, #142d56a1, transparent);
+}
+.layout {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(33rem, 46vw, 42rem);
+}
+.copy {
+  width: 56%;
+  padding: clamp(3.6rem, 5.7vw, 5.6rem) 0;
+  position: relative;
+  z-index: 1;
+}
+.headline {
+  font-size: clamp(2.38rem, 4.85vw, 4.38rem);
+  font-weight: 650;
+  line-height: 1.115;
+  letter-spacing: -0.05em;
+  word-spacing: 0.028em;
+  margin-left: -0.045em;
+}
+.headline span {
+  display: block;
+  width: fit-content;
+}
+.accent {
+  color: #7dd3fc;
+  background: linear-gradient(100deg, #91ddff, #55baff 48%, #7ba1ff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.visual {
+  position: absolute;
+  height: 100%;
+  width: 52%;
+  right: -4.7%;
+  top: 0;
+}
+.scene {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+.scene > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.poster,
+.video {
+  transform: rotate(var(--spin, 0rad));
+}
+.scene:has([data-rendered]) .poster {
+  visibility: hidden;
+}
+.scene [data-rendered] {
+  opacity: 1;
+}
+.scene:has(.video[data-rendered]) {
+  mix-blend-mode: screen;
+}
+.video {
+  opacity: 0;
+  mask-image: radial-gradient(circle closest-side, #000 91%, transparent 100%);
+}
+.canvas {
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+  border-radius: 50%;
+  opacity: 0;
+}
+.canvas:active {
+  cursor: grabbing;
+}
+.scene:has(:focus-visible) {
+  outline: 2px solid #38bdf8;
+  outline-offset: -1.5rem;
+  border-radius: 50%;
+}
+.controls {
+  position: absolute;
+  bottom: 5%;
+  right: 9%;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.83rem;
+  color: #b6c6da;
+}
+.caret {
+  width: 1.5px;
+  height: 1em;
+  background: #38bdf8;
+  margin-left: -0.48rem;
+  animation: typeCursor 1.1s ease-in-out infinite;
+}
+@keyframes typeCursor {
+  0%,
+  38%,
+  100% {
+    opacity: 1;
+  }
+  54%,
+  81% {
+    opacity: 0.12;
+  }
+}
+@media (max-width: 767px) {
+  .layout {
+    display: block;
+    min-height: 0;
+  }
+  .copy {
+    width: 100%;
+    padding: 2.7rem 0 0;
+  }
+  .headline {
+    font-size: min(9.45vw, 3.75rem);
+  }
+  .visual {
+    position: relative;
+    width: 100%;
+    height: min(100vw, 30rem);
+    right: auto;
+    margin-top: 0.8rem;
+  }
+  .scene {
+    width: min(93vw, 28rem);
+    top: 46%;
+  }
+  .controls {
+    right: 0;
+    bottom: 0.8rem;
+  }
+  .hero {
+    background: radial-gradient(ellipse 83% 44% at 50% 69%, #1736659e, transparent);
+  }
+}
+@media (forced-colors: active) {
+  .accent {
+    -webkit-text-fill-color: currentColor;
+  }
+}
