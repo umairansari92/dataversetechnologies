@@ -4,6 +4,10 @@
 
 Ensures consistent voice, approved messaging, and factual accuracy across all pages, metadata, case studies, and documentation.
 
+## Local creative revision
+
+The review branch uses “Web, AI and automation working as one.” with “Explore services” and “Let’s talk”. Describe the customer journey from question to confirmed order. Product samples, preset replies and simulated workflow steps are always identified. The previous production wording follows for reference.
+
 ## Approved Core Messaging
 
 - **Brand name:** DataVerse Technologies

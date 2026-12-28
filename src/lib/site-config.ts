@@ -79,9 +79,9 @@ export const siteConfig = {
   slogan: "Innovate. Automate. Accelerate.",
   positioning: "Web Development | AI Solutions | Business Automation",
   eyebrow: "Web Development · AI Solutions · Business Automation",
-  heroHeadline: "We Build Digital Solutions That Move Businesses Forward.",
+  heroHeadline: "Web, AI and automation working as one.",
   heroSupportingText:
-    "We turn business challenges into practical digital products, intelligent AI solutions and automated workflows.",
+    "We build websites, AI assistants and connected tools that take customers from their first question to a confirmed order.",
   coreMessage:
     "We don't just build digital products. We solve business problems through technology.",
   description:
@@ -106,12 +106,11 @@ export const siteConfig = {
 } as const;
 
 export const primaryNavigationLinks: readonly NavigationLink[] = [
-  { label: "About", href: "/about" },
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Industries", href: "/industries" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Process", href: "/process" },
-  { label: "Insights", href: "/insights" },
+  { label: "About", href: "/about" },
+  { label: "Our process", href: "/process" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const serviceDivisions: readonly ServiceDivision[] = [
@@ -267,43 +266,16 @@ export const industriesServed: readonly IndustryItem[] = [
   },
 ] as const;
 
-export const developmentProcessSteps: readonly ProcessStep[] = [
-  {
-    stepNumber: "01",
-    title: "Discovery & Requirements",
-    description:
-      "We start by understanding your business goals, operational bottlenecks, and audience before recommending any technology.",
-  },
-  {
-    stepNumber: "02",
-    title: "Planning & Solution Design",
-    description:
-      "You receive a practical solution plan defining deliverables, security boundaries, SEO structure, and realistic milestones.",
-  },
-  {
-    stepNumber: "03",
-    title: "Development & Integration",
-    description:
-      "Solutions are built in clean, maintainable increments with strict typing, validation, accessibility, and regular progress reviews.",
-  },
-  {
-    stepNumber: "04",
-    title: "Testing, Deployment & Ongoing Support",
-    description:
-      "We deploy after verification checks, provide clear handover documentation, and support ongoing maintenance or enhancements.",
-  },
-] as const;
-
 export const companyValuePillars = [
   {
     title: "Business-First Thinking",
     description:
-      "Technology is selected to solve a concrete business problem — never added simply to follow a trend.",
+      "Technology is selected to solve a concrete business problem, never added simply to follow a trend.",
   },
   {
     title: "Direct Founder-Led Accountability",
     description:
-      "Work directly with Umair on discovery, architecture, and delivery — with collaborative specialists brought in when project scope calls for it.",
+      "Work directly with Umair on discovery, architecture, and delivery, with collaborative specialists brought in when project scope calls for it.",
   },
   {
     title: "Security, SEO & Maintainability",

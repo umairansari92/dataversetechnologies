@@ -1,5 +1,9 @@
 # 19 — Testing Strategy
 
+## Public experience regression tests
+
+After a production build run `VERCEL_ENV=production node --test tests/*.test.mjs`. The suite reads the compiled static pages and starts a loopback server on an ephemeral port to check the draft contract. Exercise the three connected examples, both product demos, form review and edit, failure feedback, keyboard focus return, reduced motion, unavailable WebGL and context restoration in a browser. Repeat with the narrowest supported screen and a wide display.
+
 ## Purpose
 
 Defines quality gates now and automated testing layers to adopt as application logic expands.

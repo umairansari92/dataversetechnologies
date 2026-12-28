@@ -1,166 +1,258 @@
-import { createRenderer } from "./knot-renderer";
+import { Scene, PerspectiveCamera, WebGLRenderer } from "three";
+import { release, ribbon } from "./knot-renderer";
+import type { ServiceDivisionId } from "@/lib/site-config";
 
-export function animateKnot(
-  canvas: HTMLCanvasElement,
-  film: HTMLVideoElement,
-  playbackBlocked: () => void,
-) {
-  const events = new AbortController();
-  const options = { signal: events.signal };
-  let renderer = createRenderer(canvas);
-  let isPlaying = false,
-    isVisible = false;
-  let frameId = 0,
-    previousTime = 0,
-    phase = 0;
-  let rotationX = 0,
-    rotationY = 0,
-    velocityX = 0,
-    velocityY = 0;
-  let pointer: { id: number; x: number; y: number } | null = null;
-  const canAnimate = () => isPlaying && isVisible && !document.hidden && !pointer;
+export type ModelName = "ribbon" | ServiceDivisionId;
 
-  function draw(now: number) {
-    frameId = 0;
-    if (!renderer || !isVisible || document.hidden) return;
-    const elapsedSeconds = Math.min(0.045, (now - previousTime) / 1000);
-    previousTime = now;
-    if (canAnimate()) {
-      phase = (phase + elapsedSeconds * 0.33) % (Math.PI * 2);
-      rotationX += velocityX * elapsedSeconds;
-      rotationY += velocityY * elapsedSeconds;
-      velocityX *= Math.exp(-5 * elapsedSeconds);
-      velocityY *= Math.exp(-5 * elapsedSeconds);
-      frameId = requestAnimationFrame(draw);
-    }
-    renderer.draw(phase, rotationX, rotationY);
-    if (!canvas.hasAttribute("data-rendered")) canvas.setAttribute("data-rendered", "");
-  }
-  function syncPlayback() {
-    if (renderer) {
-      if (!frameId && isVisible && !document.hidden)
-        frameId = requestAnimationFrame(draw);
-      return;
-    }
-    if (!canAnimate()) {
-      film.pause();
-      return;
-    }
-    if (!film.hasAttribute("src")) film.src = "/home/knot.mp4";
-    film.playbackRate = 0.8;
-    film.play().catch((error: unknown) => {
-      if (
-        !events.signal.aborted &&
-        !(error instanceof DOMException && error.name === "AbortError")
-      )
-        playbackBlocked();
+// The renderer is shared even when the edges of two sections are in view.
+// The visible canvases retain the last frame while paused or offscreen.
+let renderer: WebGLRenderer | undefined;
+let clients = 0;
+let drawing: HTMLCanvasElement | undefined;
+let disposal: number | undefined;
+function acquire(context: WebGL2RenderingContext) {
+  window.clearTimeout(disposal);
+  if (!renderer) {
+    renderer = new WebGLRenderer({
+      canvas: context.canvas,
+      context,
+      alpha: true,
+      antialias: true,
     });
   }
-  function rotate(horizontal: number, vertical: number) {
-    rotationX += horizontal;
-    rotationY += vertical;
-    if (!renderer) {
-      const turns = (rotationX + rotationY) / (2 * Math.PI);
-      if (Number.isFinite(film.duration) && film.duration > 0)
-        film.currentTime = (((turns % 1) + 1) % 1) * film.duration;
-      canvas.parentElement?.style.setProperty(
-        "--spin",
-        String((rotationX + rotationY) * 0.5) + "rad",
-      );
-    }
-    syncPlayback();
+  clients++;
+  return renderer;
+}
+function relinquish() {
+  if (--clients === 0) {
+    // Reuse the same context across sections, including short gaps between them.
+    disposal = window.setTimeout(() => {
+      renderer?.dispose();
+      renderer = undefined;
+    }, 3500);
   }
+}
+
+export async function animateKnot(
+  canvas: HTMLCanvasElement,
+  gl: WebGL2RenderingContext,
+  software: boolean,
+  name: ModelName,
+  signal: AbortSignal,
+  available: (ready: boolean) => void,
+) {
+  const compact =
+    software ||
+    matchMedia("(max-width:700px)").matches ||
+    navigator.hardwareConcurrency <= 4;
+  const target = canvas.getContext("2d");
+  if (!target || signal.aborted) return;
+  const engine = acquire(gl);
+
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(38, 1, 0.1, 30);
+  camera.position.z = 8;
+  // Wait for the GPU to finish before copying the frame. Reading directly
+  // after render can stall the main thread on slower graphics processors.
+  let pending: WebGLSync | null = null;
+  let ready = false,
+    dirty = true;
+  let frame = 0,
+    seconds = 0,
+    last = 0,
+    angle = 0,
+    tilt = 0,
+    hover = 0,
+    playing = false,
+    lost = false;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    last = 0;
+    if (pending) {
+      gl.deleteSync(pending);
+      pending = null;
+      drawing = undefined;
+    }
+  }
+  const size = new ResizeObserver(() => {
+    const limit = software ? 640 : compact ? 600 : 1120;
+    const width = Math.max(
+      1,
+      Math.min(
+        limit,
+        Math.round(
+          canvas.clientWidth * Math.min(devicePixelRatio, compact ? 1.25 : 1.65),
+        ),
+      ),
+    );
+    if (width !== canvas.width || width !== canvas.height) {
+      canvas.width = canvas.height = width;
+      requestRender();
+    }
+  });
+  signal.addEventListener(
+    "abort",
+    () => {
+      stop();
+      size.disconnect();
+      release(scene);
+      relinquish();
+    },
+    { once: true },
+  );
+  const sculpture =
+    name === "ribbon"
+      ? await ribbon(compact)
+      : (await import("../services/models")).createDivision(name, compact);
+  if (signal.aborted) {
+    release(sculpture.model);
+    return;
+  }
+  scene.add(sculpture.model);
+  engine.domElement.addEventListener(
+    "webglcontextlost",
+    (event) => {
+      event.preventDefault();
+      lost = true;
+      ready = false;
+      stop();
+      available(false);
+    },
+    { signal },
+  );
+  engine.domElement.addEventListener(
+    "webglcontextrestored",
+    () => {
+      lost = false;
+      schedule();
+    },
+    { signal },
+  );
+  lost = gl.isContextLost();
+  if (!lost) await engine.compileAsync(scene, camera);
+  if (signal.aborted) return;
+
+  function requestRender() {
+    dirty = true;
+    schedule();
+  }
+  function schedule() {
+    if (!signal.aborted && !frame && !lost && !document.hidden)
+      frame = requestAnimationFrame(draw);
+  }
+  function draw(now: number) {
+    frame = 0;
+    if (!engine || !target || lost || document.hidden || signal.aborted) return;
+    if (pending) {
+      const status = gl.clientWaitSync(pending, 0, 0);
+      if (status === gl.TIMEOUT_EXPIRED) {
+        schedule();
+        return;
+      }
+      gl.deleteSync(pending);
+      pending = null;
+      drawing = undefined;
+      if (status === gl.WAIT_FAILED) {
+        available(false);
+        return;
+      }
+      target.clearRect(0, 0, canvas.width, canvas.height);
+      target.drawImage(engine.domElement, 0, 0);
+      if (!ready) {
+        ready = true;
+        available(true);
+      }
+      if (playing || dirty) schedule();
+      return;
+    }
+    if (drawing) {
+      schedule();
+      return;
+    }
+    if (playing && last && now - last < (software ? 50 : compact ? 40 : 30)) {
+      schedule();
+      return;
+    }
+    if (playing && last) seconds += Math.min(0.09, (now - last) / 1000);
+    last = now;
+    dirty = false;
+    sculpture.model.rotation.set(tilt, angle + hover, 0);
+    sculpture.update(seconds);
+    try {
+      if (engine.domElement.width !== canvas.width)
+        engine.setSize(canvas.width, canvas.width, false);
+      engine.render(scene, camera);
+      pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      if (pending) {
+        drawing = canvas;
+        schedule();
+        return;
+      }
+      target.clearRect(0, 0, canvas.width, canvas.height);
+      target.drawImage(engine.domElement, 0, 0);
+    } catch {
+      stop();
+      available(false);
+      return;
+    }
+    if (!ready) {
+      ready = true;
+      available(true);
+    }
+    if (playing || dirty) schedule();
+  }
+
+  let drag: { pointer: number; left: number; top: number } | null = null;
   canvas.addEventListener(
     "pointerdown",
     (event) => {
-      if (pointer || event.button !== 0) return;
       canvas.setPointerCapture(event.pointerId);
-      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      velocityX = velocityY = 0;
-      syncPlayback();
+      drag = { pointer: event.pointerId, left: event.clientX, top: event.clientY };
     },
-    options,
+    { signal },
   );
   canvas.addEventListener(
     "pointermove",
     (event) => {
-      if (!pointer || pointer.id !== event.pointerId) return;
-      const scale = 5 / canvas.clientWidth;
-      const horizontal = (event.clientX - pointer.x) * scale,
-        vertical = (event.clientY - pointer.y) * scale;
-      velocityX = Math.max(-3, Math.min(3, horizontal * 24));
-      velocityY = Math.max(-3, Math.min(3, vertical * 24));
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      rotate(horizontal, vertical);
+      if (drag && event.pointerId === drag.pointer) {
+        angle += (event.clientX - drag.left) * 0.009;
+        tilt += (event.clientY - drag.top) * 0.008;
+        drag.left = event.clientX;
+        drag.top = event.clientY;
+      } else if (playing && event.pointerType === "mouse") {
+        hover = (event.offsetX / canvas.clientWidth - 0.5) * 0.26;
+      } else return;
+      requestRender();
     },
-    options,
+    { signal },
   );
   canvas.addEventListener(
     "lostpointercapture",
     () => {
-      pointer = null;
-      syncPlayback();
+      drag = null;
     },
-    options,
+    { signal },
   );
   canvas.addEventListener(
     "keydown",
     (event) => {
-      const steps: Record<string, [number, number]> = {
-        ArrowLeft: [-0.25, 0],
-        ArrowRight: [0.25, 0],
-        ArrowDown: [0, 0.25],
-        ArrowUp: [0, -0.25],
-      };
-      const step = steps[event.key];
-      if (step) {
-        event.preventDefault();
-        rotate(...step);
-      }
+      if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key))
+        return;
+      event.preventDefault();
+      angle +=
+        event.key === "ArrowRight" ? 0.18 : event.key === "ArrowLeft" ? -0.18 : 0;
+      tilt += event.key === "ArrowDown" ? 0.18 : event.key === "ArrowUp" ? -0.18 : 0;
+      requestRender();
     },
-    options,
+    { signal },
   );
-  canvas.addEventListener(
-    "webglcontextlost",
-    () => {
-      renderer?.dispose();
-      renderer = null;
-      canvas.removeAttribute("data-rendered");
-      syncPlayback();
-    },
-    options,
-  );
-  film.addEventListener(
-    "loadeddata",
-    () => film.setAttribute("data-rendered", ""),
-    options,
-  );
-  film.addEventListener("error", playbackBlocked, options);
-  document.addEventListener("visibilitychange", syncPlayback, options);
-  const viewport = new IntersectionObserver(([entry]) => {
-    isVisible = entry?.isIntersecting ?? false;
-    syncPlayback();
-  });
-  const bounds = new ResizeObserver(() => {
-    renderer?.resize();
-    syncPlayback();
-  });
-  renderer?.resize();
-  viewport.observe(canvas);
-  bounds.observe(canvas);
-  return {
-    play(shouldPlay: boolean) {
-      isPlaying = shouldPlay;
-      syncPlayback();
-    },
-    dispose() {
-      events.abort();
-      viewport.disconnect();
-      bounds.disconnect();
-      cancelAnimationFrame(frameId);
-      film.pause();
-      renderer?.dispose();
-    },
+  size.observe(canvas);
+  requestRender();
+  return (run: boolean) => {
+    playing = run;
+    if (!playing) stop();
+    requestRender();
   };
 }

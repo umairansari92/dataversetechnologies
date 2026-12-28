@@ -1,0 +1,63 @@
+.form {
+  overflow-wrap: anywhere;
+}
+.form fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.form label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+.form label span {
+  font-weight: 400;
+  color: var(--foreground-muted);
+}
+.form :is(input, select, textarea):not([hidden]) {
+  width: 100%;
+  display: block;
+  font-size: 1rem;
+  color: var(--foreground);
+  background: var(--background-secondary);
+  border: 1px solid #899cbe69;
+  padding: 0.78rem 0.85rem;
+  border-radius: var(--radius);
+  transition:
+    background var(--speed),
+    border-color var(--speed);
+}
+.form textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+.form ::placeholder {
+  color: #939fb5;
+}
+.form :is(input, select, textarea):focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.form [aria-invalid="true"] {
+  border-color: #ffa6ae !important;
+}
+.form fieldset p {
+  font-size: 0.86rem;
+  color: #ffb6bc;
+  margin-top: 0.4rem;
+}
+@media (max-width: 40rem) {
+  .form fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (scripting: none) {
+  .form {
+    display: none;
+  }
+}

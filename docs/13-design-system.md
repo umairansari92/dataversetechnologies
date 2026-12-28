@@ -4,6 +4,10 @@
 
 Defines the visual language and token foundation already wired into [src/app/globals.css](../src/app/globals.css) and [src/app/layout.tsx](../src/app/layout.tsx).
 
+## Midnight experience
+
+The branch keeps the brand palette below as the base. Semantic variables in `globals.css` define the darker canvas, indigo bands, raised surfaces, foreground and muted text, primary and secondary accents, lines, gradients and motion. Use `.paper` for contrasting task areas. The display gradient is reserved for emphasis in headings. Use `.frame` with its 82rem maximum and fluid gutters, `.band` for vertical rhythm, and `.split` for two-part sections that collapse on narrow screens. Display and heading sizes use clamp. Dialogs, menus and inputs use the same focus and corner treatment. Reduced motion disables animated entrances and autoplay.
+
 ## Brand Personality
 
 Premium, confident, technically sophisticated, authentic, and founder-led — never a student portfolio, generic template, gaming theme, or flashy AI hype page.
@@ -29,7 +33,7 @@ _(Balanced light sections will introduce dark slate/navy foreground ink with WCA
 
 ## Layout Rhythm & Restraint
 
-- Container max width: `max-w-7xl` with generous horizontal padding (`px-6 lg:px-8`).
+- The shared public frame has a maximum width of 82rem. Compact reading pages keep the narrower Container primitive.
 - Alternate dark hero/statement bands with clean light content bands.
 - Restrained border radius (avoid overly pill-shaped/bubble cards everywhere).
 - Subtle gradients and refined hover transitions only — **no** excessive glow, glassmorphism spam, or heavy distracting animations.

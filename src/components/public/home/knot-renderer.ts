@@ -1,93 +1,109 @@
-import { vertexShaderSource, fragmentShaderSource } from "./knot-shaders";
+import {
+  Group,
+  Mesh,
+  Points,
+  LineSegments,
+  InstancedMesh,
+  BufferGeometry,
+  Float32BufferAttribute,
+  PointsMaterial,
+  MeshBasicMaterial,
+  TorusGeometry,
+  SphereGeometry,
+  AdditiveBlending,
+  type Material,
+  type Object3D,
+} from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { glassMaterial } from "./knot-shaders";
 
-// A UV grid with duplicated seams wraps around the curve in the vertex shader.
-function makeGrid() {
-  const rows = 400,
-    columns = 104,
-    stride = columns + 1;
-  const coordinates = new Float32Array((rows + 1) * stride * 2);
-  const indices = new Uint16Array(rows * columns * 6);
-  let offset = 0;
-  for (let row = 0; row <= rows; row++) {
-    for (let column = 0; column <= columns; column++) {
-      const vertex = row * stride + column,
-        below = vertex + stride;
-      coordinates[vertex * 2] = row / rows;
-      coordinates[vertex * 2 + 1] = column / columns;
-      if (row === rows || column === columns) continue;
-      indices.set([vertex, vertex + 1, below, vertex + 1, below + 1, below], offset);
-      offset += 6;
+export type Sculpture = { model: Group; update: (seconds: number) => void };
+export function release(root: Object3D) {
+  const materials = new Set<Material>();
+  const buffers = new Set<BufferGeometry>();
+  root.traverse((child) => {
+    if (
+      child instanceof Mesh ||
+      child instanceof Points ||
+      child instanceof LineSegments
+    ) {
+      buffers.add(child.geometry);
+      for (const material of [child.material].flat()) materials.add(material);
+      if (child instanceof InstancedMesh) child.dispose();
     }
-  }
-  return { coordinates, indices };
+  });
+  materials.forEach((material) => material.dispose());
+  buffers.forEach((buffer) => buffer.dispose());
 }
 
-export function createRenderer(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext("webgl2", {
-    alpha: true,
-    antialias: true,
-    powerPreference: "low-power",
-  });
-  if (!gl) return null;
-  const program = gl.createProgram();
-  const vertices = gl.createBuffer(),
-    triangles = gl.createBuffer();
-  const dispose = () => {
-    gl.deleteProgram(program);
-    gl.deleteBuffer(vertices);
-    gl.deleteBuffer(triangles);
-  };
-  if (!program || !vertices || !triangles) {
-    dispose();
-    return null;
+export function stardust(count: number) {
+  const coords = [];
+  for (let index = 0; index < count; index++) {
+    const theta = index * 2.399963;
+    const radius = 0.6 + 2.55 * (((index * 97) % 347) / 347);
+    coords.push(
+      Math.sin(theta) * radius,
+      Math.cos(theta) * radius,
+      Math.cos(index * 12.3) * 1.4,
+    );
   }
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertexShaderSource],
-    [gl.FRAGMENT_SHADER, fragmentShaderSource],
-  ] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) {
-      dispose();
-      return null;
+  const geometry = new BufferGeometry();
+  geometry.setAttribute("position", new Float32BufferAttribute(coords, 3));
+  return new Points(
+    geometry,
+    new PointsMaterial({
+      color: 0x8acbff,
+      size: 0.012,
+      transparent: true,
+      opacity: 0.56,
+      depthWrite: false,
+      blending: AdditiveBlending,
+    }),
+  );
+}
+
+export async function ribbon(compact: boolean): Promise<Sculpture> {
+  const file = await new GLTFLoader().loadAsync(
+    compact ? "/scenes/ribbon-small.glb" : "/scenes/ribbon.glb",
+  );
+  const model = new Group();
+  const glass = glassMaterial(compact ? 38 : 64);
+  file.scene.traverse((child) => {
+    if (child instanceof Mesh) {
+      child.material.dispose();
+      child.material = glass;
     }
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    dispose();
-    return null;
-  }
-  gl.useProgram(program);
-  const { coordinates, indices } = makeGrid();
-  gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
-  gl.bufferData(gl.ARRAY_BUFFER, coordinates, gl.STATIC_DRAW);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  gl.enableVertexAttribArray(0);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, triangles);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
-  gl.enable(gl.DEPTH_TEST);
-  const time = gl.getUniformLocation(program, "phase"),
-    tilt = gl.getUniformLocation(program, "tilt");
+  });
+  file.scene.rotation.z = 0.38;
+  model.add(file.scene);
+  const halo = new Group();
+  const orbit = new Mesh(
+    new TorusGeometry(2.56, 0.003, 4, 160),
+    new MeshBasicMaterial({ color: 0x8acaff, transparent: true, opacity: 0.43 }),
+  );
+  const point = new Mesh(
+    new SphereGeometry(0.035, 12, 10),
+    new MeshBasicMaterial({ color: 0xb9fbff }),
+  );
+  const satellite = new Mesh(
+    new SphereGeometry(0.021, 10, 8),
+    new MeshBasicMaterial({ color: 0xb4aaff }),
+  );
+  halo.rotation.set(0.94, 0.25, 0.22);
+  halo.add(orbit, point, satellite);
+  const dust = stardust(compact ? 105 : 320);
+  const core = new Mesh(new SphereGeometry(0.24, 32, 20), glassMaterial());
+  model.add(halo, dust, core);
   return {
-    dispose,
-    resize() {
-      const size = Math.min(
-        1240,
-        Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio, 1.6)),
-      );
-      if (size > 0 && (canvas.width !== size || canvas.height !== size)) {
-        canvas.width = canvas.height = size;
-        gl.viewport(0, 0, size, size);
-      }
-    },
-    draw(phase: number, horizontal: number, vertical: number) {
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniform1f(time, phase);
-      gl.uniform2f(tilt, horizontal, vertical);
-      gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+    model,
+    update(seconds) {
+      const angle = seconds * 0.19 + 0.4;
+      point.position.set(2.56 * Math.cos(angle), 2.56 * Math.sin(angle), 0);
+      satellite.position.copy(point.position).negate();
+      file.scene.rotation.z = 0.38 + seconds * 0.043;
+      file.scene.rotation.y = 0.14 + 0.21 * Math.sin(seconds * 0.24);
+      dust.rotation.z = -seconds * 0.012;
+      if (glass.uniforms.time) glass.uniforms.time.value = seconds;
     },
   };
 }

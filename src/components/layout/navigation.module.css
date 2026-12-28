@@ -1,0 +1,130 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--speed);
+}
+.header[data-raised] {
+  background: #070a12e8;
+  backdrop-filter: blur(18px);
+}
+.bar,
+.desktop,
+.group,
+.panel a,
+.mobile nav a {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: clamp(4.4rem, 6vw, 5.25rem);
+  justify-content: space-between;
+}
+.desktop {
+  gap: clamp(1.2rem, 2.3vw, 2.5rem);
+  color: #c3c9d8;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.desktop > a,
+.group > a {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 44px;
+}
+.desktop a:hover,
+.desktop a[aria-current] {
+  color: white;
+}
+.desktop > a:after,
+.group > a:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 2px;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition: transform var(--speed) var(--ease);
+}
+.desktop a:is(:hover, [aria-current]):after {
+  transform: scaleX(1);
+}
+.group {
+  position: relative;
+}
+.group > button,
+.mobile > button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+  margin-right: -0.55rem;
+}
+.group button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.panel {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 8px);
+  left: -1.5rem;
+  padding: 0.6rem;
+  background: var(--background-secondary);
+  width: 19rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 22px 40px #0006;
+  animation: open 0.26s var(--ease);
+}
+.panel a,
+.mobile nav a {
+  gap: 1rem;
+  min-height: 50px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+}
+.panel a:hover,
+.mobile nav a:hover,
+.mobile nav a[aria-current] {
+  background: var(--surface-elevated);
+}
+.panel span {
+  font-family: monospace;
+  color: var(--accent);
+}
+.panel svg,
+.mobile nav svg {
+  margin-left: auto;
+}
+.mobile {
+  display: none;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 58rem) {
+  .desktop {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .mobile > button {
+    width: 44px;
+  }
+  .bar :global(.bright) {
+    padding: 0.48rem 0.85rem;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 25rem) {
+  .bar :global(.bright) svg {
+    display: none;
+  }
+}

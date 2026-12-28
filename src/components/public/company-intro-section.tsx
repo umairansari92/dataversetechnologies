@@ -1,80 +1,58 @@
 import Link from "next/link";
-import { Globe2, Mail } from "lucide-react";
-import { Container } from "@/components/ui/container";
-import { getButtonClassName } from "@/components/ui/button";
+import { ArrowUpRight, Route, MessagesSquare, Braces } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
-import { ProjectBrief } from "./home/project-brief";
+import styles from "./sections.module.css";
 
+const reasons = [
+  {
+    icon: Route,
+    title: "Start with the work",
+    body: "Walk us through the last order that went wrong. We’ll trace where the customer got stuck and decide what to fix first.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "Keep people in control",
+    body: "Your team decides which questions AI can answer, which records it can read and when a person takes over.",
+  },
+  {
+    icon: Braces,
+    title: "Make changes easier",
+    body: "We connect the systems you already use and document how they fit together, so a new service or policy doesn’t mean starting again.",
+  },
+];
 export function CompanyIntroSection() {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      className="bg-brand-midnight text-brand-white scroll-mt-16 py-16 lg:py-22"
-    >
-      <Container className="grid gap-8 px-[5.5%] md:grid-cols-[2fr_3fr] md:gap-[6%] lg:px-8">
+    <section id="about" aria-labelledby="about-heading" className="band indigo">
+      <div className="frame split">
         <div>
-          <h2
-            id="about-heading"
-            className="text-3xl font-semibold tracking-[-.045em] md:text-[2.65rem]"
-          >
-            Meet {siteConfig.founder.name}
+          <p className="lens">Why DataVerse</p>
+          <h2 id="about-heading" className="heading">
+            Work directly with the developer.
           </h2>
-          <p className="mt-4 flex items-center gap-2 text-sm text-slate-300">
-            <Globe2 size={17} aria-hidden="true" />
-            Pakistan · Working worldwide
+          <p className="lead">
+            From the first sketch to launch, you’ll work with {siteConfig.founder.name},
+            the founder of DataVerse Technologies.
           </p>
-        </div>
-        <div>
-          <p className="text-xl leading-relaxed tracking-tight text-slate-100">
-            I’m {siteConfig.founder.name}, the founder and developer behind DataVerse
-            Technologies. I work with business owners to turn the way they handle
-            inquiries, bookings, and orders into software their teams can use.
-          </p>
-          <p className="mt-5 text-lg leading-relaxed text-slate-300">
-            You’ll work with me directly. We’ll walk through each prototype together so
-            you can see exactly what changes for your customers and your team.
-          </p>
-          <div className="mt-6 flex gap-6 text-sky-300">
-            <Link href="/founder" className="hover:underline">
-              About Umair
+          <div className="mt-5 flex flex-wrap gap-x-6">
+            <Link className="jump" href="/founder">
+              Meet Umair <ArrowUpRight aria-hidden="true" />
             </Link>
-            <Link href="/about" className="hover:underline">
-              Why DataVerse
+            <Link href="/about" className="jump">
+              About us <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
         </div>
-      </Container>
-    </section>
-  );
-}
-
-export function HomepageContact() {
-  return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="bg-brand-midnight text-brand-white scroll-mt-20 bg-[radial-gradient(ellipse_55%_95%_at_bottom,#142d56,transparent)] px-5 py-20 text-center lg:py-28"
-    >
-      <h2
-        id="contact-heading"
-        className="text-4xl font-semibold tracking-[-.05em] text-balance lg:text-6xl"
-      >
-        What would you like to build?
-      </h2>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <ProjectBrief />
-        <a
-          className={getButtonClassName({
-            size: "lg",
-            variant: "outline",
-            className: "rounded-xl px-4 text-sm lg:text-base",
-          })}
-          href={"mailto:" + siteConfig.provisionalContact.email}
-        >
-          <Mail size={17} aria-hidden="true" />
-          Email us
-        </a>
+        <ul className={styles.story}>
+          {reasons.map(({ icon: Icon, title, body }) => (
+            <li className="reveal" key={title}>
+              <Icon aria-hidden="true" />
+              <div>
+                <h3 className="subheading">{title}</h3>
+                <p className="lead">{body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

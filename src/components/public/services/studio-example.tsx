@@ -29,13 +29,20 @@ interface StudioVisit {
 const sampleVisit: StudioVisit = { day: "Wed 14", time: "1:30 PM" };
 const StudioVisitContext = createContext<{
   visit: StudioVisit | null;
+  onAdvance: (id: ServiceDivisionId) => void;
   setVisit: (visit: StudioVisit | null) => void;
 } | null>(null);
 
-export function StudioVisitProvider({ children }: { children: ReactNode }) {
+export function StudioVisitProvider({
+  children,
+  onAdvance,
+}: {
+  children: ReactNode;
+  onAdvance: (id: ServiceDivisionId) => void;
+}) {
   const [visit, setVisit] = useState<StudioVisit | null>(null);
   return (
-    <StudioVisitContext.Provider value={{ visit, setVisit }}>
+    <StudioVisitContext.Provider value={{ visit, setVisit, onAdvance }}>
       {children}
     </StudioVisitContext.Provider>
   );
@@ -47,7 +54,7 @@ function useStudioVisit() {
 }
 
 function StudioCalendar() {
-  const { visit, setVisit } = useStudioVisit();
+  const { visit, setVisit, onAdvance } = useStudioVisit();
   const [day, setDay] = useState<StudioVisit["day"]>(sampleVisit.day);
   const [time, setTime] = useState<StudioVisit["time"]>(sampleVisit.time);
   return (
@@ -68,10 +75,14 @@ function StudioCalendar() {
             <p>
               {visit.day} April at {visit.time}
             </p>
-            <a href="#division-ai-solutions" className={styles.nextLink}>
+            <button
+              type="button"
+              onClick={() => onAdvance("ai-solutions")}
+              className={styles.nextLink}
+            >
               Ask the assistant about this visit{" "}
               <ArrowRight size={16} aria-hidden="true" />
-            </a>
+            </button>
           </div>
         ) : (
           <>
@@ -120,7 +131,7 @@ function StudioCalendar() {
 }
 
 function StudioAssistant() {
-  const { visit } = useStudioVisit();
+  const { visit, onAdvance } = useStudioVisit();
   const appointment = visit ?? sampleVisit;
   const questions = [
     {
@@ -176,9 +187,13 @@ function StudioAssistant() {
         ))}
       </div>
       {visit && (
-        <a className={styles.nextLink} href="#division-business-automation">
+        <button
+          type="button"
+          className={styles.nextLink}
+          onClick={() => onAdvance("business-automation")}
+        >
           See how reminders work <ArrowRight size={16} aria-hidden="true" />
-        </a>
+        </button>
       )}
     </>
   );

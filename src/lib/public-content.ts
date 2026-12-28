@@ -124,7 +124,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
       {
         question: "Will the website be ready for search engines?",
         answer:
-          "We implement technical SEO fundamentals—unique metadata, semantic headings, clean URLs, XML sitemaps, and fast rendering—using only accurate content.",
+          "We implement technical SEO fundamentals, unique metadata, semantic headings, clean URLs, XML sitemaps, and fast rendering, using only accurate content.",
       },
     ],
   },
@@ -219,7 +219,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
       "Educational institutions managing admissions and course enquiries",
     ],
     deliveryApproach: [
-      "Start from your real FAQs, service scope, and escalation rules—never generic hype.",
+      "Start from your real FAQs, service scope, and escalation rules, never generic hype.",
       "Keep responses grounded in approved information with transparent human handoff.",
       "Monitor performance impact so chat widgets never slow down initial page load.",
     ],
@@ -328,7 +328,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
       "Educational and administrative teams managing high-volume requests",
     ],
     deliveryApproach: [
-      "Simplify and clarify the process first—never automate a broken workflow as-is.",
+      "Simplify and clarify the process first, never automate a broken workflow as-is.",
       "Build idempotent, validated steps with clear error logging.",
       "Test failure and edge cases before turning automation loose on live operations.",
     ],
@@ -507,64 +507,64 @@ export const industryDetails: readonly IndustryDetail[] = [
 export const processPhases: readonly ProcessPhaseDetail[] = [
   {
     stepNumber: "01",
-    title: "Discovery & Requirements",
+    title: "Discovery and consultation",
     summary:
-      "Every engagement begins by understanding your business model, operational bottlenecks, users, and goals—before proposing tools or code.",
-    clientCollaboration:
-      "Direct discovery conversation with Umair to clarify scope, constraints, priorities, and what success looks like.",
-    keyOutputs: [
-      "Clear problem definition and business objectives",
-      "User roles, workflows, and integration inventory",
-      "Identification of verified content and open decisions",
-    ],
+      "Show us how a customer places an order or makes a booking today. We’ll identify where time is lost and who needs a better way to work.",
+    clientCollaboration: "You confirm the problem and the outcome that matters most.",
+    keyOutputs: ["A map of the current workflow", "User roles and existing tools"],
   },
   {
     stepNumber: "02",
-    title: "Planning & Solution Design",
+    title: "Strategy and planning",
     summary:
-      "We translate requirements into a practical technical plan—defining architecture, security boundaries, SEO structure, and milestone deliverables.",
+      "We agree on the first release, the tools it needs to connect to and what can wait.",
     clientCollaboration:
-      "Written scope review and milestone sign-off so expectations, timeline, and responsibilities are transparent upfront.",
+      "You review the scope, cost and milestones before development.",
     keyOutputs: [
-      "Architecture and data/route structure",
-      "Security and validation boundary plan",
-      "Milestone breakdown and acceptance criteria",
+      "Project scope and acceptance criteria",
+      "Architecture and access requirements",
     ],
   },
   {
     stepNumber: "03",
-    title: "Development & Integration",
+    title: "Design and development",
     summary:
-      "Features are built incrementally using strict TypeScript, reusable components, server-side authorization, and clean separation of concerns.",
+      "Try the main journey on your phone or laptop. We refine the prototype together, then connect it to your systems.",
     clientCollaboration:
-      "Regular progress previews and focused feedback loops rather than disappearing until the end.",
+      "Use the private preview to test a real task from start to finish.",
     keyOutputs: [
-      "Modular frontend & server-side implementation",
-      "Frontend UX validation + independent backend validation",
-      "SEO metadata, accessibility, and responsive layouts",
+      "Responsive interface and working prototype",
+      "Connected features and input validation",
     ],
   },
   {
     stepNumber: "04",
-    title: "Testing, Deployment & Ongoing Support",
+    title: "Testing and quality assurance",
     summary:
-      "Before launch, we verify type safety, linting, production builds, responsive layouts, security headers, and search readiness.",
+      "We test common tasks and exceptions, including failed payments or missed appointments when relevant. We also check security, speed and accessibility.",
     clientCollaboration:
-      "Pre-launch walkthrough, clean handover documentation, and optional ongoing maintenance or phase-based enhancements.",
+      "You try the release candidate and flag anything that still feels unclear.",
     keyOutputs: [
-      "Type-check, lint, build, and browser QA verification",
-      "Production deployment and environment checklist",
-      "Handover notes and ongoing support options",
+      "Cross-device and keyboard checks",
+      "Build, security and search checks",
     ],
   },
+  {
+    stepNumber: "05",
+    title: "Deployment and support",
+    summary:
+      "After your approval, we publish on your domain, check the live experience and show your team how to manage it.",
+    clientCollaboration:
+      "We walk through everyday updates and agree on any ongoing support.",
+    keyOutputs: ["Launch verification", "Handover notes and maintenance options"],
+  },
 ];
-
 export const founderProfile = {
   name: "Umair",
   role: "Founder & Lead Developer",
   location: "Pakistan (Serving Clients Worldwide)",
   summary:
-    "Umair founded DataVerse Technologies to help businesses solve practical operational and digital challenges—combining full-stack web development, AI solutions, and workflow automation.",
+    "Umair founded DataVerse Technologies to help businesses solve practical operational and digital challenges, combining full-stack web development, AI solutions, and workflow automation.",
   focusAreas: [
     "Full-stack web development with modern React, Next.js, and TypeScript",
     "Practical AI chatbots, conversational agents, and system integrations",

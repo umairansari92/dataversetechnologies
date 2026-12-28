@@ -14,6 +14,12 @@ Tracks **confirmed**, **recommended**, **pending**, and **rejected** decisions s
 | ADR-004 | Preserve `legacy/` non-destructively                                                       | Moved out of root `pages/` to unblock Next.js build while keeping all original files intact.                                                                                                                                                                                                                                              |
 | ADR-005 | **Single Next.js App Router Full-Stack Application** _(promoted from ADR-101, 2026-12-27)_ | Public site, private admin dashboard, API Route Handlers (`route.ts`), auth, authz, validation, and server-side business logic live in one repo/deployment with strict folder & server/client module boundaries. Do **not** introduce Express.js or a separate backend without documented architectural justification and owner approval. |
 
+## Midnight implementation approved for production on 2026-12-29
+
+The existing Next.js application remains the deployment unit. Use Three.js 0.188.0 with matching development types for GLB loading, procedural meshes and one shared renderer. CSS, IntersectionObserver and requestAnimationFrame cover the motion requirements without a second runtime. Run `node scripts/sculpture.mjs` to reproduce the two ribbon assets. The posters come from the initial rendered scene frames.
+
+The draft validation handler uses the shared strict TypeScript field checks. No database, email account, model provider, secret or third-party script was introduced. Any future lead submission needs separate approval and integration.
+
 ## 2. Recommended Decisions (Not Yet Finalized)
 
 | ID      | Recommendation                                                        | Rationale / Trigger to Revisit                                       |

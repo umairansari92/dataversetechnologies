@@ -15,12 +15,15 @@ export function PreviewDialog({ title, children, onDismiss, wide }: DialogProps)
   useEffect(() => {
     const panel = dialog.current;
     if (!panel) return;
+    const previousFocus = document.activeElement;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     panel.showModal();
     return () => {
       panel.close();
       document.body.style.overflow = overflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected)
+        previousFocus.focus({ preventScroll: true });
     };
   }, []);
   return (
@@ -57,7 +60,7 @@ export function PreviewDialog({ title, children, onDismiss, wide }: DialogProps)
         <button
           type="button"
           aria-label="Close"
-          className="grid size-10 shrink-0 place-items-center rounded-full border border-white/20 hover:bg-white/10"
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-white/20 hover:bg-white/10"
           onClick={onDismiss}
         >
           <X size={18} aria-hidden="true" />

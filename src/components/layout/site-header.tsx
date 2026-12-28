@@ -1,88 +1,107 @@
 "use client";
-
-import { MessagesSquare } from "lucide-react";
-import { usePathname } from "next/navigation";
-import { ProjectBrief } from "@/components/public/home/project-brief";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { BrandMark } from "@/components/layout/brand-mark";
-import { MobileNavigation } from "@/components/layout/mobile-navigation";
-import { getButtonClassName } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { primaryNavigationLinks } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
+import { ChevronDown, ArrowUpRight } from "lucide-react";
+import { primaryNavigationLinks, serviceDivisions } from "@/lib/site-config";
+import { ProjectBrief } from "@/components/public/home/project-brief";
+import { BrandMark } from "./brand-mark";
+import { MobileNavigation } from "./mobile-navigation";
+import styles from "./navigation.module.css";
 
-const homepageLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "/services" },
-  { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
-];
-export function SiteHeader() {
-  const pathname = usePathname();
-  const isHomepage = pathname === "/";
-  const isServicesPage = pathname === "/services";
-  const navigation = isHomepage ? homepageLinks : primaryNavigationLinks;
+function DesktopNavigation({ path }: { path: string }) {
+  const [expanded, toggle] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!expanded) return;
+    function close(event: PointerEvent) {
+      if (event.target instanceof Node && !menu.current?.contains(event.target))
+        toggle(false);
+    }
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [expanded]);
   return (
-    <header className="bg-brand-midnight/95 sticky top-0 z-40 border-b border-white/10 backdrop-blur-sm">
-      <Container
-        className={
-          isHomepage || isServicesPage
-            ? "relative flex h-17 items-center justify-between gap-3 px-[5.5%] lg:h-20 lg:px-8"
-            : "relative flex h-18 items-center justify-between gap-6"
-        }
-      >
-        <BrandMark />
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-1 lg:flex"
-        >
-          {navigation.map((navigationLink) => (
-            <Link
-              key={navigationLink.href}
-              href={navigationLink.href}
-              aria-current={
-                isServicesPage && navigationLink.href === pathname ? "page" : undefined
-              }
-              className="aria-[current=page]:text-brand-white aria-[current=page]:decoration-brand-sky text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky focus-visible:ring-offset-brand-midnight rounded-md px-3.5 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none aria-[current=page]:underline aria-[current=page]:underline-offset-8"
-            >
-              {navigationLink.label}
-            </Link>
-          ))}
-        </nav>
-
-        {isHomepage ? (
-          <div className="ml-auto lg:ml-0">
-            <ProjectBrief placement="navigation" />
-          </div>
-        ) : isServicesPage ? (
+    <nav className={styles.desktop} aria-label="Main navigation">
+      {primaryNavigationLinks.map(({ href, label }) => {
+        const link = (
           <Link
-            href="/contact"
-            className={getButtonClassName({
-              variant: "outline",
-              className: "ml-auto rounded-xl px-3 sm:px-4 lg:ml-0",
-            })}
+            key={href}
+            href={href}
+            aria-current={path === href ? "page" : undefined}
+            onClick={() => toggle(false)}
           >
-            <MessagesSquare size={16} className="hidden sm:block" aria-hidden="true" />
-            Let’s talk
+            {label}
           </Link>
-        ) : (
-          <div className="hidden lg:block">
-            <Link
-              href="/contact"
-              className={getButtonClassName({ variant: "primary", size: "sm" })}
+        );
+        if (href !== "/services") return link;
+        return (
+          <div
+            key={href}
+            ref={menu}
+            className={styles.group}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) toggle(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && expanded) {
+                toggle(false);
+                trigger.current?.focus();
+              }
+            }}
+          >
+            {link}
+            <button
+              ref={trigger}
+              type="button"
+              aria-label="Service divisions"
+              aria-expanded={expanded}
+              aria-controls="divisions"
+              onClick={() => toggle(!expanded)}
             >
-              Discuss Your Project
-            </Link>
+              <ChevronDown size={15} />
+            </button>
+            <div id="divisions" hidden={!expanded} className={styles.panel}>
+              {serviceDivisions.map((division) => (
+                <Link
+                  key={division.id}
+                  href={"/services#division-" + division.id}
+                  onClick={() => toggle(false)}
+                >
+                  <span>{division.number}</span>
+                  {division.title}
+                  <ArrowUpRight size={16} />
+                </Link>
+              ))}
+            </div>
           </div>
-        )}
+        );
+      })}
+    </nav>
+  );
+}
 
-        <MobileNavigation
-          links={navigation}
-          ctaLabel="Discuss Your Project"
-          ctaHref="/contact"
-        />
-      </Container>
+export function SiteHeader() {
+  const path = usePathname();
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const update = () =>
+      header.current?.toggleAttribute("data-raised", window.scrollY > 15);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return (
+    <header ref={header} className={styles.header}>
+      <div className={"frame " + styles.bar}>
+        <BrandMark />
+        <DesktopNavigation key={path} path={path} />
+        <div className="flex items-center gap-2">
+          <ProjectBrief placement="navigation" />
+          <MobileNavigation key={path} path={path} />
+        </div>
+      </div>
     </header>
   );
 }

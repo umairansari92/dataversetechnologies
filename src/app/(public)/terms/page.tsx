@@ -20,10 +20,10 @@ export default function TermsPage() {
         description="General terms governing use of the DataVerse Technologies website."
       />
 
-      <section className="bg-brand-white text-ink-primary border-border-light border-b py-16 sm:py-20">
+      <section className="band paper">
         <Container>
-          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed sm:text-base">
-            <div className="bg-surface-subtle border-border-light rounded-md border p-4 text-xs sm:text-sm">
+          <div className="max-w-4xl space-y-10 text-[1.05rem] leading-relaxed">
+            <div className="border-l-2 border-blue-600 pl-5 text-sm leading-relaxed">
               <strong>Notice:</strong> This is a preliminary draft prepared during
               website development. Final legal terms, governing jurisdiction, and
               commercial contract clauses require owner review prior to production
@@ -31,9 +31,7 @@ export default function TermsPage() {
             </div>
 
             <div className="space-y-3">
-              <h2 className="font-display text-ink-primary text-xl font-bold">
-                1. Website Purpose
-              </h2>
+              <h2 className="subheading">1. Website Purpose</h2>
               <p className="text-ink-secondary">
                 This website provides general information about {siteConfig.name} and
                 its web development, AI solutions, and business automation services.
@@ -42,9 +40,7 @@ export default function TermsPage() {
             </div>
 
             <div className="space-y-3">
-              <h2 className="font-display text-ink-primary text-xl font-bold">
-                2. Project Engagements
-              </h2>
+              <h2 className="subheading">2. Project Engagements</h2>
               <p className="text-ink-secondary">
                 All client projects, timelines, deliverables, intellectual property
                 ownership, and payment milestones are governed by separate written
@@ -54,9 +50,7 @@ export default function TermsPage() {
             </div>
 
             <div className="space-y-3">
-              <h2 className="font-display text-ink-primary text-xl font-bold">
-                3. Intellectual Property
-              </h2>
+              <h2 className="subheading">3. Intellectual Property</h2>
               <p className="text-ink-secondary">
                 Unless otherwise stated, text, layout, and original branding elements on
                 this website belong to {siteConfig.name}. External links are provided
@@ -66,9 +60,7 @@ export default function TermsPage() {
             </div>
 
             <div className="space-y-3">
-              <h2 className="font-display text-ink-primary text-xl font-bold">
-                4. Questions
-              </h2>
+              <h2 className="subheading">4. Questions</h2>
               <p className="text-ink-secondary">
                 For questions regarding these terms, please reach out through our{" "}
                 <Link

@@ -4,6 +4,14 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## Midnight experience (2026-12-29)
+
+- Reworked the 17 public routes and missing-page experience for the Midnight release. Preserved the six service URLs, sitemap, metadata, legacy assets and founder-led positioning.
+- Added a generated GLB ribbon with two detail levels, three service models, shared Three.js rendering and local WebP posters.
+- Connected the sample booking, preset assistant and workflow in a single lab. Kept the two interactive product demos separate from published work.
+- Added the five-step timeline, keyboard navigation and a project brief with independent server validation. The visitor still chooses when and where to send a draft.
+- Added build, privacy and negative request tests in `tests/experience.test.mjs`.
+
 ## Services overview release (2026-12-29)
 
 - Linked the homepage Services menu to `/services` and retained the existing homepage section at `/#services`.

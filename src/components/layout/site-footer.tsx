@@ -1,154 +1,89 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MessageSquare } from "lucide-react";
-import { BrandMark } from "@/components/layout/brand-mark";
-import { Container } from "@/components/ui/container";
+import { ArrowUp } from "lucide-react";
 import {
   primaryNavigationLinks,
   serviceDivisions,
   siteConfig,
 } from "@/lib/site-config";
-
+import { BrandMark } from "./brand-mark";
+const links = [
+  {
+    title: "Services",
+    items: serviceDivisions.map(({ id, title }) => ({
+      href: "/services#division-" + id,
+      label: title,
+    })),
+  },
+  { title: "Company", items: primaryNavigationLinks },
+  {
+    title: "Discover",
+    items: [
+      { href: "/industries", label: "Industries" },
+      { href: "/portfolio", label: "Portfolio" },
+      { href: "/founder", label: "Founder" },
+      { href: "/insights", label: "Insights" },
+      { href: "/#lab", label: "Experience lab" },
+    ],
+  },
+];
 export function SiteFooter() {
-  const currentYear = new Date().getFullYear();
-
+  const contact = siteConfig.provisionalContact;
   return (
-    <footer className="bg-brand-midnight border-t border-white/10">
-      <Container className="py-16">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-5">
+    <footer className="border-t border-white/15 bg-[var(--background-secondary)] text-sm text-slate-300">
+      <div className="frame">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 py-14 md:grid-cols-3 lg:grid-cols-[2fr_1.2fr_1fr_1fr]">
+          <div className="col-span-full lg:col-auto">
             <BrandMark />
-            <p className="text-brand-slate max-w-md text-sm leading-relaxed">
-              {siteConfig.coreMessage} Operating from {siteConfig.founder.location},
-              delivering web development, AI solutions, and business automation.
-            </p>
-            <p className="text-brand-sky text-xs font-semibold tracking-[0.16em] uppercase">
-              {siteConfig.slogan}
-            </p>
+            <p className="mt-4 mb-5 text-slate-400">{siteConfig.slogan}</p>
+            <a
+              className="block min-h-10 [overflow-wrap:anywhere] hover:text-sky-300"
+              href={"mailto:" + contact.email}
+            >
+              {contact.email}
+            </a>
+            <a
+              href={contact.whatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block min-h-10 hover:text-sky-300"
+            >
+              WhatsApp · {contact.phoneDisplay}
+            </a>
+            {contact.isVerifiedForProduction && (
+              <div className="flex gap-5">
+                <a href={contact.gitHubUrl}>GitHub</a>
+                <a href={contact.linkedInUrl}>LinkedIn</a>
+              </div>
+            )}
           </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="font-display text-brand-white text-sm font-semibold">
-              Company
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {primaryNavigationLinks.map((navigationLink) => (
-                <li key={navigationLink.href}>
-                  <Link
-                    href={navigationLink.href}
-                    className="text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                  >
-                    {navigationLink.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
+          {links.map(({ title, items }) => (
+            <nav key={title} aria-label={"Footer " + title}>
+              <h2 className="mb-3 text-base font-semibold text-white">{title}</h2>
+              {items.map(({ href, label }) => (
                 <Link
-                  href="/founder"
-                  className="text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  key={href}
+                  href={href}
+                  className="flex min-h-10 items-center hover:text-sky-300"
                 >
-                  Founder
+                  {label}
                 </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="font-display text-brand-white text-sm font-semibold">
-              Divisions
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {serviceDivisions.map((division) => (
-                <li key={division.id}>
-                  <Link
-                    href={`/services#division-${division.id}`}
-                    className="text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                  >
-                    {division.title}
-                  </Link>
-                </li>
               ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h3 className="font-display text-brand-white text-sm font-semibold">
-              Connect
-            </h3>
-            <p className="text-brand-slate mt-4 text-xs">
-              Provisional details retained from legacy site (verification pending).
-            </p>
-            <ul className="mt-3 space-y-3 text-sm">
-              <li>
-                <a
-                  href={`mailto:${siteConfig.provisionalContact.email}`}
-                  className="text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky inline-flex items-center gap-2 rounded-sm break-all transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{siteConfig.provisionalContact.email}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.provisionalContact.whatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brand-slate hover:text-brand-white focus-visible:ring-brand-sky inline-flex items-center gap-2 rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{siteConfig.provisionalContact.phoneDisplay}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
-            <div className="mt-4 flex flex-wrap gap-4 text-sm">
-              <a
-                href={siteConfig.provisionalContact.linkedInUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand-slate hover:text-brand-sky transition-colors"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={siteConfig.provisionalContact.gitHubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand-slate hover:text-brand-sky transition-colors"
-              >
-                GitHub
-              </a>
-            </div>
+            </nav>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 border-t border-white/15 py-6 text-[.82rem] text-slate-400">
+          <span>
+            © {new Date().getFullYear()} {siteConfig.name}
+          </span>
+          <div className="flex items-center gap-5 py-3">
+            <Link href="/privacy-policy">Privacy policy</Link>
+            <Link href="/terms">Terms</Link>
+            <a href="#main-content" className="inline-flex min-h-11 items-center gap-2">
+              Back to top <ArrowUp size={16} aria-hidden="true" />
+            </a>
           </div>
         </div>
-
-        <div className="text-brand-slate mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {currentYear} {siteConfig.name}. All rights reserved.
-          </p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link
-              href="/privacy-policy"
-              className="hover:text-brand-white focus-visible:ring-brand-sky rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="hover:text-brand-white focus-visible:ring-brand-sky rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
-            >
-              Terms &amp; Conditions
-            </Link>
-          </div>
-        </div>
-      </Container>
+      </div>
     </footer>
   );
 }

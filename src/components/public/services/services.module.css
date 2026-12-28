@@ -130,15 +130,13 @@
 }
 .division {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
   align-items: center;
   padding-block: clamp(3.75rem, 6vw, 6.5rem);
-  scroll-margin-top: 5.1rem;
+  border-top: 1px solid var(--border);
 }
-.division + .division {
-  border-top: 1px solid #cbd5e1;
-}
+
 .serviceLink {
   position: relative;
   display: block;
@@ -152,7 +150,7 @@
   transition: transform 0.2s;
 }
 .serviceLink:is(:hover, :focus-visible) {
-  color: #1d4ed8;
+  color: var(--accent);
 }
 .serviceLink:is(:hover, :focus-visible) svg {
   transform: translate(3px, -3px);
@@ -244,8 +242,7 @@
 }
 .option:focus-visible,
 .question:focus-visible,
-.nextLink:focus-visible,
-.serviceLink:focus-visible {
+.nextLink:focus-visible {
   outline: 2px solid #1d4ed8;
   outline-offset: 3px;
 }
@@ -328,10 +325,6 @@
   }
 }
 @media (max-width: 56rem) {
-  .division {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
   .demo {
     padding: 1.5rem 6% 1rem;
     gap: 1rem;
@@ -394,27 +387,57 @@
 }
 
 @media (scripting: none) {
-  .demo {
+  .lab {
     display: none;
   }
-  .division {
-    grid-template-columns: 1fr;
-  }
-  .division > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem 3rem;
-  }
-  .division ul {
-    grid-area: 1/2/5/3;
-    margin: 0;
+}
+.sculpture {
+  min-width: 0;
+  width: 100%;
+  max-width: 36rem;
+  justify-self: center;
+}
+@media (min-width: 56.01rem) {
+  .division:nth-child(even) .sculpture {
+    grid-area: 1/1;
   }
 }
-@media (scripting: none) and (max-width: 56rem) {
-  .division > div {
-    display: block;
+
+@media (max-width: 56rem) {
+  .division {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
-  .division ul {
-    margin-top: 2rem;
-  }
+}
+.step {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.1rem 0.3rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  text-align: left;
+  font-size: 1.1rem;
+  transition: color var(--speed);
+}
+.step svg {
+  align-self: flex-start;
+  flex: none;
+  margin-top: 0.18rem;
+}
+.step small {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--foreground-muted);
+  display: block;
+  margin-top: 0.45rem;
+}
+.step:hover,
+.step[aria-pressed="true"] {
+  color: var(--accent);
+}
+.lab .demo {
+  animation: reveal 0.38s var(--ease);
 }

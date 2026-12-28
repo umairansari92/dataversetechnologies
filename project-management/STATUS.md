@@ -1,7 +1,11 @@
 # Project Status — DataVerse Technologies
 
-**Current Phase:** Phase 5 — Complete Public Company Website (Implemented & QA Verified; awaiting owner review)  
+**Current Phase:** Phase 5, Complete Public Company Website (Midnight release approved for production)
 **Last Updated:** 2026-12-29
+
+## Midnight release (2026-12-29)
+
+The owner approved `feat/midnight-experience` for production. It implements the public site, four 3D compositions, a five-step process and browser demos. The only new HTTP operation checks a draft. There is no lead storage, delivery provider, calendar connection or live AI service. The existing email and phone remain provisional. PEN-003 and PEN-005 are open.
 
 ## Services release
 

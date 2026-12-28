@@ -1,51 +1,64 @@
-import { LayoutGrid } from "lucide-react";
-import { getButtonClassName } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
+import {
+  ArrowRight,
+  CodeXml,
+  BrainCircuit,
+  Workflow,
+  Layers,
+  AppWindow,
+  Globe2,
+} from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
-import { cn } from "@/lib/utils";
 import { HeroMotion } from "./home/hero-motion";
 import { ProjectBrief } from "./home/project-brief";
 import styles from "./home/hero.module.css";
 
+const capabilities = [
+  { label: "Web platforms", icon: AppWindow },
+  { label: "Custom software", icon: CodeXml },
+  { label: "AI integration", icon: BrainCircuit },
+  { label: "Automation", icon: Workflow },
+  { label: "SaaS products", icon: Layers },
+];
 export function HeroSection() {
   const words = siteConfig.heroHeadline.split(" ");
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className={cn(styles.hero, "bg-brand-midnight text-brand-white")}
-    >
-      <Container className="px-[5.5%] lg:px-8">
-        <HeroMotion>
-          <h1 className={styles.headline} id="hero-heading">
-            <span>{words.slice(0, 3).join(" ")} </span>
-            <span>{words.slice(3, 6).join(" ")} </span>
-            <span className={styles.accent}>{words.slice(6).join(" ")}</span>
-          </h1>
-          <p className="mt-5 max-w-[29rem] text-base leading-relaxed tracking-[-.02em] text-slate-300 lg:mt-6 lg:text-lg">
-            We build websites, AI agents, and custom software so your customers can book
-            visits, track orders, and get answers after hours.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2.5 sm:gap-3 lg:mt-8">
-            <ProjectBrief />
-            <a
-              href="#work"
-              className={getButtonClassName({
-                variant: "outline",
-                size: "lg",
-                className:
-                  "rounded-xl px-2 text-sm tracking-tight min-[380px]:px-4 min-[380px]:tracking-normal lg:px-5 lg:text-base",
-              })}
-            >
-              <LayoutGrid
-                size={17}
-                aria-hidden="true"
-                className="hidden min-[405px]:block"
-              />
-              Explore Our Work
-            </a>
+    <>
+      <section aria-labelledby="hero-heading" className={styles.hero}>
+        <div className={"frame " + styles.layout}>
+          <div className={styles.copy}>
+            <p className="lens enter">DataVerse Technologies</p>
+            <h1 className="display" id="hero-heading">
+              <span className="enter">{words.slice(0, 3).join(" ")} </span>
+              <span className="enter">{words[3]} </span>
+              <span className="aurora enter">{words.slice(4).join(" ")}</span>
+            </h1>
+            <p className="lead enter">{siteConfig.heroSupportingText}</p>
+            <div className="actions enter">
+              <a className="action primary" href="#services">
+                Explore services <ArrowRight aria-hidden="true" />
+              </a>
+              <ProjectBrief />
+            </div>
+            <p className="mt-6 flex items-center gap-2.5 text-[.82rem] text-[var(--muted)]">
+              <Globe2 size={15} aria-hidden="true" />
+              Founder-led in Pakistan. Working worldwide.
+            </p>
           </div>
-        </HeroMotion>
-      </Container>
-    </section>
+          <div className={styles.visual}>
+            <HeroMotion />
+          </div>
+        </div>
+      </section>
+      <div className={styles.strip}>
+        <ul aria-label="Capabilities" className="frame">
+          {capabilities.map(({ label, icon: Icon }) => (
+            <li key={label}>
+              <Icon aria-hidden="true" strokeWidth={1.5} />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }

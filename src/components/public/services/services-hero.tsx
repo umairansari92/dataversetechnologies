@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Layers } from "lucide-react";
-import { Container } from "@/components/ui/container";
+
 import { getButtonClassName } from "@/components/ui/button";
 import { serviceDivisions } from "@/lib/site-config";
 import { ServiceStack } from "./service-stack";
@@ -9,9 +9,9 @@ import styles from "./services.module.css";
 export function ServicesHero() {
   return (
     <section aria-labelledby="services-heading" className={styles.hero}>
-      <Container className="px-[5.5%] lg:px-8">
+      <div className="frame">
         <div className={styles.intro}>
-          <div className="relative z-10">
+          <div className="enter relative z-10">
             <p className="inline-flex items-center gap-2.5 text-base font-medium text-sky-300">
               <Layers size={20} strokeWidth={1.7} aria-hidden="true" />
               Our services
@@ -19,7 +19,7 @@ export function ServicesHero() {
             <h1 id="services-heading" className={styles.headline}>
               Websites, AI agents
               <br />
-              &amp; automation<span className="text-brand-sky">.</span>
+              <span className="aurora">&amp; automation.</span>
             </h1>
             <p className="mt-6 max-w-[29rem] text-base leading-relaxed text-slate-300 sm:text-lg sm:leading-relaxed">
               Let customers book online, get answers after hours and track orders
@@ -69,7 +69,7 @@ export function ServicesHero() {
             </a>
           ))}
         </nav>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import { FAQ } from "@/components/public/faq";
 import {
-  CompanyIntroSection,
-  HomepageContact,
-} from "@/components/public/company-intro-section";
+  ContactCtaSection,
+  ContactSection,
+} from "@/components/public/contact-cta-section";
+import { ExperienceLab } from "@/components/public/services/experience-lab";
+import type { Metadata } from "next";
+import { CompanyIntroSection } from "@/components/public/company-intro-section";
 import { HeroSection } from "@/components/public/hero-section";
 import { IndustriesSection } from "@/components/public/industries-section";
 import { PortfolioPreviewSection } from "@/components/public/portfolio-preview-section";
@@ -56,13 +59,15 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: organizationStructuredData }}
       />
       <HeroSection />
-      <PortfolioPreviewSection />
       <ServicesSection />
+      <ExperienceLab />
+      <CompanyIntroSection />
       <IndustriesSection />
       <ProcessSection />
-      <CompanyIntroSection />
-      <ProcessSection faq />
-      <HomepageContact />
+      <PortfolioPreviewSection />
+      <FAQ />
+      <ContactCtaSection inline />
+      <ContactSection />
     </>
   );
 }

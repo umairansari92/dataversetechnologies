@@ -1,82 +1,47 @@
-import Link from "next/link";
-import { ArrowRight, FolderKanban } from "lucide-react";
-import { CaseStudyCard } from "@/components/public/case-study-card";
-import { ContactCtaSection } from "@/components/public/contact-cta-section";
-import { PageHero } from "@/components/public/page-hero";
-import { getButtonClassName } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { publishedCaseStudies } from "@/lib/public-content";
 import { buildPageMetadata } from "@/lib/seo";
+import { PageHero } from "@/components/public/page-hero";
+import { ContactCtaSection } from "@/components/public/contact-cta-section";
+import { ExperienceLab } from "@/components/public/services/experience-lab";
+import { PortfolioPreviewSection } from "@/components/public/portfolio-preview-section";
+import { publishedCaseStudies } from "@/lib/public-content";
+import { CaseStudyCard } from "@/components/public/case-study-card";
 
 export const metadata = buildPageMetadata({
-  title: "Portfolio & Case Studies",
+  title: "Portfolio & Interactive Demos",
   description:
-    "Explore verified project case studies from DataVerse Technologies across web development, AI solutions, and business automation.",
+    "Try interactive product demos for booking, customer support, workflow automation and resume building.",
   path: "/portfolio",
 });
 
 export default function PortfolioPage() {
-  const hasPublishedProjects = publishedCaseStudies.length > 0;
-
   return (
     <>
       <PageHero
-        eyebrow="Portfolio & Case Studies"
-        title="Verified Work & Solution Architecture."
-        description="We publish only verified projects with accurate scope, architecture, and real outcomes—never placeholder projects or invented metrics."
-        primaryCtaLabel="Discuss Your Project"
-        primaryCtaHref="/contact"
-        secondaryCtaLabel="Explore Services"
-        secondaryCtaHref="/services"
-      />
-
-      <section className="bg-brand-white text-ink-primary border-border-light border-b py-20 sm:py-24">
-        <Container>
-          {hasPublishedProjects ? (
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {publishedCaseStudies.map((caseStudy) => (
-                <CaseStudyCard key={caseStudy.slug} caseStudy={caseStudy} />
-              ))}
-            </div>
-          ) : (
-            <div className="bg-surface-light border-border-light mx-auto max-w-3xl rounded-lg border p-8 text-center sm:p-12">
-              <span
-                aria-hidden="true"
-                className="bg-brand-blue/10 text-brand-blue mx-auto inline-flex h-12 w-12 items-center justify-center rounded-md"
-              >
-                <FolderKanban className="h-6 w-6" />
-              </span>
-              <h2 className="font-display text-ink-primary mt-5 text-2xl font-bold">
-                Verified Case Studies Are Currently Under Review
-              </h2>
-              <p className="text-ink-secondary mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
-                We are curating and verifying existing projects so every published case
-                study presents accurate business problems, architecture, and real
-                outcomes.
-              </p>
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <Link
-                  href="/contact"
-                  className={getButtonClassName({ variant: "primary", size: "md" })}
-                >
-                  <span>Request Relevant Work Samples</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/services"
-                  className={getButtonClassName({
-                    variant: "outlineLight",
-                    size: "md",
-                  })}
-                >
-                  Explore Capabilities
-                </Link>
-              </div>
-            </div>
-          )}
-        </Container>
-      </section>
-
+        eyebrow="Portfolio"
+        title="Explore the software from both sides."
+        description="Take a customer’s seat, then see how their request reaches the team. These are hands-on examples of what we can build."
+      >
+        <div className="actions">
+          <a href="#work" className="action primary">
+            Try a product
+          </a>
+          <a className="action" href="#lab">
+            Follow a booking
+          </a>
+        </div>
+      </PageHero>
+      {publishedCaseStudies.length > 0 && (
+        <section className="band paper">
+          <div className="frame">
+            <h2 className="heading">Published work</h2>
+            {publishedCaseStudies.map((study) => (
+              <CaseStudyCard key={study.slug} caseStudy={study} />
+            ))}
+          </div>
+        </section>
+      )}
+      <PortfolioPreviewSection />
+      <ExperienceLab />
       <ContactCtaSection />
     </>
   );

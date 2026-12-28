@@ -1,53 +1,71 @@
 @import "tailwindcss";
 
-/**
- * DataVerse Technologies — Brand Design Tokens (Tailwind CSS v4)
- * Approved palette, balanced light/dark surface tokens, and typography foundation.
- */
+:root {
+  color-scheme: dark;
+  --background: color-mix(in srgb, #0b1220 60%, black);
+  --background-secondary: #0c111e;
+  --surface: #121a2b;
+  --surface-elevated: #192339;
+  --foreground: #f6f8ff;
+  --foreground-muted: #b0bbce;
+  --muted: #909db3;
+  --primary: #548fff;
+  --secondary: #8978ff;
+  --accent: #74dbf5;
+  --border: rgb(203 221 255 / 0.15);
+  --gradient-primary: linear-gradient(102deg, #9beaff 1%, #6faaff 46%, #a494ff 98%);
+  --gradient-glow: radial-gradient(
+    ellipse closest-side,
+    #244db24a,
+    #20277324 62%,
+    transparent
+  );
+  --section: clamp(4.5rem, 8vw, 8rem);
+  --gutter: clamp(1.25rem, 6vw, 6.5rem);
+  --gap: clamp(2rem, 5vw, 5rem);
+  --measure: 58ch;
+  --radius: 0.7rem;
+  --radius-lg: 1.35rem;
+  --display: clamp(2.8rem, 5.6vw, 5.9rem);
+  --heading: clamp(2.15rem, 4.2vw, 4.3rem);
+  --body: clamp(1rem, 1.22vw, 1.17rem);
+  --ease: cubic-bezier(0.22, 0.75, 0.22, 1);
+  --speed: 0.32s;
+}
 @theme inline {
-  /* Core Brand Colors */
   --color-brand-midnight: #0b1220;
   --color-brand-navy: #14233d;
   --color-brand-navy-light: #1b2f52;
   --color-brand-blue: #2563eb;
-  --color-brand-blue-hover: #1d4ed8;
+  --color-brand-blue-hover: #194dbd;
   --color-brand-sky: #38bdf8;
   --color-brand-white: #f8fafc;
   --color-brand-slate: #94a3b8;
-
-  /* Supporting Neutral Tokens for Light & Dark Sections */
-  --color-surface-light: #ffffff;
+  --color-surface-light: #fff;
   --color-surface-subtle: #f1f5f9;
-  --color-ink-primary: #0f172a;
-  --color-ink-secondary: #475569;
-  --color-border-light: #e2e8f0;
-  --color-border-dark: rgba(248, 250, 252, 0.12);
-
-  /* Semantic Defaults */
-  --color-background: var(--color-brand-midnight);
-  --color-foreground: var(--color-brand-white);
-  --color-muted: var(--color-brand-slate);
-
-  /* Typography (wired to next/font CSS variables in layout.tsx) */
+  --color-ink-primary: #10182b;
+  --color-ink-secondary: #495870;
+  --color-border-light: #dbe3ef;
+  --color-border-dark: var(--border);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
-
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    scroll-padding-top: 5rem;
+    background: var(--background);
+    color: var(--foreground);
   }
-
   body {
+    background: var(--background);
     min-height: 100vh;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
   }
-
   h1,
   h2,
   h3,
@@ -55,28 +73,248 @@
   h5,
   h6 {
     font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
   }
 }
-
-/* Subtle architectural grid for dark hero surface */
-.hero-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 64px 64px;
+@layer components {
+  .frame {
+    width: min(100% - 2 * var(--gutter), 82rem);
+    margin-inline: auto;
+  }
+  .band {
+    padding-block: var(--section);
+    border-top: 1px solid var(--border);
+  }
+  .indigo {
+    background-color: #0c1021;
+    background-image: radial-gradient(ellipse at 15% 5%, #4048ad17, transparent 60%);
+  }
+  .paper {
+    color-scheme: light;
+    --background: #f4f7fc;
+    --foreground: #10182b;
+    --foreground-muted: #43536d;
+    --muted: #50607a;
+    --border: #cfd7e6;
+    --accent: #2056c9;
+    color: var(--foreground);
+    background: var(--background);
+  }
+  .split {
+    display: grid;
+    gap: var(--gap);
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .split {
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    }
+  }
+  .lens {
+    font: 600 0.73rem/1.5 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 1.35rem;
+  }
+  .lens::before {
+    content: "";
+    height: 0.78rem;
+    width: 1.18rem;
+    transform: skewX(-28deg);
+    background: repeating-linear-gradient(
+      90deg,
+      currentColor 0 3px,
+      transparent 3px 7px
+    );
+  }
+  .display,
+  .heading {
+    font-weight: 600;
+    letter-spacing: -0.058em;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+  .display {
+    font-size: var(--display);
+  }
+  .heading {
+    font-size: var(--heading);
+  }
+  .subheading {
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.22;
+  }
+  .lead {
+    color: var(--foreground-muted);
+    line-height: 1.65;
+    font-size: var(--body);
+    max-width: var(--measure);
+    margin-top: 1.3rem;
+  }
+  .aurora {
+    background: var(--gradient-primary);
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.055em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+    margin-top: 2.1rem;
+  }
+  .action,
+  .jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 46px;
+    font-weight: 500;
+    font-size: 0.94rem;
+    transition:
+      color var(--speed),
+      background var(--speed),
+      border-color var(--speed),
+      transform var(--speed) var(--ease);
+  }
+  .action {
+    border: 1px solid #ffffff3b;
+    border-radius: var(--radius);
+    padding: 0.8rem 1.35rem;
+    background: #ffffff05;
+    color: #fff;
+  }
+  .action.primary {
+    background: linear-gradient(#3879fa, #235bd9);
+    border-color: #5994ff;
+    box-shadow:
+      0 4px 25px #2365ff24,
+      inset 0 1px 0 #ffffff22;
+  }
+  .action.bright {
+    background: var(--foreground);
+    color: var(--background);
+    min-height: 42px;
+    padding: 0.62rem 1.1rem;
+    font-size: 0.9rem;
+  }
+  .jump {
+    color: var(--accent);
+  }
+  .action:hover {
+    background: #ffffff13;
+    border-color: #ffffff80;
+    transform: translateY(-2px);
+  }
+  .action.primary:hover {
+    background: #316df0;
+  }
+  .action.bright:hover {
+    background: #c6e2ff;
+  }
+  .action svg,
+  .jump svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    transition: transform var(--speed) var(--ease);
+  }
+  .jump:hover svg,
+  .action:hover svg {
+    transform: translateX(3px);
+  }
+  .action:active,
+  .jump:active {
+    transform: translateY(1px);
+  }
+  .action:disabled {
+    cursor: wait;
+    opacity: 0.75;
+  }
+  @media (max-width: 30rem) {
+    .actions {
+      gap: 0.55rem;
+    }
+    .action {
+      padding: 0.72rem 0.85rem;
+      font-size: 0.88rem;
+      gap: 0.45rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: enter 0.85s var(--ease) both;
+      animation-delay: var(--delay, 0s);
+    }
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 28%;
+      }
+    }
+  }
 }
-
+@keyframes enter {
+  from {
+    opacity: 0.24;
+    transform: translateY(16px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.93;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .aurora {
+    color: CanvasText;
+  }
+  .action {
+    border: 1px solid ButtonText;
+  }
+}
+dialog[open] {
+  animation: enter 0.3s var(--ease);
+}
+@media (scripting: none) {
+  button[aria-haspopup="dialog"] {
+    display: none;
   }
 }

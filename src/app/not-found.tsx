@@ -1,35 +1,26 @@
 import Link from "next/link";
-import { getButtonClassName } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
+import { BrandMark } from "@/components/layout/brand-mark";
+import { ArrowRight } from "lucide-react";
 
 export default function NotFoundPage() {
   return (
-    <main
-      id="main-content"
-      className="bg-brand-midnight flex min-h-screen items-center py-24"
-    >
-      <Container>
-        <div className="max-w-xl space-y-6">
-          <p className="text-brand-sky text-xs font-semibold tracking-[0.2em] uppercase">
-            Error 404
-          </p>
-          <h1 className="font-display text-brand-white text-4xl font-bold tracking-tight sm:text-5xl">
-            Page Not Found
-          </h1>
-          <p className="text-brand-slate text-base leading-relaxed sm:text-lg">
-            The page you requested does not exist or may have been moved. Return to the
-            homepage to explore DataVerse Technologies.
-          </p>
-          <div>
-            <Link
-              href="/"
-              className={getButtonClassName({ variant: "primary", size: "md" })}
-            >
-              Back to Homepage
-            </Link>
-          </div>
+    <main id="main-content" className="indigo grid min-h-screen items-center py-20">
+      <div className="frame">
+        <BrandMark className="mb-16" />
+        <p className="lens">Error 404</p>
+        <h1 className="display">Page not found.</h1>
+        <p className="lead">
+          The address may have changed. Try the homepage or explore our services.
+        </p>
+        <div className="actions">
+          <Link className="action primary" href="/">
+            Back home <ArrowRight aria-hidden="true" />
+          </Link>
+          <Link className="action" href="/services">
+            Services
+          </Link>
         </div>
-      </Container>
+      </div>
     </main>
   );
 }

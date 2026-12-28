@@ -11,6 +11,12 @@ Establishes interaction, layout, and usability standards for both the public web
 - **Scannable hierarchy:** Use concise paragraphs, structured grids, clean dividers, and generous whitespace.
 - **Mobile-first responsiveness:** Test layouts cleanly across phone, tablet, laptop, and wide desktop breakpoints.
 
+## Midnight review flow
+
+The current local version leads with the three connected disciplines, a capability strip, customer problems and a service directory. The booking lab precedes the founder, industries, process, demo showcase, FAQ, call to action and brief. Native links and disclosure controls keep core navigation and reading available without WebGL. Visitors can rotate via drag or arrow keys, pause movement, or use the supplied still artwork. Software rasterizers use an explicit Start 3D button. The older production layouts below are historical references.
+
+Direct email and WhatsApp remain available. The new form discloses its server check before review and makes sending a separate user decision. Refer to the draft check in `10-api-contracts.md`.
+
 ## Homepage Section Blueprint (Target)
 
 1. Hero (eyebrow, headline, supporting copy, primary/secondary CTA)

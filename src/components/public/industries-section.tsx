@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Container } from "@/components/ui/container";
+import Link from "next/link";
 import { industriesServed } from "@/lib/site-config";
 
 const useCases: Record<string, string> = {
@@ -21,18 +21,19 @@ export function IndustriesSection() {
   return (
     <section
       id="industries"
-      className="bg-brand-white text-ink-primary scroll-mt-16 py-16 lg:py-20"
+      className="band paper"
       aria-labelledby="industries-heading"
     >
-      <Container className="grid gap-7 px-[5.5%] md:grid-cols-[2fr_3fr] md:gap-[6%] lg:px-8">
+      <div className="frame split">
         <div>
-          <h2
-            id="industries-heading"
-            className="text-3xl font-semibold tracking-[-.045em] md:text-[2.65rem]"
-          >
+          <p className="lens">Industries</p>
+          <h2 id="industries-heading" className="heading">
             Who we work with
           </h2>
           <p className="text-ink-secondary mt-3">Pick an industry to see an example.</p>
+          <Link href="/industries" className="jump mt-4">
+            Explore industries
+          </Link>
         </div>
         <div>
           <div
@@ -53,13 +54,14 @@ export function IndustriesSection() {
             ))}
           </div>
           <p
+            key={selected}
             aria-live="polite"
-            className="text-brand-navy mt-6 min-h-22 text-lg leading-relaxed"
+            className="enter text-brand-navy mt-7 min-h-22 border-l-2 border-blue-600 pl-5 text-lg leading-relaxed"
           >
             {useCases[selected]}
           </p>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

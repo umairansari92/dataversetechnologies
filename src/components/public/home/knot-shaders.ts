@@ -1,90 +1,62 @@
-export const vertexShaderSource = `#version 300 es
-precision highp float;
-layout(location=0) in vec2 st;
-uniform float phase;
-uniform vec2 tilt;
-out vec3 pos;
-out vec3 norm;
-out vec2 uv;
-out float bend;
-#define TAU 6.28318530718
-mat2 spin(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
-vec3 spine(float a) {
- float t=.10*sin(phase), r=1.59 + .10*cos(a*3.0+phase);
- return vec3(r*(sin(a)+1.92*sin(2.*a)),r*(cos(a)-1.92*cos(2.*a)),1.83*sin(3.*a+t))*.57;
+import { DoubleSide, ShaderMaterial } from "three";
+
+// Studio lighting in view space. Reflected strips give the ribbed glass a
+// visible edge without shipping environment textures or rendering shadows.
+export function glassMaterial(ribCount = 0) {
+  return new ShaderMaterial({
+    side: DoubleSide,
+    uniforms: { ribs: { value: ribCount }, time: { value: 0 } },
+    vertexShader: `
+   varying vec2 surface;
+   varying vec3 viewNormal;
+   varying vec3 viewPosition;
+   varying vec3 localPosition;
+   void main(){
+    surface=uv;
+    localPosition=position;
+    viewNormal=normalMatrix*normal;
+    vec4 vertex=modelViewMatrix*vec4(position,1.);
+    viewPosition=vertex.xyz;
+    gl_Position=projectionMatrix*vertex;
+   }`,
+    fragmentShader: `
+   varying vec2 surface;
+   varying vec3 viewNormal;
+   varying vec3 viewPosition;
+   varying vec3 localPosition;
+   uniform float ribs;
+   uniform float time;
+   float strip(float x,float width){return exp(-abs(x)*width);}
+   void main(){
+    vec3 n=normalize(viewNormal);
+    vec3 eye=normalize(-viewPosition);
+    float edge=1.-max(0.,abs(dot(n,eye)));
+    float lines=surface.y*ribs;
+    float resolution=1.-smoothstep(.15,.67,fwidth(lines));
+    float ridge=cos(lines*6.2831853)*resolution;
+    vec3 ref=reflect(-eye,n);
+    vec3 point=viewPosition+vec3(0,0,8);
+    float spread=clamp(.51+point.x*.29-point.y*.19+.14*n.z,0.,1.);
+    vec3 tint=mix(vec3(.035,.39,1.),vec3(.24,.08,.95),smoothstep(.16,.96,spread));
+    vec3 ice=mix(vec3(.28,.89,1.),vec3(.73,.55,1.),spread);
+    float light=ref.y*.78-ref.x*.37+ref.z*.17+ridge*.028;
+    float shine=strip(light-.53,12.)+.81*strip(light+.76,22.)+.84*strip(ref.x-.77,29.);
+    float glass=strip(light+.12,6.)+.78*strip(ref.z+.7,11.);
+    float depth=smoothstep(-1.12,1.,point.z);
+    vec3 base=vec3(.003,.008,.027)+tint*(.045+.26*glass+.3*pow(edge,1.32)+.105*(1.+ridge));
+    base+=ice*(.5+.33*ridge)*shine;
+    base+=vec3(.94,.99,1.)*(strip(light-.51,65.)+.7*strip(light+.755,78.)+.68*strip(ref.x-.78,100.));
+    base+=ice*(.65*pow(edge,4.)+.10*strip(n.x-.12,6.));
+    if (ribs>0.){
+     float channel=fract(surface.y*4.);
+     float pass=fract(surface.x-time*.045);
+     float trail=strip(fract(pass*3.)-.5,13.);
+     base+=strip(channel-.48,35.)*(ice*.34+trail*vec3(.78,1.,1.));
+     base*=.83+.14*ridge;
+    }
+    base*=.46+.63*depth;
+    base+=vec3(.55,.85,1.)*pow(edge,8.);
+    gl_FragColor=vec4(base,1.);
+   }`,
+  });
 }
-vec3 shape(float a, float b) {
- vec3 C=spine(a);
- vec3 T=normalize(spine(a+.002)-spine(a-.002));
- vec3 H=normalize(cross(T,vec3(0,0,1)));
- vec3 V=cross(H,T);
- float angle=a*1.5+.62*sin(a*3.-phase)+.42*sin(phase)+.28;
- vec2 circ=vec2(cos(b),sin(b));
- vec2 crossSect=sign(circ)*pow(abs(circ),vec2(.72));
- vec2 R=spin(angle)*(crossSect*vec2(.97,.52));
- return C+H*R.x+V*R.y;
-}
-vec3 rotate(vec3 q) {
- q.yz=spin(.23+tilt.y+.18*sin(phase)) * q.yz;
- q.xz=spin(-.27+tilt.x+.35*sin(phase)) * q.xz;
- q.xy=spin(.39+.19*cos(phase))*q.xy;
- return q;
-}
-void main(){
- float a=st.x*TAU,b=st.y*TAU;
- vec3 Q=shape(a,b);
- vec3 ds=shape(a+.0015,b)-shape(a-.0015,b);
- vec3 dt=shape(a,b+.0015)-shape(a,b-.0015);
- vec3 N=normalize(cross(dt,ds));
- if(dot(N,Q-spine(a))<0.) N=-N;
- pos=rotate(Q);
- norm=rotate(N);
- bend=length(spine(a).xy);
- uv=st;
- float w=1.-pos.z*.037;
- gl_Position=vec4(pos.x*.238,pos.y*.238+.008*w,-pos.z*.12,w);
-}`;
-export const fragmentShaderSource = `#version 300 es
-precision highp float;
-in vec3 pos;
-in vec3 norm;
-in vec2 uv;
-in float bend;
-uniform float phase;
-out vec4 outColor;
-float strip(float distance,float width){float x=distance/width;return exp(-x*x);}
-void main(){
- vec3 N=normalize(norm),V=normalize(vec3(0,0,26)-pos);
- if(dot(N,V)<0.)N=-N;
- float face=clamp(dot(N,V),0.,1.);
- float fres=pow(1.-face,2.6);
- vec3 ray=reflect(-V,N);
- float f=ray.y+.32*ray.x-.20*ray.z+.25*sin(pos.x*1.7+phase);
- float g=ray.x+.23*ray.y+.08*pos.x;
- float b=ray.z-.23*ray.y+.10*sin(phase);
- float metal=strip(f-.71,.19)*.83+strip(f-.48,.045)*.48+strip(g+.94,.19)*.71+strip(g+.74,.013)*.56+strip(f+.82,.032)*.57+strip(b-.64,.083)*.17;
- float occlusion=smoothstep(.6,2.7,bend+.41*pos.z);
- vec3 cobalt=vec3(.16,.42,1.);
- vec3 cool=vec3(.16,.72,1.);
- vec3 tint=mix(cobalt,cool,smoothstep(.1,2.6,-pos.x-pos.y*.7));
- tint=mix(tint,vec3(.45,.57,1),smoothstep(1.2,3.5,pos.x+pos.y-.5));
- vec3 velour=vec3(.015,.014,.034);
- vec3 c=velour+tint*(.105+.15*ray.x+ .20*strip(b+.33,.35));
- c+=tint*vec3(.61,.58,1.18)*(strip(f+.48,.35)*.78+strip(g-.84,.24)*.72);
- c+=mix(tint,vec3(1),.72)*metal;
- c+=vec3(.91,.96,1.)*strip(f-.675,.061)*.8;
- c+=vec3(.14,.32,1.)*strip(g-.20,.19)*.5;
- c+=vec3(.55,.84,1.)*strip(f+.91,.051)*.62*smoothstep(-2.,.2,pos.x);
- float lat=uv.y*88.;
- float attenuation=1.-smoothstep(.22,.77,fwidth(lat));
- float x=fract(lat);
- float grating=strip(x-.20,.09)*.5+strip(x-.32,.20)*.32-strip(x-.70,.19)*.42;
- c*=1.+grating*attenuation;
- c+=tint*strip(x-.2,.056)*.47*attenuation;
- float edge=abs(cos(uv.y*6.2831853));
- c+=tint*(smoothstep(.918,.999,edge)*.36+fres*.88);
- c+=vec3(1.,.96,1.)*(.9*strip(edge-.991,.005)+.72*pow(fres,3.));
- c*=mix(.43,1.,occlusion)*(.49+.51*smoothstep(-2.,1.,pos.z));
- c+=.075*tint*strip(edge-.90,.04);
- c*=.78; c=c/(1.+.23*c*c)*1.03; outColor=vec4(c,1.);
-}`;

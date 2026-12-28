@@ -1,5 +1,11 @@
 # Release Notes
 
+## Midnight experience (2026-12-29)
+
+Approved for production from `feat/midnight-experience`. The release includes all 17 public pages, four interactive 3D scenes, a five-step process and the studio lab. Three.js and its matching development types are pinned to 0.188.0. Devices without WebGL display the local artwork.
+
+The new `POST /api/drafts/validate` checks an inquiry without storing or sending it. The visitor reviews and sends the draft in an external app. Studio booking, assistant and reminder examples remain simulations. No new environment variables, database changes or provider credentials are required. The previous production deployment at `c8c747a` is the rollback target.
+
 ## Services overview (2026-12-29)
 
 The owner approved `572c339` for production. The homepage Services menu opens `/services`. Visitors can explore all six services and try a simulated studio booking, assistant and reminder. All choices stay in memory and reset on reload. No actual appointment or message is created.

@@ -1,20 +1,21 @@
 import Link from "next/link";
 import { ArrowUpRight, PanelsTopLeft, MessagesSquare, Workflow } from "lucide-react";
-import { Container } from "@/components/ui/container";
+
 import { coreServices, serviceDivisions, type ServiceSlug } from "@/lib/site-config";
-import { StudioExample, StudioVisitProvider } from "./studio-example";
+import { HeroMotion } from "../home/hero-motion";
+import { ProjectBrief } from "../home/project-brief";
 import styles from "./services.module.css";
 
 const divisions = {
   "web-development": {
     icon: PanelsTopLeft,
     description:
-      "Give customers a place to check availability, book a visit or manage an order from their phone.",
+      "Replace a phone queue with a website, a customer portal or a SaaS platform where people can book a visit and check an order from their phone.",
   },
   "ai-solutions": {
     icon: MessagesSquare,
     description:
-      "Answer routine questions using your own policies and records. Pass exceptions to a person with the conversation attached.",
+      "Give customers an AI assistant that can look up an order, explain your return policy and pass exceptions to a person with the conversation attached.",
   },
   "business-automation": {
     icon: Workflow,
@@ -36,64 +37,60 @@ const serviceExamples: Record<ServiceSlug, string> = {
 
 export function ServiceDirectory() {
   return (
-    <div className="bg-brand-white text-ink-primary">
-      <Container className="px-[5.5%] lg:px-8">
-        <StudioVisitProvider>
-          {serviceDivisions.map((division) => {
-            const { icon: DivisionIcon, description } = divisions[division.id];
-            const headingId = division.id + "-heading";
-            return (
-              <section
-                key={division.id}
-                id={"division-" + division.id}
-                aria-labelledby={headingId}
-                className={styles.division}
+    <div className="frame">
+      {serviceDivisions.map((division) => {
+        const { icon: DivisionIcon, description } = divisions[division.id];
+        const headingId = division.id + "-heading";
+        return (
+          <section
+            key={division.id}
+            id={"division-" + division.id}
+            aria-labelledby={headingId}
+            className={styles.division}
+          >
+            <div>
+              <div
+                className="mb-4 flex items-center gap-3 text-sky-300"
+                aria-hidden="true"
               >
-                <div>
-                  <div
-                    className="text-brand-blue mb-4 flex items-center gap-3"
-                    aria-hidden="true"
-                  >
-                    <DivisionIcon size={24} strokeWidth={1.65} />
-                    <span className="h-px w-8 bg-blue-300" />
-                    <span className="font-mono text-sm">{division.number}</span>
-                  </div>
-                  <h2
-                    id={headingId}
-                    className="text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] font-semibold tracking-[-.055em]"
-                  >
-                    {division.title}
-                  </h2>
-                  <p className="text-ink-secondary mt-4 max-w-lg leading-relaxed lg:text-lg">
-                    {description}
-                  </p>
-                  <ul className="mt-8 divide-y divide-slate-300 border-t border-slate-300">
-                    {coreServices
-                      .filter((service) => service.divisionId === division.id)
-                      .map((service) => (
-                        <li key={service.slug}>
-                          <Link
-                            href={"/services/" + service.slug}
-                            className={styles.serviceLink}
-                          >
-                            <h3 className="text-lg leading-snug font-bold tracking-tight sm:text-xl">
-                              {service.title}
-                            </h3>
-                            <p className="text-ink-secondary mt-1 text-[0.95rem] leading-relaxed">
-                              {serviceExamples[service.slug]}
-                            </p>
-                            <ArrowUpRight size={22} aria-hidden="true" />
-                          </Link>
-                        </li>
-                      ))}
-                  </ul>
-                </div>
-                <StudioExample division={division.id} />
-              </section>
-            );
-          })}
-        </StudioVisitProvider>
-      </Container>
+                <DivisionIcon size={24} strokeWidth={1.65} />
+                <span className="h-px w-8 bg-blue-300" />
+                <span className="font-mono text-sm">{division.number}</span>
+              </div>
+              <h2 id={headingId} className="heading reveal">
+                {division.title}
+              </h2>
+              <p className="mt-4 max-w-lg leading-relaxed text-slate-300 lg:text-lg">
+                {description}
+              </p>
+              <ul className="mt-8 mb-6 divide-y divide-white/15 border-y border-white/15">
+                {coreServices
+                  .filter((service) => service.divisionId === division.id)
+                  .map((service) => (
+                    <li key={service.slug}>
+                      <Link
+                        href={"/services/" + service.slug}
+                        className={styles.serviceLink}
+                      >
+                        <h3 className="text-lg leading-snug font-bold tracking-tight sm:text-xl">
+                          {service.title}
+                        </h3>
+                        <p className="mt-1 text-[0.95rem] leading-relaxed text-slate-300">
+                          {serviceExamples[service.slug]}
+                        </p>
+                        <ArrowUpRight size={22} aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+              <ProjectBrief placement="service" division={division.id} />
+            </div>
+            <div className={styles.sculpture}>
+              <HeroMotion name={division.id} />
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

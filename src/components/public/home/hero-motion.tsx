@@ -1,141 +1,174 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
-import { Orbit, Pause, Play, Rotate3d } from "lucide-react";
-import { serviceDivisions } from "@/lib/site-config";
-import type { animateKnot } from "./animate-knot";
+import { Pause, Play, Rotate3d } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { openGraphics, softwareGraphics } from "./graphics";
+import type { ModelName } from "./animate-knot";
 import styles from "./hero.module.css";
 
-const names = serviceDivisions.map((division) => division.title);
-function DivisionLabel({ isPlaying }: { isPlaying: boolean }) {
-  const label = useRef<HTMLSpanElement>(null);
+const descriptions = {
+  ribbon: "Three loops of blue glass around a shared core",
+  "web-development": "Connected layers of a web application",
+  "ai-solutions": "A network of connected points around a core",
+  "business-automation": "Signals passing through a series of workflow steps",
+};
+
+export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
+  const target = useRef<HTMLCanvasElement>(null);
+  const [optIn, setOptIn] = useState(false);
+  const [requested, requestMotion] = useState(false);
+  const focusModel = useRef(false);
+  const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [automatic, setAutomatic] = useState(false);
+  const player = useRef<((play: boolean) => void) | undefined>(undefined);
   useEffect(() => {
-    const target = label.current;
-    if (!target || !isPlaying) return;
-    let position = 0,
-      letters = names[0]?.length ?? 0;
-    let isErasing = true;
-    target.textContent = names[0] ?? "";
-    let timer = window.setTimeout(typeNextLetter, 3650);
-    function typeNextLetter() {
-      const name = names[position];
-      if (!target || !name) return;
-      letters += isErasing ? -1 : 1;
-      target.textContent = name.slice(0, letters);
-      let delay = isErasing ? 35 : 60;
-      if (!letters) {
-        position = (position + 1) % names.length;
-        isErasing = false;
-        delay = 140;
-      } else if (letters === name.length) {
-        isErasing = true;
-        delay = 3650;
+    const canvas = target.current;
+    if (!canvas) return;
+    const reduce = matchMedia("(prefers-reduced-motion:reduce)");
+    let controller: AbortController | undefined;
+    let visible = false;
+    const sync = () => {
+      const shouldRender = visible && !document.hidden;
+      setAutomatic(shouldRender && !reduce.matches);
+      if (shouldRender && !controller) {
+        const current = new AbortController();
+        controller = current;
+        const context = openGraphics(current.signal);
+        if (!context) return;
+        const software = softwareGraphics(context);
+        if (software && !requested) {
+          requestAnimationFrame(() => {
+            if (!current.signal.aborted) setOptIn(true);
+          });
+          return;
+        }
+        // Leave the first paint and entrance to the poster. Don't have
+        // shader setup compete with the initial headline and CTA transition.
+        const entrance = canvas.parentElement?.parentElement?.getAnimations() ?? [];
+        Promise.allSettled(entrance.map((animation) => animation.finished))
+          .then(() => (current.signal.aborted ? undefined : import("./animate-knot")))
+          .then((module) =>
+            module?.animateKnot(
+              canvas,
+              context,
+              software,
+              name,
+              current.signal,
+              setReady,
+            ),
+          )
+          .then((play) => {
+            if (current.signal.aborted) return;
+            player.current = play;
+          })
+          .catch(() => {
+            if (current.signal.aborted) return;
+            current.abort();
+            setFailed(true);
+            setReady(false);
+          });
+      } else if (!shouldRender && controller) {
+        controller.abort();
+        controller = undefined;
+        player.current = undefined;
+        setReady(false);
       }
-      timer = window.setTimeout(typeNextLetter, delay);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      sync();
+    });
+    observer.observe(canvas);
+    reduce.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      controller?.abort();
+      player.current = undefined;
+      reduce.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [name, requested]);
+  const playing = automatic && !paused;
+  useEffect(() => {
+    if (ready) {
+      player.current?.(playing);
+      if (focusModel.current) {
+        target.current?.focus({ preventScroll: true });
+        focusModel.current = false;
+      }
     }
-    return () => {
-      clearTimeout(timer);
-      target.textContent = names[position] ?? "";
-    };
-  }, [isPlaying]);
+  }, [playing, ready]);
   return (
-    <p
-      className="mb-5 flex h-6 items-center gap-2.5 text-sm font-medium text-sky-300 sm:mb-6 sm:text-base"
-      aria-hidden="true"
-    >
-      <Orbit size={20} />
-      <span ref={label}>{names[0]}</span>
-      {isPlaying && <span className={styles.caret} />}
-    </p>
-  );
-}
-export function HeroMotion({ children }: { children: ReactNode }) {
-  const canvas = useRef<HTMLCanvasElement>(null),
-    film = useRef<HTMLVideoElement>(null);
-  const animation = useRef<ReturnType<typeof animateKnot> | null>(null);
-  const [isPlaying, setPlaying] = useState(false);
-  const [hasControls, setControls] = useState(false);
-  useEffect(() => {
-    const surface = canvas.current,
-      fallback = film.current;
-    if (!surface || !fallback) return;
-    let hasUnmounted = false;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncPreference = () => setPlaying(!preference.matches);
-    import("./animate-knot")
-      .then(({ animateKnot }) => {
-        if (hasUnmounted) return;
-        animation.current = animateKnot(surface, fallback, () => setPlaying(false));
-        preference.addEventListener("change", syncPreference);
-        setControls(true);
-        syncPreference();
-      })
-      .catch(() => {
-        if (!hasUnmounted) setControls(false);
-      });
-    return () => {
-      hasUnmounted = true;
-      preference.removeEventListener("change", syncPreference);
-      animation.current?.dispose();
-      animation.current = null;
-    };
-  }, []);
-  useEffect(() => {
-    animation.current?.play(isPlaying);
-  }, [isPlaying]);
-  return (
-    <div className={styles.layout}>
-      <div className={styles.copy}>
-        <DivisionLabel isPlaying={isPlaying} />
-        {children}
-      </div>
-      <div className={styles.visual}>
-        <div className={styles.scene}>
-          <Image
-            src="/home/knot.webp"
-            width={1056}
-            height={1056}
-            alt=""
-            preload
-            unoptimized
-            className={styles.poster}
-          />
-          <video
-            ref={film}
-            className={styles.video}
-            aria-hidden="true"
-            loop
-            playsInline
-            muted
-            preload="none"
-          />
-          <canvas
-            ref={canvas}
-            className={styles.canvas}
-            role="img"
-            aria-label="Chrome knot. Drag or use arrow keys to rotate."
-            tabIndex={hasControls ? 0 : -1}
-          />
+    <div className={styles.scene} data-scene={name}>
+      <picture>
+        <source media="(max-width: 700px)" srcSet={"/scenes/" + name + "-small.webp"} />
+        <Image
+          width={960}
+          height={960}
+          src={"/scenes/" + name + ".webp"}
+          alt={ready ? "" : descriptions[name]}
+          className={styles.poster}
+          unoptimized
+          fetchPriority={name === "ribbon" ? "high" : "auto"}
+          loading={name === "ribbon" ? "eager" : "lazy"}
+        />
+      </picture>
+      <canvas
+        ref={target}
+        className={styles.canvas}
+        aria-hidden={!ready}
+        data-ready={ready}
+        tabIndex={ready ? 0 : -1}
+        role="img"
+        aria-label={descriptions[name] + ". Drag or use arrow keys to rotate."}
+      />
+      {optIn && !requested && (
+        <div className={styles.controls}>
+          <button
+            type="button"
+            className={styles.start}
+            onClick={() => {
+              requestMotion(true);
+              focusModel.current = true;
+            }}
+          >
+            <Rotate3d size={16} aria-hidden="true" />
+            Start 3D
+          </button>
         </div>
-        {hasControls && (
-          <div className={styles.controls}>
-            <Rotate3d size={19} aria-hidden="true" />
-            Drag to rotate
+      )}
+      {optIn && requested && !ready && !failed && (
+        <div className={styles.controls} role="status">
+          Loading 3D…
+        </div>
+      )}
+      {failed && !ready && (
+        <div className={styles.controls} role="status">
+          Still view
+        </div>
+      )}
+      {ready && (
+        <div className={styles.controls}>
+          <Rotate3d size={17} aria-hidden="true" />
+          Drag to rotate
+          {automatic && (
             <button
               type="button"
-              aria-label={isPlaying ? "Pause animations" : "Play animations"}
-              onClick={() => setPlaying((previous) => !previous)}
-              className="bg-brand-midnight/80 focus-visible:outline-brand-sky ml-2 grid size-10 cursor-pointer place-items-center rounded-full border border-white/20 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4"
+              aria-label={playing ? "Pause animation" : "Play animation"}
+              onClick={() => setPaused(!paused)}
             >
-              {isPlaying ? (
-                <Pause size={15} fill="currentColor" />
+              {playing ? (
+                <Pause size={13} fill="currentColor" />
               ) : (
-                <Play size={15} fill="currentColor" />
+                <Play size={13} fill="currentColor" />
               )}
             </button>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

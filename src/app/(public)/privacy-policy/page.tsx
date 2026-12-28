@@ -20,10 +20,10 @@ export default function PrivacyPolicyPage() {
         description="How DataVerse Technologies handles personal and business inquiry information."
       />
 
-      <section className="bg-brand-white text-ink-primary border-border-light border-b py-16 sm:py-20">
+      <section className="band paper">
         <Container>
-          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed sm:text-base">
-            <div className="bg-surface-subtle border-border-light rounded-md border p-4 text-xs sm:text-sm">
+          <div className="max-w-4xl space-y-10 text-[1.05rem] leading-relaxed">
+            <div className="border-l-2 border-blue-600 pl-5 text-sm leading-relaxed">
               <strong>Notice:</strong> This is a preliminary draft prepared during
               website development. Business owner and legal review (including final
               contact email, retention schedule, and analytics disclosures) is required
@@ -31,21 +31,21 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h2 className="font-display text-ink-primary text-xl font-bold">
-                1. Information We Collect
-              </h2>
+              <h2 className="subheading">1. Information We Collect</h2>
               <p className="text-ink-secondary">
-                When you contact {siteConfig.name} via email or direct messaging
-                channels, we receive the contact details and project information you
-                voluntarily provide (such as your name, email address, company name, and
-                project requirements).
+                When you review a project brief, our server checks the fields without
+                recording the message. A temporary request counter limits abuse. Your
+                draft stays on this page until you choose a contact app. Opening a draft
+                shares the text with the selected email or messaging service. When you
+                contact {siteConfig.name} via email or direct messaging channels, we
+                receive the contact details and project information you voluntarily
+                provide (such as your name, email address, company name, and project
+                requirements).
               </p>
             </div>
 
             <div className="space-y-3">
-              <h2 className="font-display text-ink-primary text-xl font-bold">
-                2. How Information Is Used
-              </h2>
+              <h2 className="subheading">2. How Information Is Used</h2>
               <p className="text-ink-secondary">
                 We use inquiry information solely to respond to your request, evaluate
                 project scope, prepare proposals, and communicate regarding potential or
@@ -54,9 +54,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h2 className="font-display text-ink-primary text-xl font-bold">
-                3. Data Retention &amp; Security
-              </h2>
+              <h2 className="subheading">3. Data Retention &amp; Security</h2>
               <p className="text-ink-secondary">
                 We apply data-minimization principles and reasonable technical controls
                 to protect inquiry records from unauthorized access. Final retention
@@ -66,9 +64,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h2 className="font-display text-ink-primary text-xl font-bold">
-                4. Contact &amp; Data Requests
-              </h2>
+              <h2 className="subheading">4. Contact &amp; Data Requests</h2>
               <p className="text-ink-secondary">
                 You may request access, correction, or deletion of your inquiry details
                 by reaching out via our{" "}
