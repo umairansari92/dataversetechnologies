@@ -11,7 +11,8 @@ export interface BrandMarkProps {
 }
 
 export function BrandMark({ className }: BrandMarkProps) {
-  if (usePathname() === "/")
+  const pathname = usePathname();
+  if (pathname === "/" || pathname === "/services")
     return (
       <Link
         href="/"

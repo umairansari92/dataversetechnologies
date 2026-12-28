@@ -44,6 +44,13 @@ Maps **DataVerse Technologies** security controls to current official industry s
 - **PW (Produce Well-Secured Software):** Threat modeling (`30-threat-model.md`), Zod + server authz, `npm audit`, WSTG testing (`31-security-testing-plan.md`).
 - **RV (Respond to Vulnerabilities):** Incident response playbook (`33-security-incident-response.md`), regression tests, retest verification before closure.
 
+## Services preview checks
+
+- Run `node --test tests/services.test.mjs` after the build with the same `VERCEL_ENV`. Check the main navigation, all six detail links, the three division targets, indexing and the absence of submission or file controls in the demo.
+- Select a different appointment, change questions and run the reminder example. Check that the choices stay in the page, disappear on reload and trigger no requests to submit information. Check keyboard navigation, reduced motion and narrow layouts.
+- Review the complete changed file list, source diffs, encodings, control characters, dependencies and secret scan before pushing. Keep demo values independent of URL parameters and browser storage.
+- These examples have no server endpoint. Any future live input or upload needs independent server validation and the controls in the security policy before acceptance.
+
 ## Related Documents
 
 - [11-authentication-and-authorization.md](./11-authentication-and-authorization.md)

@@ -32,6 +32,12 @@ Interactive examples appear directly after the hero. The resume uses sample cont
 
 The project brief stays in the open dialog. Only the visitor can open an external draft and send it. There is no form submission, booking, database write, or inquiry API. Contact details remain provisional under PEN-005. The owner approved this homepage for production on 2026-12-28.
 
+## Services overview
+
+The homepage Services link opens `/services`. Keep the division anchors stable for existing footer links. Use a dark introduction above a light directory with six descriptive links. Each division highlights its own layer of the illustration on keyboard focus or hover. Reduced motion keeps the layers in place.
+
+Use the same sample studio tour across the three examples. A visitor can choose a time, try a preset question and see how a reminder would be scheduled. Show that these are simulations. Keep service descriptions and links available without JavaScript.
+
 ## Admin Dashboard UX Principles
 
 - Clean, calm, high-density-where-appropriate workspace focused on productivity.

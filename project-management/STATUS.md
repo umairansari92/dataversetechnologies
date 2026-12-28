@@ -3,6 +3,10 @@
 **Current Phase:** Phase 5 — Complete Public Company Website (Implemented & QA Verified; awaiting owner review)  
 **Last Updated:** 2026-12-28
 
+## Services preview
+
+The `feat/services-explorer` branch updates the [Services overview](../docs/14-ui-ux-guidelines.md#services-overview) for owner review. The demo uses fixed choices. No booking, AI provider, calendar, messaging or file upload is connected. The six detail pages are unchanged.
+
 ## Homepage release
 
 The owner approved the [cinematic homepage](../docs/14-ui-ux-guidelines.md#cinematic-homepage) at `4cac7a8` for production on 2026-12-28. Further design changes are deferred. PEN-003 and PEN-005 remain open.

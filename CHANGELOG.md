@@ -14,6 +14,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Services overview (preview)
+
+- Linked the homepage Services menu to `/services` and retained the existing homepage section at `/#services`.
+- Replaced the six cards with a linked directory and an interactive studio tour example. The sample assistant and reminder use the selected appointment only in memory.
+- Kept the three division anchors and all six service detail URLs. Added build output tests for navigation, indexing and demo controls.
+
 ### Vercel deployment (2026-12-28)
 
 - Select the Next.js framework and its `.next` build directory in `vercel.json`. The previous deployment expected a static `public` directory after compilation.
