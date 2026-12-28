@@ -1,11 +1,11 @@
 # Project Status — DataVerse Technologies
 
 **Current Phase:** Phase 5 — Complete Public Company Website (Implemented & QA Verified; awaiting owner review)  
-**Last Updated:** 2026-12-28
+**Last Updated:** 2026-12-29
 
-## Services preview
+## Services release
 
-The `feat/services-explorer` branch updates the [Services overview](../docs/14-ui-ux-guidelines.md#services-overview) for owner review. The demo uses fixed choices. No booking, AI provider, calendar, messaging or file upload is connected. The six detail pages are unchanged.
+The owner approved the [Services overview](../docs/14-ui-ux-guidelines.md#services-overview) at `572c339` for production on 2026-12-29. The demo uses fixed choices. No booking, AI provider, calendar, messaging or file upload is connected. The six detail pages are unchanged.
 
 ## Homepage release
 

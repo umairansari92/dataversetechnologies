@@ -4,6 +4,12 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## Services overview release (2026-12-29)
+
+- Linked the homepage Services menu to `/services` and retained the existing homepage section at `/#services`.
+- Replaced the six cards with a linked directory and an interactive studio tour example. The sample assistant and reminder use the selected appointment only in memory.
+- Kept the three division anchors and all six service detail URLs. Added build output tests for navigation, indexing and demo controls.
+
 ## Cinematic homepage release (2026-12-28)
 
 - Approved the cinematic homepage for production at commit `4cac7a8`.
@@ -13,12 +19,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Kept the six service links, founder identity, and existing portfolio publication rules. No inquiry endpoint or third-party scripts were added.
 
 ## [Unreleased]
-
-### Services overview (preview)
-
-- Linked the homepage Services menu to `/services` and retained the existing homepage section at `/#services`.
-- Replaced the six cards with a linked directory and an interactive studio tour example. The sample assistant and reminder use the selected appointment only in memory.
-- Kept the three division anchors and all six service detail URLs. Added build output tests for navigation, indexing and demo controls.
 
 ### Vercel deployment (2026-12-28)
 

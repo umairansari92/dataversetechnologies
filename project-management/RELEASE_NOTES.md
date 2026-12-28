@@ -1,5 +1,11 @@
 # Release Notes
 
+## Services overview (2026-12-29)
+
+The owner approved `572c339` for production. The homepage Services menu opens `/services`. Visitors can explore all six services and try a simulated studio booking, assistant and reminder. All choices stay in memory and reset on reload. No actual appointment or message is created.
+
+No new environment variables, packages, APIs or migrations are required. The previous production deployment at `6641fcd` is the rollback target.
+
 ## Cinematic homepage (2026-12-28)
 
 The owner approved the homepage at `4cac7a8` for production. It includes the dark sections, responsive 3D animation, interactive project demos and DataVerse favicon. Further design refinements are deferred.
