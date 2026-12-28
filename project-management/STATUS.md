@@ -3,9 +3,9 @@
 **Current Phase:** Phase 5 — Complete Public Company Website (Implemented & QA Verified; awaiting owner review)  
 **Last Updated:** 2026-12-28
 
-## Homepage review
+## Homepage release
 
-The `feat/dark-cinematic-homepage` branch contains the [cinematic homepage preview](../docs/14-ui-ux-guidelines.md#homepage-preview-for-owner-review). Approval is pending. Do not merge or promote this version without owner approval. PEN-003 and PEN-005 remain open.
+The owner approved the [cinematic homepage](../docs/14-ui-ux-guidelines.md#cinematic-homepage) at `4cac7a8` for production on 2026-12-28. Further design changes are deferred. PEN-003 and PEN-005 remain open.
 
 ## Phase Summary
 

@@ -1,5 +1,11 @@
 # Release Notes
 
+## Cinematic homepage (2026-12-28)
+
+The owner approved the homepage at `4cac7a8` for production. It includes the dark sections, responsive 3D animation, interactive project demos and DataVerse favicon. Further design refinements are deferred.
+
+The project brief opens a draft in the visitor's selected app. The site does not store inquiries. No new environment variables, dependencies or migrations are required. The rollback target is the previous production deployment at `2b08254`.
+
 ## Phase 5 deployment configuration (2026-12-28)
 
 The Vercel build for `0965928` finished compilation and then failed while looking for a static `public` directory. The repository now selects the Next.js framework and `.next` output. Vercel supplies the canonical production hostname unless an explicit site URL is configured.
