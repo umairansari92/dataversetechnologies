@@ -10,7 +10,7 @@ export function CompanyIntroSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-16 py-16 lg:py-22"
+      className="bg-brand-midnight text-brand-white scroll-mt-16 py-16 lg:py-22"
     >
       <Container className="grid gap-8 px-[5.5%] md:grid-cols-[2fr_3fr] md:gap-[6%] lg:px-8">
         <div>
@@ -54,7 +54,7 @@ export function HomepageContact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 bg-[radial-gradient(ellipse_55%_95%_at_bottom,#142d56,transparent)] px-5 py-20 text-center lg:py-28"
+      className="bg-brand-midnight text-brand-white scroll-mt-20 bg-[radial-gradient(ellipse_55%_95%_at_bottom,#142d56,transparent)] px-5 py-20 text-center lg:py-28"
     >
       <h2
         id="contact-heading"

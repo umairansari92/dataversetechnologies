@@ -1,7 +1,7 @@
 .hero {
   isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse 50% 70% at 76% 44%, #142d56a1, transparent);
+  background-image: radial-gradient(ellipse 50% 70% at 76% 44%, #142d56a1, transparent);
 }
 .layout {
   position: relative;
@@ -29,9 +29,13 @@
 }
 .accent {
   color: #7dd3fc;
-  background: linear-gradient(100deg, #91ddff, #55baff 48%, #7ba1ff);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+}
+@supports (background-clip: text) {
+  .accent {
+    background-image: linear-gradient(100deg, #91ddff, #55baff 48%, #7ba1ff);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 .visual {
   position: absolute;
@@ -144,7 +148,11 @@
     bottom: 0.8rem;
   }
   .hero {
-    background: radial-gradient(ellipse 83% 44% at 50% 69%, #1736659e, transparent);
+    background-image: radial-gradient(
+      ellipse 83% 44% at 50% 69%,
+      #1736659e,
+      transparent
+    );
   }
 }
 @media (forced-colors: active) {

@@ -2,6 +2,7 @@ import { LayoutGrid } from "lucide-react";
 import { getButtonClassName } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 import { HeroMotion } from "./home/hero-motion";
 import { ProjectBrief } from "./home/project-brief";
 import styles from "./home/hero.module.css";
@@ -9,7 +10,10 @@ import styles from "./home/hero.module.css";
 export function HeroSection() {
   const words = siteConfig.heroHeadline.split(" ");
   return (
-    <section aria-labelledby="hero-heading" className={styles.hero}>
+    <section
+      aria-labelledby="hero-heading"
+      className={cn(styles.hero, "bg-brand-midnight text-brand-white")}
+    >
       <Container className="px-[5.5%] lg:px-8">
         <HeroMotion>
           <h1 className={styles.headline} id="hero-heading">

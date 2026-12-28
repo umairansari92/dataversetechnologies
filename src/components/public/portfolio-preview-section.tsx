@@ -8,7 +8,7 @@ export function PortfolioPreviewSection() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="scroll-mt-24 pb-16 lg:pb-24"
+      className="bg-brand-midnight text-brand-white scroll-mt-24 pb-16 lg:pb-24"
     >
       <Container className="px-[5.5%] lg:px-8">
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-9">

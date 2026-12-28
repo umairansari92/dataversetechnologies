@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Added a branch-only homepage for owner review. The published homepage remains unchanged pending explicit approval.
 - Added an interactive WebGL sculpture, optional motion, project demonstrations, and a local project brief that opens an email or WhatsApp draft.
+- Fixed low contrast in light preview containers by giving the dark homepage sections their own midnight backgrounds and foreground colors.
+- Added the supplied DataVerse mark as a transparent browser favicon in four sizes.
 - Kept the six service links, founder identity, and existing portfolio publication rules. No inquiry endpoint or third-party scripts were added.
 
 ### Vercel deployment (2026-12-28)

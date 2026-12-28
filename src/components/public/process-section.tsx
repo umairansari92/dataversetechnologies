@@ -43,7 +43,11 @@ export function ProcessSection({ faq = false }: { faq?: boolean }) {
   const sectionId = faq ? "faq" : "process";
   const headingId = sectionId + "-heading";
   return (
-    <section id={sectionId} className="scroll-mt-16" aria-labelledby={headingId}>
+    <section
+      id={sectionId}
+      className="bg-brand-midnight text-brand-white scroll-mt-16"
+      aria-labelledby={headingId}
+    >
       <Container className="px-[5.5%] lg:px-8">
         <div
           className={cn(
