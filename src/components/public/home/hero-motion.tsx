@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
-import { Pause, Play, Rotate3d } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { openGraphics, softwareGraphics } from "./graphics";
 import type { ModelName } from "./animate-knot";
 import styles from "./hero.module.css";
@@ -14,29 +13,35 @@ const descriptions = {
 };
 
 export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
+  const descriptionId = useId();
   const target = useRef<HTMLCanvasElement>(null);
+  const interaction = useRef<HTMLButtonElement>(null);
   const [optIn, setOptIn] = useState(false);
   const [requested, requestMotion] = useState(false);
-  const focusModel = useRef(false);
-  const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [ready, setReady] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [automatic, setAutomatic] = useState(false);
+  const [playing, setPlaying] = useState<boolean>();
   const player = useRef<((play: boolean) => void) | undefined>(undefined);
   useEffect(() => {
     const canvas = target.current;
-    if (!canvas) return;
+    const control = interaction.current;
+    if (!canvas || !control) return;
     const reduce = matchMedia("(prefers-reduced-motion:reduce)");
     let controller: AbortController | undefined;
     let visible = false;
+    const followPreference = () => setPlaying(!reduce.matches);
     const sync = () => {
       const shouldRender = visible && !document.hidden;
-      setAutomatic(shouldRender && !reduce.matches);
       if (shouldRender && !controller) {
+        setPlaying((current) => current ?? !reduce.matches);
         const current = new AbortController();
         controller = current;
         const context = openGraphics(current.signal);
-        if (!context) return;
+        if (!context) {
+          setLoading(false);
+          setOptIn(false);
+          return;
+        }
         const software = softwareGraphics(context);
         if (software && !requested) {
           requestAnimationFrame(() => {
@@ -52,27 +57,33 @@ export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
           .then((module) =>
             module?.animateKnot(
               canvas,
+              control,
               context,
               software,
               name,
               current.signal,
-              setReady,
+              (available) => {
+                setReady(available);
+                setLoading(false);
+              },
             ),
           )
           .then((play) => {
             if (current.signal.aborted) return;
             player.current = play;
+            if (!play) setLoading(false);
           })
           .catch(() => {
             if (current.signal.aborted) return;
             current.abort();
-            setFailed(true);
+            setLoading(false);
             setReady(false);
           });
       } else if (!shouldRender && controller) {
         controller.abort();
         controller = undefined;
         player.current = undefined;
+        setLoading(false);
         setReady(false);
       }
     };
@@ -81,26 +92,24 @@ export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
       sync();
     });
     observer.observe(canvas);
-    reduce.addEventListener("change", sync);
+    reduce.addEventListener("change", followPreference);
     document.addEventListener("visibilitychange", sync);
     return () => {
       observer.disconnect();
       controller?.abort();
       player.current = undefined;
-      reduce.removeEventListener("change", sync);
+      reduce.removeEventListener("change", followPreference);
       document.removeEventListener("visibilitychange", sync);
     };
   }, [name, requested]);
-  const playing = automatic && !paused;
   useEffect(() => {
-    if (ready) {
-      player.current?.(playing);
-      if (focusModel.current) {
-        target.current?.focus({ preventScroll: true });
-        focusModel.current = false;
-      }
-    }
+    if (ready) player.current?.(playing === true);
   }, [playing, ready]);
+
+  const canStart = optIn && !requested;
+  const playbackLabel = playing ? "Pause animation" : "Play animation";
+  const action = ready ? playbackLabel : loading ? "Loading 3D" : "Start 3D";
+
   return (
     <div className={styles.scene} data-scene={name}>
       <picture>
@@ -119,55 +128,30 @@ export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
       <canvas
         ref={target}
         className={styles.canvas}
-        aria-hidden={!ready}
+        aria-hidden="true"
         data-ready={ready}
-        tabIndex={ready ? 0 : -1}
-        role="img"
-        aria-label={descriptions[name] + ". Drag or use arrow keys to rotate."}
       />
-      {optIn && !requested && (
-        <div className={styles.controls}>
-          <button
-            type="button"
-            className={styles.start}
-            onClick={() => {
-              requestMotion(true);
-              focusModel.current = true;
-            }}
-          >
-            <Rotate3d size={16} aria-hidden="true" />
-            Start 3D
-          </button>
-        </div>
-      )}
-      {optIn && requested && !ready && !failed && (
-        <div className={styles.controls} role="status">
-          Loading 3D…
-        </div>
-      )}
-      {failed && !ready && (
-        <div className={styles.controls} role="status">
-          Still view
-        </div>
-      )}
+      <button
+        ref={interaction}
+        className={styles.interaction}
+        type="button"
+        hidden={!ready && !canStart && !loading}
+        aria-label={action}
+        aria-describedby={ready ? descriptionId : undefined}
+        aria-busy={loading}
+        aria-disabled={loading}
+        onClick={(event) => {
+          if (event.defaultPrevented || loading) return;
+          if (canStart) {
+            setLoading(true);
+            requestMotion(true);
+          } else if (ready) setPlaying(!playing);
+        }}
+      />
       {ready && (
-        <div className={styles.controls}>
-          <Rotate3d size={17} aria-hidden="true" />
-          Drag to rotate
-          {automatic && (
-            <button
-              type="button"
-              aria-label={playing ? "Pause animation" : "Play animation"}
-              onClick={() => setPaused(!paused)}
-            >
-              {playing ? (
-                <Pause size={13} fill="currentColor" />
-              ) : (
-                <Play size={13} fill="currentColor" />
-              )}
-            </button>
-          )}
-        </div>
+        <span id={descriptionId} hidden>
+          {descriptions[name]}. Use the arrow keys to rotate.
+        </span>
       )}
     </div>
   );

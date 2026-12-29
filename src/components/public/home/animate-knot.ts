@@ -35,6 +35,7 @@ function relinquish() {
 
 export async function animateKnot(
   canvas: HTMLCanvasElement,
+  control: HTMLButtonElement,
   gl: WebGL2RenderingContext,
   software: boolean,
   name: ModelName,
@@ -204,38 +205,53 @@ export async function animateKnot(
     if (playing || dirty) schedule();
   }
 
+  let hasDragged = false;
   let drag: { pointer: number; left: number; top: number } | null = null;
-  canvas.addEventListener(
+  control.addEventListener(
     "pointerdown",
     (event) => {
-      canvas.setPointerCapture(event.pointerId);
+      if (!event.isPrimary || event.button !== 0) return;
+      hasDragged = false;
+      control.setPointerCapture(event.pointerId);
       drag = { pointer: event.pointerId, left: event.clientX, top: event.clientY };
     },
     { signal },
   );
-  canvas.addEventListener(
+  control.addEventListener(
     "pointermove",
     (event) => {
       if (drag && event.pointerId === drag.pointer) {
-        angle += (event.clientX - drag.left) * 0.009;
-        tilt += (event.clientY - drag.top) * 0.008;
+        const horizontal = event.clientX - drag.left;
+        const vertical = event.clientY - drag.top;
+        if (!hasDragged && Math.hypot(horizontal, vertical) < 6) return;
+        hasDragged = true;
+        angle += horizontal * 0.009;
+        tilt += vertical * 0.008;
         drag.left = event.clientX;
         drag.top = event.clientY;
       } else if (playing && event.pointerType === "mouse") {
-        hover = (event.offsetX / canvas.clientWidth - 0.5) * 0.26;
+        hover = (event.offsetX / control.clientWidth - 0.5) * 0.26;
       } else return;
       requestRender();
     },
     { signal },
   );
-  canvas.addEventListener(
+  control.addEventListener(
     "lostpointercapture",
     () => {
       drag = null;
     },
     { signal },
   );
-  canvas.addEventListener(
+  // Browsers also send a click after releasing a drag. Keep keyboard clicks intact.
+  control.addEventListener(
+    "click",
+    (event) => {
+      if (hasDragged && event.detail > 0) event.preventDefault();
+    },
+    { signal },
+  );
+  control.addEventListener(
     "keydown",
     (event) => {
       if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key))

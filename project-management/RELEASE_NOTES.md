@@ -1,5 +1,11 @@
 # Release Notes
 
+## 3D interactions (2026-12-30)
+
+The owner approved the changes on `fix/quiet-3d` for production. The models respond directly to taps, clicks and keyboard input. The rotation instructions and playback toolbar are gone, and the mobile service sections use less space.
+
+No dependency, configuration, API or database changes are required. The previous production deployment at `d52e689` is the rollback target.
+
 ## Midnight experience (2026-12-29)
 
 Approved for production from `feat/midnight-experience`. The release includes all 17 public pages, four interactive 3D scenes, a five-step process and the studio lab. Three.js and its matching development types are pinned to 0.188.0. Devices without WebGL display the local artwork.

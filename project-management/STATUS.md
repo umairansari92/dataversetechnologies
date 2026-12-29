@@ -1,7 +1,11 @@
 # Project Status — DataVerse Technologies
 
 **Current Phase:** Phase 5, Complete Public Company Website (Midnight release approved for production)
-**Last Updated:** 2026-12-29
+**Last Updated:** 2026-12-30
+
+## 3D interactions approved for production (2026-12-30)
+
+The 3D models now handle playback directly. The separate controls and extra mobile spacing have been removed.
 
 ## Midnight release (2026-12-29)
 
