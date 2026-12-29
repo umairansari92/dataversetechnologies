@@ -13,7 +13,7 @@ Establishes interaction, layout, and usability standards for both the public web
 
 ## Midnight review flow
 
-The current local version leads with the three connected disciplines, a capability strip, customer problems and a service directory. The booking lab precedes the founder, industries, process, demo showcase, FAQ, call to action and brief. Native links and disclosure controls keep core navigation and reading available without WebGL. Visitors can rotate via drag or arrow keys, pause movement, or use the supplied still artwork. Software rasterizers use an explicit Start 3D button. The older production layouts below are historical references.
+The current local version leads with the three connected disciplines, a capability strip, customer problems and a service directory. The booking lab precedes the founder, industries, process, demo showcase, FAQ, call to action and brief. Native links and disclosure controls keep core navigation and reading available without WebGL. Keep the artwork free of visible toolbars and instructions. Visitors can tap or click the model to pause or resume, drag to rotate, or use Enter, Space and the arrow keys. Vertical swipes scroll the page. Software renderers wait for the visitor to activate the artwork. Reduced motion prevents autoplay and the still image remains available without WebGL. The older production layouts below are historical references.
 
 Direct email and WhatsApp remain available. The new form discloses its server check before review and makes sending a separate user decision. Refer to the draft check in `10-api-contracts.md`.
 

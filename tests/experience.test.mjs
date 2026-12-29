@@ -63,6 +63,25 @@ test("The build includes the inquiry fields, five milestones, four scene posters
     assert.ok(homepage.includes(label));
 });
 
+test("Scene posters render without a toolbar or an active control before 3D loads", () => {
+  for (const [route, count] of [
+    ["index", 4],
+    ["services", 3],
+    ["about", 1],
+  ]) {
+    const page = readFileSync(".next/server/app/" + route + ".html", "utf8");
+    const scenes = Array.from(
+      page.matchAll(/<div [^>]*data-scene="[^"]+">([\s\S]*?)<\/div>/g),
+    );
+    assert.equal(scenes.length, count);
+    for (const [, scene] of scenes) {
+      assert.match(scene, /<img [^>]*alt="[^"]+"/);
+      assert.match(scene, /<button [^>]*hidden[^>]*aria-label="[^"]+"[^>]*><\/button>/);
+      assert.doesNotMatch(scene, /<svg|Drag to rotate/i);
+    }
+  }
+});
+
 const draft = {
   fullName: "Sample Visitor",
   email: "visitor@example.test",

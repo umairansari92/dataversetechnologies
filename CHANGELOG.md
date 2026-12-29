@@ -4,6 +4,11 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## 3D interactions (2026-12-30)
+
+- Removed the rotation hint and playback toolbar from all models. Tap, click, Enter or Space now toggles motion on the artwork. Dragging and arrow keys still rotate it.
+- Reduced the space around the mobile artwork.
+
 ## Midnight experience (2026-12-29)
 
 - Reworked the 17 public routes and missing-page experience for the Midnight release. Preserved the six service URLs, sitemap, metadata, legacy assets and founder-led positioning.

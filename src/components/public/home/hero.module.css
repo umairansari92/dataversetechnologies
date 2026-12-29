@@ -85,43 +85,29 @@
   pointer-events: none;
 }
 .canvas {
-  touch-action: pan-y pinch-zoom;
-  cursor: grab;
   opacity: 0;
 }
 .canvas[data-ready="true"] {
   opacity: 1;
-  pointer-events: auto;
-}
-.canvas[data-ready="true"]:active {
-  cursor: grabbing;
 }
 .scene:has(.canvas[data-ready="true"]) .poster {
   opacity: 0;
 }
-.controls {
+.interaction {
   position: absolute;
-  bottom: 4%;
-  right: 9%;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: #aab7d0;
-  font-size: 0.76rem;
+  inset: 9%;
+  touch-action: pan-y pinch-zoom;
+  border-radius: var(--radius);
+  -webkit-tap-highlight-color: transparent;
 }
-.controls button {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--border);
-  width: 44px;
-  height: 44px;
-  border-radius: 100%;
-  margin-left: 5px;
-  background: var(--background-secondary);
+.canvas[data-ready="true"] + .interaction {
+  cursor: grab;
 }
-.controls button:hover {
-  border-color: var(--accent);
-  color: white;
+.canvas[data-ready="true"] + .interaction:active {
+  cursor: grabbing;
+}
+.interaction[aria-busy="true"] {
+  cursor: progress;
 }
 .strip {
   border-top: 1px solid var(--border);
@@ -185,11 +171,6 @@
   .copy :global(.actions) {
     margin-top: 1.55rem;
   }
-  .controls {
-    bottom: 0;
-    right: 6%;
-    font-size: 0.72rem;
-  }
   .strip ul {
     gap: 1rem 1.45rem;
   }
@@ -213,30 +194,5 @@
   }
   to {
     clip-path: inset(0);
-  }
-}
-
-.controls .start {
-  display: inline-flex;
-  width: auto;
-  padding: 0 0.95rem;
-  border-radius: var(--radius);
-  gap: 0.55rem;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.82rem;
-  color: var(--foreground);
-}
-
-.scene[data-scene="ribbon"] .controls {
-  bottom: 0.35rem;
-  right: 7%;
-}
-@media (max-width: 49rem) {
-  .visual {
-    margin-bottom: 1.8rem;
-  }
-  .scene[data-scene="ribbon"] .controls {
-    bottom: -1.65rem;
   }
 }
