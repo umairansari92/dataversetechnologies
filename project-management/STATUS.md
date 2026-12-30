@@ -1,5 +1,9 @@
 # Project Status — DataVerse Technologies
 
+**Globe motion approved for production, 2026-12-30**
+
+The homepage globe turns gently in both themes. The laptop and icons stay fixed. The existing pause control, reduced motion setting and still image fallback remain available.
+
 **Public website approved for release, 2026-12-30**
 
 The owner authorized the homepage, interactive demos, four project profiles, five guides, draft BFF and charcoal and muted green palettes for production. Confirm deployment separately using the Vercel status for the release commit.

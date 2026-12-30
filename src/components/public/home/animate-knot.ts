@@ -35,6 +35,7 @@ function relinquish() {
 
 export async function animateKnot(
   canvas: HTMLCanvasElement,
+  poster: HTMLImageElement,
   control: HTMLButtonElement,
   gl: WebGL2RenderingContext,
   software: boolean,
@@ -46,6 +47,7 @@ export async function animateKnot(
     software ||
     matchMedia("(max-width:700px)").matches ||
     navigator.hardwareConcurrency <= 4;
+  if (name === "world") await poster.decode();
   const target = canvas.getContext("2d");
   if (!target || signal.aborted) return;
   const engine = acquire(gl);
@@ -76,7 +78,7 @@ export async function animateKnot(
       drawing = undefined;
     }
   }
-  const size = new ResizeObserver(() => {
+  function resizeCanvas() {
     const limit = software ? 640 : compact ? 600 : 1120;
     const width = Math.max(
       1,
@@ -91,7 +93,8 @@ export async function animateKnot(
       canvas.width = canvas.height = width;
       requestRender();
     }
-  });
+  }
+  const size = new ResizeObserver(resizeCanvas);
   signal.addEventListener(
     "abort",
     () => {
@@ -104,7 +107,7 @@ export async function animateKnot(
   );
   const sculpture =
     name === "world"
-      ? (await import("./network")).network(compact)
+      ? (await import("./network")).network(compact, poster)
       : name === "ribbon"
         ? await ribbon(compact)
         : (await import("../services/models")).createDivision(name, compact);
@@ -160,6 +163,14 @@ export async function animateKnot(
         available(false);
         return;
       }
+      // A resize can arrive while the GPU is still drawing the old frame.
+      if (
+        engine.domElement.width !== canvas.width ||
+        engine.domElement.height !== canvas.height
+      ) {
+        schedule();
+        return;
+      }
       target.clearRect(0, 0, canvas.width, canvas.height);
       target.drawImage(engine.domElement, 0, 0);
       if (!ready) {
@@ -183,8 +194,11 @@ export async function animateKnot(
     sculpture.model.rotation.set(tilt, angle + hover, 0);
     sculpture.update(seconds);
     try {
-      if (engine.domElement.width !== canvas.width)
-        engine.setSize(canvas.width, canvas.width, false);
+      if (
+        engine.domElement.width !== canvas.width ||
+        engine.domElement.height !== canvas.height
+      )
+        engine.setSize(canvas.width, canvas.height, false);
       engine.render(scene, camera);
       pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
       gl.flush();
@@ -266,6 +280,7 @@ export async function animateKnot(
     },
     { signal },
   );
+  resizeCanvas();
   size.observe(canvas);
   requestRender();
   return (run: boolean) => {

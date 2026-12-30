@@ -1,5 +1,9 @@
 # Release Notes
 
+## Homepage globe (2026-12-30)
+
+The owner approved the preview on `feat/gentle-globe-motion`. The globe follows a 22 second cycle using the existing Three.js renderer and responsive artwork. The first frame now uses the measured canvas size. Check motion, tap to pause and resume, both themes and the still fallback after deployment. No dependencies, environment variables, database or API changes are required. The previous deployment of `73c50bd` remains the rollback target.
+
 ## Company homepage and two themes (2026-12-30)
 
 Approved for production. The public release includes the new homepage, software demos, four project profiles, five guides and a site-wide theme switch. Charcoal is the default. The dark and light palettes swap the foreground and background pair. The header switch stores a single non-sensitive display preference.

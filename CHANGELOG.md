@@ -4,6 +4,10 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## Homepage globe, 2026-12-30
+
+- Added a slow turn to the homepage globe while the laptop stays in place. The globe shares the existing pause, visibility and reduced motion controls. Corrected the initial frame size when the scene loads or resizes.
+
 ## Business homepage, 2026-12-30
 
 - Added site-wide charcoal and muted green themes and a keyboard-accessible switch. The preference is preserved across requests.
