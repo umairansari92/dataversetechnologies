@@ -221,3 +221,23 @@
     display: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-theme-reveal]) .switcher svg {
+    animation: settle 780ms var(--ease) both;
+  }
+  :global(html[data-theme-effect="dissolve"]) .switcher svg {
+    animation-duration: var(--dissolve-time);
+  }
+}
+@keyframes settle {
+  from {
+    transform: rotate(-32deg) scale(0.86);
+  }
+  72% {
+    transform: rotate(2deg) scale(1.03);
+  }
+  to {
+    transform: rotate(0) scale(1);
+  }
+}

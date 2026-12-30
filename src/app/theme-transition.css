@@ -1,0 +1,138 @@
+/* A single viewport reveal covers every surface, including sticky navigation. */
+@property --wave-front {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+:root {
+  --reveal-time: 900ms;
+  --dissolve-time: 1000ms;
+  --reveal-ease: cubic-bezier(0.36, 0.1, 0.32, 1);
+  --reveal-feather: clamp(12px, 1.55vmax, 28px);
+  --reveal-origin: var(--reveal-x) var(--reveal-y);
+}
+
+/* Apply the palette together so the header and controls never lag behind. */
+:root[data-theme-reveal] *,
+:root[data-theme-reveal] *::before,
+:root[data-theme-reveal] *::after {
+  transition-duration: 0s !important;
+}
+:root[data-theme-reveal]::view-transition {
+  pointer-events: none;
+}
+:root[data-theme-reveal]::view-transition-group(root),
+:root[data-theme-reveal]::view-transition-image-pair(root),
+:root[data-theme-reveal]::view-transition-old(root),
+:root[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-reveal="native"]::view-transition-new(root) {
+    mask-image: radial-gradient(
+      circle at var(--reveal-origin),
+      black calc(var(--wave-front) - var(--reveal-feather)),
+      transparent var(--wave-front)
+    );
+    animation: theme-unfold var(--reveal-time) var(--reveal-ease) both;
+  }
+  /* Fade the new surface over the full old frame. Their visible weights
+     always add up to one, so the document canvas never flashes through. */
+  :root[data-theme-reveal="dissolve"]::view-transition-new(root) {
+    animation: theme-dissolve var(--dissolve-time) ease-in both;
+  }
+  :root[data-theme-reveal="dissolve"]::view-transition-image-pair(root) {
+    animation: theme-exposure var(--dissolve-time) ease-in both;
+  }
+  /* Keep contrast intact without snapshots. Fade a single veil while a
+     translucent circle clears it, instead of tweening every text node. */
+  :root[data-theme-reveal="fade"]::before,
+  :root[data-theme-reveal="fallback"]::before,
+  :root[data-theme-reveal="fallback"]::after {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    content: "";
+    pointer-events: none;
+    background: var(--foreground);
+    animation: theme-veil var(--reveal-time) var(--reveal-ease) both;
+  }
+  :root[data-theme-reveal="fade"]::before {
+    animation-duration: var(--dissolve-time);
+  }
+  :root[data-theme-reveal="fallback"]::after {
+    z-index: 2147483647;
+    background: var(--background);
+    animation-name: theme-ripple;
+  }
+}
+@keyframes theme-unfold {
+  from {
+    --wave-front: 0px;
+    opacity: 0.94;
+  }
+  to {
+    --wave-front: calc(var(--reveal-radius) + var(--reveal-feather));
+    opacity: 1;
+  }
+}
+@keyframes theme-veil {
+  from {
+    opacity: 0.13;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes theme-ripple {
+  from {
+    clip-path: circle(0px at var(--reveal-origin));
+    opacity: 0.11;
+  }
+  to {
+    clip-path: circle(var(--reveal-radius) at var(--reveal-origin));
+    opacity: 0;
+  }
+}
+
+/* Charcoal and sage trade places. An equal blend would hide every letter.
+   Bridge that point with matched surface tones and keep the ink distinct. */
+:root[data-theme-reveal="dissolve"] {
+  --lift: brightness(1.282) contrast(0.78);
+  --shade: brightness(0.82) contrast(1.22);
+  --exit-tone: var(--lift);
+  --entry-tone: var(--shade);
+}
+:root[data-theme-reveal="dissolve"][data-theme="charcoal"] {
+  --exit-tone: var(--shade);
+  --entry-tone: var(--lift);
+}
+@keyframes theme-dissolve {
+  from {
+    opacity: 0;
+  }
+  49.99% {
+    opacity: 0.335;
+  }
+  50% {
+    opacity: 0.665;
+    animation-timing-function: ease-out;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes theme-exposure {
+  from,
+  to {
+    filter: brightness(1) contrast(1);
+  }
+  49.99% {
+    filter: var(--exit-tone);
+  }
+  50% {
+    filter: var(--entry-tone);
+    animation-timing-function: ease-out;
+  }
+}

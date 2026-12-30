@@ -57,6 +57,7 @@ export default async function RootLayout({
     <html
       lang="en"
       data-theme={theme}
+      data-theme-effect="dissolve"
       className={`${manrope.variable} ${inter.variable}`}
     >
       <body className="bg-background text-foreground font-sans antialiased">

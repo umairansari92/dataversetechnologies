@@ -22,7 +22,7 @@ export function BrandMark({ className }: { className?: string }) {
         className="w-9 sm:w-12"
       />
       <span className="text-[1.06rem] leading-tight font-extrabold sm:text-[1.3rem]">
-        DataVerse
+        DataVerse{" "}
         <span className="block font-sans text-[0.68rem] font-semibold tracking-[.02em] sm:text-[0.845rem]">
           Technologies
         </span>

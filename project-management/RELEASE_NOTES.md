@@ -1,5 +1,9 @@
 # Release Notes
 
+## Theme cross-dissolve (2026-12-31)
+
+The owner approved the 1000 ms transition on `feat/theme-reveal`. Verify both directions on desktop and mobile, keyboard input, reduced motion, saved theme on reload and uninterrupted navigation. Browsers without view transitions use a fading tint. This release requires no new dependencies, environment variables, migrations or data changes. The previous production deployment at `128ab39` is the rollback target.
+
 ## Continuous Earth rotation (2026-12-30)
 
 The owner approved `fix/continuous-earth-rotation`. The globe rotates eastward around a fixed axis using a local map. Check the map, pause and resume, both themes and the still fallback. The automated test checks the direction and speed over two full turns. No dependency, environment, API or database changes are required. The previous production deployment at `a7298b5` is the rollback target.

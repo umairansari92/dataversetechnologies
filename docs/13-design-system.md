@@ -6,7 +6,14 @@ Defines the visual language and token foundation already wired into [src/app/glo
 
 ## Charcoal and muted green
 
-Default to charcoal `#1C211F` with muted green `#C3D5C1` text. Light mode reverses the pair. Use semantic surface, foreground, accent, field and error variables for every public route. The original company mark and project captures retain their own colors. Theme changes are immediate and never require a reload.
+Default to charcoal `#1C211F` with muted green `#C3D5C1` text. Light mode reverses the pair. Use semantic surface, foreground, accent, field and error variables for every public route. The original company mark and project captures retain their own colors. The server reads the `dv-theme` cookie before rendering the first frame.
+
+The header switch reads `data-theme-effect` from the root layout. The production choice is `dissolve`.
+
+- `circle` remains available. A 900 ms soft edge travels from the center of the switch to the farthest viewport corner.
+- `dissolve` is the approved default. It blends the two full viewport snapshots over 1000 ms. The foreground and background swap colors, so a straight 50% blend would hide the text. The transition changes text polarity quickly near the midpoint and compensates for the change in background brightness.
+
+Both options use the same theme tokens and preference cookie. Without native view transitions, the page applies the palette immediately and fades a light tint, with a ripple for the circular variant. Reduced motion and forced colors skip the animation. Scrolling, resizing or moving to another control ends the effect without undoing the choice.
 
 ### Homepage globe
 
