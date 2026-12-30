@@ -171,7 +171,7 @@ button:hover .productView {
   gap: 1.4cqw;
   font-size: 3.4cqw;
   line-height: 1.48;
-  --color: var(--accent, #5343b6);
+  --color: var(--resume-accent, #5343b6);
 }
 .paperName {
   font-size: 8cqw;

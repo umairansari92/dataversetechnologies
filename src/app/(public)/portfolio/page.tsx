@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Work } from "@/components/public/business/work";
 import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/public/page-hero";
 import { ContactCtaSection } from "@/components/public/contact-cta-section";
@@ -7,9 +9,9 @@ import { publishedCaseStudies } from "@/lib/public-content";
 import { CaseStudyCard } from "@/components/public/case-study-card";
 
 export const metadata = buildPageMetadata({
-  title: "Portfolio & Interactive Demos",
+  title: "Our Work & Interactive Demos",
   description:
-    "Try interactive product demos for booking, customer support, workflow automation and resume building.",
+    "Explore CVifyPro, Edu Liaquatabad, LifeSync Hub and Nikhaar, then try our interactive software demonstrations.",
   path: "/portfolio",
 });
 
@@ -17,19 +19,20 @@ export default function PortfolioPage() {
   return (
     <>
       <PageHero
-        eyebrow="Portfolio"
-        title="Explore the software from both sides."
-        description="Take a customer’s seat, then see how their request reaches the team. These are hands-on examples of what we can build."
+        eyebrow="Our work"
+        title="Software you can explore."
+        description="See the projects and products behind our work, then try a software demo with sample data."
       >
         <div className="actions">
           <a href="#work" className="action primary">
-            Try a product
+            View projects
           </a>
-          <a className="action" href="#lab">
-            Follow a booking
-          </a>
+          <Link className="action" href="/interactive-demos">
+            Try the demos
+          </Link>
         </div>
       </PageHero>
+      <Work all />
       {publishedCaseStudies.length > 0 && (
         <section className="band paper">
           <div className="frame">

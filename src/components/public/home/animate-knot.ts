@@ -2,7 +2,7 @@ import { Scene, PerspectiveCamera, WebGLRenderer } from "three";
 import { release, ribbon } from "./knot-renderer";
 import type { ServiceDivisionId } from "@/lib/site-config";
 
-export type ModelName = "ribbon" | ServiceDivisionId;
+export type ModelName = "ribbon" | "world" | ServiceDivisionId;
 
 // The renderer is shared even when the edges of two sections are in view.
 // The visible canvases retain the last frame while paused or offscreen.
@@ -103,9 +103,11 @@ export async function animateKnot(
     { once: true },
   );
   const sculpture =
-    name === "ribbon"
-      ? await ribbon(compact)
-      : (await import("../services/models")).createDivision(name, compact);
+    name === "world"
+      ? (await import("./network")).network(compact)
+      : name === "ribbon"
+        ? await ribbon(compact)
+        : (await import("../services/models")).createDivision(name, compact);
   if (signal.aborted) {
     release(sculpture.model);
     return;

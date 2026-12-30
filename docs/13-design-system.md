@@ -4,7 +4,11 @@
 
 Defines the visual language and token foundation already wired into [src/app/globals.css](../src/app/globals.css) and [src/app/layout.tsx](../src/app/layout.tsx).
 
-## Midnight experience
+## Charcoal and muted green
+
+Default to charcoal `#1C211F` with muted green `#C3D5C1` text. Light mode reverses the pair. Use semantic surface, foreground, accent, field and error variables for every public route. The original company mark and project captures retain their own colors. Theme changes are immediate and never require a reload.
+
+## Previous midnight experience
 
 The branch keeps the brand palette below as the base. Semantic variables in `globals.css` define the darker canvas, indigo bands, raised surfaces, foreground and muted text, primary and secondary accents, lines, gradients and motion. Use `.paper` for contrasting task areas. The display gradient is reserved for emphasis in headings. Use `.frame` with its 82rem maximum and fluid gutters, `.band` for vertical rhythm, and `.split` for two-part sections that collapse on narrow screens. Display and heading sizes use clamp. Dialogs, menus and inputs use the same focus and corner treatment. Reduced motion disables animated entrances and autoplay.
 

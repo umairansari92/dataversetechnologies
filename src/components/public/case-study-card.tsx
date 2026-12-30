@@ -17,7 +17,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
           <span className="text-brand-blue font-semibold tracking-wide uppercase">
             {caseStudy.category}
           </span>
-          <span aria-hidden="true" className="text-slate-300">
+          <span aria-hidden="true" className="text-detail">
             ·
           </span>
           <span className="text-ink-secondary">{caseStudy.industry}</span>

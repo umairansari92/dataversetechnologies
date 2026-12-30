@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/public/page-hero";
 import { ContactCtaSection } from "@/components/public/contact-cta-section";
 import { FAQ } from "@/components/public/faq";
-import { publishedInsights } from "@/lib/public-content";
+import { Journal } from "@/components/public/business/editorial";
 
 export const metadata = buildPageMetadata({
   title: "Insights & Practical Guides",
@@ -29,20 +29,7 @@ export default function InsightsPage() {
           </Link>
         </div>
       </PageHero>
-      {publishedInsights.length > 0 && (
-        <section className="band indigo">
-          <div className="frame">
-            {publishedInsights.map((article) => (
-              <article key={article.slug}>
-                <p className="lens">{article.category}</p>
-                <h2 className="heading">{article.title}</h2>
-                <p className="lead">{article.excerpt}</p>
-                <time dateTime={article.publishedAt}>{article.publishedAt}</time>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
+      <Journal listing />
       <FAQ />
       <ContactCtaSection />
     </>

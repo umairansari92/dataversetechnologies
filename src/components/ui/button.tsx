@@ -7,14 +7,14 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-blue text-brand-white hover:bg-brand-blue-hover shadow-sm focus-visible:ring-brand-sky",
+    "bg-brand-blue text-background hover:bg-brand-blue-hover shadow-sm focus-visible:ring-brand-sky",
   secondary:
-    "bg-brand-navy text-brand-white border border-white/15 hover:bg-brand-navy-light focus-visible:ring-brand-sky",
+    "bg-brand-navy text-brand-white border border-foreground/15 hover:bg-brand-navy-light focus-visible:ring-brand-sky",
   outline:
-    "border border-white/25 text-brand-white hover:border-brand-sky hover:bg-white/5 focus-visible:ring-brand-sky",
+    "border border-foreground/25 text-brand-white hover:border-brand-sky hover:bg-foreground/5 focus-visible:ring-brand-sky",
   outlineLight:
-    "border border-slate-300 text-ink-primary hover:border-brand-blue hover:text-brand-blue bg-white focus-visible:ring-brand-blue",
-  ghost: "text-current hover:bg-white/10 focus-visible:ring-brand-sky",
+    "border border-field text-ink-primary hover:border-brand-blue hover:text-brand-blue bg-surface focus-visible:ring-brand-blue",
+  ghost: "text-current hover:bg-foreground/10 focus-visible:ring-brand-sky",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

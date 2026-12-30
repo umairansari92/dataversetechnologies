@@ -23,7 +23,7 @@ export default function TermsPage() {
       <section className="band paper">
         <Container>
           <div className="max-w-4xl space-y-10 text-[1.05rem] leading-relaxed">
-            <div className="border-l-2 border-blue-600 pl-5 text-sm leading-relaxed">
+            <div className="border-accent border-l-2 pl-5 text-sm leading-relaxed">
               <strong>Notice:</strong> This is a preliminary draft prepared during
               website development. Final legal terms, governing jurisdiction, and
               commercial contract clauses require owner review prior to production

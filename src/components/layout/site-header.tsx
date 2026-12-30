@@ -1,76 +1,79 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
-import { primaryNavigationLinks, serviceDivisions } from "@/lib/site-config";
+import { primaryNavigationLinks } from "@/lib/site-config";
+import { navigationChoices } from "./navigation-links";
 import { ProjectBrief } from "@/components/public/home/project-brief";
+import { ThemeSwitch } from "./theme-switch";
 import { BrandMark } from "./brand-mark";
 import { MobileNavigation } from "./mobile-navigation";
 import styles from "./navigation.module.css";
 
 function DesktopNavigation({ path }: { path: string }) {
-  const [expanded, toggle] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState("");
+  const menu = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!expanded) return;
-    function close(event: PointerEvent) {
+    if (!open) return;
+    function outside(event: PointerEvent) {
       if (event.target instanceof Node && !menu.current?.contains(event.target))
-        toggle(false);
+        setOpen("");
     }
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, [expanded]);
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
   return (
-    <nav className={styles.desktop} aria-label="Main navigation">
+    <nav ref={menu} className={styles.desktop} aria-label="Main navigation">
       {primaryNavigationLinks.map(({ href, label }) => {
-        const link = (
+        const choices = navigationChoices(href);
+        const current =
+          path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined;
+        const mainLink = (
           <Link
             key={href}
             href={href}
-            aria-current={path === href ? "page" : undefined}
-            onClick={() => toggle(false)}
+            aria-current={current}
+            onClick={() => setOpen("")}
           >
             {label}
           </Link>
         );
-        if (href !== "/services") return link;
+        if (!choices) return mainLink;
+        const expanded = open === href;
         return (
           <div
             key={href}
-            ref={menu}
             className={styles.group}
             onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) toggle(false);
+              if (!event.currentTarget.contains(event.relatedTarget)) setOpen("");
             }}
             onKeyDown={(event) => {
               if (event.key === "Escape" && expanded) {
-                toggle(false);
-                trigger.current?.focus();
+                setOpen("");
+                event.currentTarget.querySelector("button")?.focus();
               }
             }}
           >
-            {link}
+            {mainLink}
             <button
-              ref={trigger}
               type="button"
-              aria-label="Service divisions"
               aria-expanded={expanded}
-              aria-controls="divisions"
-              onClick={() => toggle(!expanded)}
+              aria-controls={label + "-choices"}
+              aria-label={label + " menu"}
+              onClick={() => setOpen(expanded ? "" : href)}
             >
               <ChevronDown size={15} />
             </button>
-            <div id="divisions" hidden={!expanded} className={styles.panel}>
-              {serviceDivisions.map((division) => (
+            <div id={label + "-choices"} hidden={!expanded} className={styles.panel}>
+              {choices.map((choice) => (
                 <Link
-                  key={division.id}
-                  href={"/services#division-" + division.id}
-                  onClick={() => toggle(false)}
+                  key={choice.href}
+                  href={choice.href}
+                  aria-current={path === choice.href ? "page" : undefined}
+                  onClick={() => setOpen("")}
                 >
-                  <span>{division.number}</span>
-                  {division.title}
+                  {choice.label}
                   <ArrowUpRight size={16} />
                 </Link>
               ))}
@@ -81,10 +84,9 @@ function DesktopNavigation({ path }: { path: string }) {
     </nav>
   );
 }
-
 export function SiteHeader() {
-  const path = usePathname();
-  const header = useRef<HTMLElement>(null);
+  const path = usePathname(),
+    header = useRef<HTMLElement>(null);
   useEffect(() => {
     const update = () =>
       header.current?.toggleAttribute("data-raised", window.scrollY > 15);
@@ -97,7 +99,13 @@ export function SiteHeader() {
       <div className={"frame " + styles.bar}>
         <BrandMark />
         <DesktopNavigation key={path} path={path} />
-        <div className="flex items-center gap-2">
+        <div className={styles.controls}>
+          <ThemeSwitch />
+          <noscript>
+            <Link href="/contact" className="action bright">
+              Contact
+            </Link>
+          </noscript>
           <ProjectBrief placement="navigation" />
           <MobileNavigation key={path} path={path} />
         </div>

@@ -20,7 +20,7 @@ export function ContactCtaSection({ inline = false }: { inline?: boolean }) {
           <Link className="action primary" href={inline ? "#contact" : "/contact"}>
             Let’s talk <ArrowUpRight aria-hidden="true" />
           </Link>
-          <Link className="jump ml-2" href="/#work">
+          <Link className="jump ml-2" href="/interactive-demos">
             Try the demos <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>

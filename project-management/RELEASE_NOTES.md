@@ -1,5 +1,11 @@
 # Release Notes
 
+## Company homepage and two themes (2026-12-30)
+
+Approved for production. The public release includes the new homepage, software demos, four project profiles, five guides and a site-wide theme switch. Charcoal is the default. The dark and light palettes swap the foreground and background pair. The header switch stores a single non-sensitive display preference.
+
+Production runs the release check before serving the new build. A per-request nonce protects page scripts. There are no new hosting secrets, live uploads, database migrations or changes to inquiry delivery. Use the previous Vercel deployment of `1b77ef5` for rollback. Check startup in both colors, quote review, links, the sitemap and robots after promotion.
+
 ## 3D interactions (2026-12-30)
 
 The owner approved the changes on `fix/quiet-3d` for production. The models respond directly to taps, clicks and keyboard input. The rotation instructions and playback toolbar are gone, and the mobile service sections use less space.

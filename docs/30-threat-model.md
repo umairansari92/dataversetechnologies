@@ -6,6 +6,10 @@ Identifies trust boundaries, attacker personas, attack surfaces, and primary thr
 
 _(Updated as features move from planned → implemented.)_
 
+## Display preference
+
+The browser controls the `dv-theme` cookie. Allowlist the two values before rendering, never interpolate input in CSS, and keep personalized HTML out of shared caches. Set a one-year maximum age, SameSite Lax, a host-only scope and Secure on HTTPS. This preference has no effect on authentication.
+
 ## Trust Boundaries
 
 1. **TB-1: Public Browser ↔ Next.js Public App** — Everything from the browser (forms, query params, URLs, headers, cookies) is untrusted.

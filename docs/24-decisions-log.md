@@ -14,6 +14,18 @@ Tracks **confirmed**, **recommended**, **pending**, and **rejected** decisions s
 | ADR-004 | Preserve `legacy/` non-destructively                                                       | Moved out of root `pages/` to unblock Next.js build while keeping all original files intact.                                                                                                                                                                                                                                              |
 | ADR-005 | **Single Next.js App Router Full-Stack Application** _(promoted from ADR-101, 2026-12-27)_ | Public site, private admin dashboard, API Route Handlers (`route.ts`), auth, authz, validation, and server-side business logic live in one repo/deployment with strict folder & server/client module boundaries. Do **not** introduce Express.js or a separate backend without documented architectural justification and owner approval. |
 
+## ADR-008. Two display preferences (2026-12-30)
+
+Use a first-party theme cookie rather than a blocking script. The root layout only emits `sage` or `charcoal` after reading this preference. Never use it for access control.
+
+## ADR-007. Public homepage revision approved for release
+
+Use per-request rendering for nonce-bearing HTML. Do not reuse its HTML via shared caches. Local images, fonts, scripts and public metadata files retain their static delivery. This trades static page caching for a script policy without inline script exceptions in production. Keep the existing Three.js renderer and one shared context. Use Zod and Sharp already present in the lockfile as direct dependencies. Keep the three layers in one application under ADR-005. No new database driver or login surface is authorized by this change.
+
+## Interactive Demos pending review on 2026-12-30
+
+Keep the three service divisions and six existing service URLs. Organize the standalone examples by four software capabilities on `/interactive-demos`. Use illustrative sales and pricing data, preset answers and a simulated routing workflow. No live model, payment provider or persistent storage is connected. Home and Portfolio retain their existing examples.
+
 ## Midnight implementation approved for production on 2026-12-29
 
 The existing Next.js application remains the deployment unit. Use Three.js 0.188.0 with matching development types for GLB loading, procedural meshes and one shared renderer. CSS, IntersectionObserver and requestAnimationFrame cover the motion requirements without a second runtime. Run `node scripts/sculpture.mjs` to reproduce the two ribbon assets. The posters come from the initial rendered scene frames.
@@ -25,7 +37,7 @@ The draft validation handler uses the shared strict TypeScript field checks. No 
 | ID      | Recommendation                                                        | Rationale / Trigger to Revisit                                       |
 | ------- | --------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | ADR-102 | **MongoDB Atlas** as database + **Cloudinary** for media              | Fits dynamic CMS/portfolio/CRM requirements with serverless hosting. |
-| ADR-103 | **Zod** for runtime validation                                        | Strong TypeScript inference and consistent API/form validation.      |
+| ADR-103 | **Zod** for runtime validation (implemented for drafts)               | Strong TypeScript inference and consistent API/form validation.      |
 | ADR-104 | **Database-backed opaque HTTP-only cookie sessions** over default JWT | Instant server-side revocation for private admin security.           |
 
 ## 3. Pending Decisions (Require Owner Approval)

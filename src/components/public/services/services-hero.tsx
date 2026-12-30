@@ -12,7 +12,7 @@ export function ServicesHero() {
       <div className="frame">
         <div className={styles.intro}>
           <div className="enter relative z-10">
-            <p className="inline-flex items-center gap-2.5 text-base font-medium text-sky-300">
+            <p className="text-accent inline-flex items-center gap-2.5 text-base font-medium">
               <Layers size={20} strokeWidth={1.7} aria-hidden="true" />
               Our services
             </p>
@@ -21,7 +21,7 @@ export function ServicesHero() {
               <br />
               <span className="aurora">&amp; automation.</span>
             </h1>
-            <p className="mt-6 max-w-[29rem] text-base leading-relaxed text-slate-300 sm:text-lg sm:leading-relaxed">
+            <p className="text-detail mt-6 max-w-[29rem] text-base leading-relaxed sm:text-lg sm:leading-relaxed">
               Let customers book online, get answers after hours and track orders
               without making a phone call.
             </p>
@@ -38,7 +38,7 @@ export function ServicesHero() {
               </a>
               <Link
                 href="/process"
-                className="inline-flex min-h-12 items-center gap-1.5 font-medium transition-colors hover:text-sky-300 focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="hover:text-accent inline-flex min-h-12 items-center gap-1.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 Our process{" "}
                 <ArrowUpRight
@@ -59,7 +59,7 @@ export function ServicesHero() {
               data-division={division.id}
             >
               <span
-                className="font-mono text-sm font-normal tracking-tight text-sky-300"
+                className="text-accent font-mono text-sm font-normal tracking-tight"
                 aria-hidden="true"
               >
                 {division.number}

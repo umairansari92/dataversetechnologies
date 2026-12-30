@@ -1,28 +1,25 @@
-import { FAQ } from "@/components/public/faq";
-import {
-  ContactCtaSection,
-  ContactSection,
-} from "@/components/public/contact-cta-section";
-import { ExperienceLab } from "@/components/public/services/experience-lab";
-import type { Metadata } from "next";
-import { CompanyIntroSection } from "@/components/public/company-intro-section";
+import { headers } from "next/headers";
+import { buildPageMetadata } from "@/lib/seo";
 import { HeroSection } from "@/components/public/hero-section";
-import { IndustriesSection } from "@/components/public/industries-section";
-import { PortfolioPreviewSection } from "@/components/public/portfolio-preview-section";
-import { ProcessSection } from "@/components/public/process-section";
 import { ServicesSection } from "@/components/public/services-section";
+import { Challenges } from "@/components/public/business/challenges";
+import { Work } from "@/components/public/business/work";
+import {
+  Why,
+  Industries,
+  Journal,
+  Closing,
+} from "@/components/public/business/editorial";
+import { ProcessSection } from "@/components/public/process-section";
 import { siteConfig } from "@/lib/site-config";
-
-export const metadata: Metadata = {
-  title: {
-    absolute: `${siteConfig.name} | ${siteConfig.positioning}`,
-  },
-  description: siteConfig.description,
-  ...(process.env.VERCEL_ENV === "preview"
-    ? { robots: { index: false, follow: false } }
-    : {}),
+export const metadata = {
+  ...buildPageMetadata({
+    title: "Web Development, AI & Automation",
+    description: siteConfig.description,
+    path: "/",
+  }),
+  title: { absolute: siteConfig.name + " | " + siteConfig.positioning },
 };
-
 /**
  * Only verified, visible company facts are included in structured data.
  * No fabricated ratings, reviews, awards, or unconfirmed street addresses.
@@ -47,27 +44,28 @@ function buildOrganizationStructuredData(): Record<string, unknown> {
   return organizationData;
 }
 
-export default function HomePage() {
-  const organizationStructuredData = JSON.stringify(
-    buildOrganizationStructuredData(),
-  ).replaceAll("<", "\\u003c");
-
+export default async function HomePage() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const structured = JSON.stringify(buildOrganizationStructuredData()).replaceAll(
+    "<",
+    "\\u003c",
+  );
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: organizationStructuredData }}
+        nonce={nonce}
+        dangerouslySetInnerHTML={{ __html: structured }}
       />
       <HeroSection />
       <ServicesSection />
-      <ExperienceLab />
-      <CompanyIntroSection />
-      <IndustriesSection />
+      <Challenges />
+      <Work />
+      <Why />
       <ProcessSection />
-      <PortfolioPreviewSection />
-      <FAQ />
-      <ContactCtaSection inline />
-      <ContactSection />
+      <Industries />
+      <Journal />
+      <Closing />
     </>
   );
 }

@@ -1,0 +1,206 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 64% 90%, var(--wash), transparent 54%), var(--background);
+}
+.composition {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(450px, 37.5vw, 560px);
+}
+.copy {
+  padding-block: clamp(3rem, 4.4vw, 4.2rem);
+  width: 55%;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.copy a {
+  pointer-events: auto;
+  border-radius: 32px;
+  min-height: 48px;
+  font-weight: 600;
+}
+.copy :global(.lens) {
+  letter-spacing: 0.12em;
+  font-size: 0.71rem;
+  margin-bottom: 1.15rem;
+}
+.copy h1 {
+  font-size: min(4.02vw, 3.65rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.11;
+  white-space: nowrap;
+  --delay: 0.06s;
+}
+.copy h1 span {
+  background: var(--headline-ink);
+  background-clip: text;
+  color: transparent;
+}
+.copy :global(.lead) {
+  color: var(--foreground-muted);
+  font-size: clamp(1rem, 1.31vw, 1.2rem);
+  letter-spacing: -0.013em;
+  line-height: 1.6;
+  max-width: min(30em, 89%);
+  --delay: 0.12s;
+}
+.copy :global(.actions) {
+  margin-top: 1.75rem;
+  --delay: 0.16s;
+}
+.reach {
+  margin-top: 1.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.reach span {
+  margin: 0 0.45rem;
+  color: var(--accent);
+}
+.art {
+  position: absolute;
+  right: -5.15%;
+  width: 59.3%;
+  mix-blend-mode: var(--art-blend);
+  filter: var(--art-filter);
+}
+.proof {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.1fr;
+  align-items: center;
+  padding: 1.65rem 0;
+  border-block: var(--subtle-line);
+}
+.proof > div {
+  padding-inline: clamp(1rem, 2.3vw, 2.3rem);
+}
+.proof > div + div {
+  border-left: var(--subtle-line);
+}
+.proof span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.81rem;
+  margin-bottom: 0.4rem;
+}
+.proof p,
+.proof a {
+  font: 650 clamp(0.9rem, 1.14vw, 1.08rem)/1.48 var(--font-display);
+  letter-spacing: -0.012em;
+}
+.proof a:hover {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art {
+    animation: arrive 0.9s var(--ease);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.4;
+  }
+}
+@media (max-width: 61rem) {
+  .copy a {
+    font-size: 0.84rem;
+    padding: 0.65rem 0.9rem;
+    gap: 0.45rem;
+  }
+  .proof > div {
+    padding: 0 1rem;
+  }
+}
+@media (max-width: 52rem) {
+  .composition {
+    flex-direction: column;
+  }
+  .copy {
+    text-align: center;
+    width: 100%;
+    padding: 2.5rem 0 0;
+  }
+  .copy :global(.lens) {
+    justify-content: center;
+    font-size: 0.64rem;
+  }
+  .copy :global(.lens):before {
+    display: none;
+  }
+  .copy h1 {
+    white-space: normal;
+    font-size: clamp(2.2rem, 10.6vw, 3.55rem);
+    line-height: 1.07;
+  }
+  .copy h1 span {
+    display: block;
+  }
+  .copy :global(.lead) {
+    margin: 1.1rem auto 0;
+    max-width: 29em;
+    font-size: clamp(0.94rem, 2.5vw, 1.1rem);
+  }
+  .copy :global(.actions) {
+    justify-content: center;
+    margin-top: 1.45rem;
+    gap: 0.55rem;
+  }
+  .copy a {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.8rem;
+    min-height: 45px;
+  }
+  .reach {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+  }
+  .art {
+    position: relative;
+    right: auto;
+    width: min(117%, 33rem);
+    margin-top: 0.6rem;
+  }
+  .proof {
+    grid-template-columns: 1fr;
+    padding: 0.6rem 0;
+  }
+  .proof > div {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.85rem 0;
+  }
+  .proof > div + div {
+    border-left: none;
+    border-top: var(--subtle-line);
+  }
+  .proof span {
+    margin: 0;
+    font-size: 0.77rem;
+  }
+  .proof a,
+  .proof p {
+    font-size: 0.88rem;
+  }
+}
+@media (max-width: 25rem) {
+  .copy a {
+    padding: 0.62rem 0.72rem;
+    font-size: 0.775rem;
+  }
+  .copy a svg {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .copy h1 span {
+    color: CanvasText;
+  }
+}

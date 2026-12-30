@@ -19,11 +19,15 @@ Defines environment separation and the planned **Vercel** deployment process.
 - Preview and Production secrets are configured exclusively in Vercel Project Settings.
 - Only intentionally public, non-sensitive values may use the `NEXT_PUBLIC_` prefix.
 
+## Public release checks
+
+The production hostname defaults to Vercel’s production project URL. Use Node 24 for release checks. The build command invokes `npm run verify:release`. Make sure the branch deployment succeeds and the production status refers to the released commit. Verify `/portfolio`, `/interactive-demos`, the four project profiles and both palettes along with the standard checks.
+
 ## Release Flow (Phase 12)
 
 1. Pass all checks in [19-testing-strategy.md](./19-testing-strategy.md) and `.agents/workflows/prepare-release.md`.
 2. Merge/push to `main` (or preview branch first).
 3. Inspect Vercel preview deployment and run smoke checks.
 4. Confirm backups exist before any schema/data changes.
-5. Promote to production, verify live routes (`/`, `/projects`, `/contact`, `/robots.txt`, `/sitemap.xml`, `/admin` auth gate).
+5. Promote to production, verify live routes (`/`, `/portfolio`, `/contact`, `/robots.txt`, `/sitemap.xml`, `/admin` auth gate).
 6. Record release notes in [../project-management/RELEASE_NOTES.md](../project-management/RELEASE_NOTES.md) and `CHANGELOG.md`.

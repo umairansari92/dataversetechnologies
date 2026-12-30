@@ -30,6 +30,7 @@ export function buildPageMetadata({
     ...(canonicalUrl ? { alternates: { canonical: normalizedPath } } : {}),
     openGraph: {
       type: "website",
+      ...(canonicalUrl ? { images: ["/home/share.webp"] } : {}),
       siteName: siteConfig.name,
       title: `${title} | ${siteConfig.name}`,
       description,
@@ -40,6 +41,9 @@ export function buildPageMetadata({
       title: `${title} | ${siteConfig.name}`,
       description,
     },
-    robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
+    robots:
+      noIndex || process.env.VERCEL_ENV === "preview"
+        ? { index: false, follow: false }
+        : { index: true, follow: true },
   };
 }

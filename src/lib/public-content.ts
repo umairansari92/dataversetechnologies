@@ -403,8 +403,6 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
 
 export const publishedCaseStudies: readonly PortfolioCaseStudy[] = [];
 
-export const publishedInsights: readonly InsightArticle[] = [];
-
 export const industryDetails: readonly IndustryDetail[] = [
   {
     id: "startups",
@@ -507,7 +505,7 @@ export const industryDetails: readonly IndustryDetail[] = [
 export const processPhases: readonly ProcessPhaseDetail[] = [
   {
     stepNumber: "01",
-    title: "Discovery and consultation",
+    title: "Discovery",
     summary:
       "Show us how a customer places an order or makes a booking today. We’ll identify where time is lost and who needs a better way to work.",
     clientCollaboration: "You confirm the problem and the outcome that matters most.",
@@ -515,7 +513,7 @@ export const processPhases: readonly ProcessPhaseDetail[] = [
   },
   {
     stepNumber: "02",
-    title: "Strategy and planning",
+    title: "Planning",
     summary:
       "We agree on the first release, the tools it needs to connect to and what can wait.",
     clientCollaboration:
@@ -527,9 +525,17 @@ export const processPhases: readonly ProcessPhaseDetail[] = [
   },
   {
     stepNumber: "03",
-    title: "Design and development",
+    title: "Design",
     summary:
-      "Try the main journey on your phone or laptop. We refine the prototype together, then connect it to your systems.",
+      "Try the key screens on desktop and mobile while changes are easy to make.",
+    clientCollaboration: "Confirm the wording, navigation and main customer journey.",
+    keyOutputs: ["Screen designs", "A walkthrough of priority tasks"],
+  },
+  {
+    stepNumber: "04",
+    title: "Development",
+    summary:
+      "We build each approved feature, connect it to your systems and share a working version for review.",
     clientCollaboration:
       "Use the private preview to test a real task from start to finish.",
     keyOutputs: [
@@ -538,8 +544,8 @@ export const processPhases: readonly ProcessPhaseDetail[] = [
     ],
   },
   {
-    stepNumber: "04",
-    title: "Testing and quality assurance",
+    stepNumber: "05",
+    title: "Testing",
     summary:
       "We test common tasks and exceptions, including failed payments or missed appointments when relevant. We also check security, speed and accessibility.",
     clientCollaboration:
@@ -550,10 +556,18 @@ export const processPhases: readonly ProcessPhaseDetail[] = [
     ],
   },
   {
-    stepNumber: "05",
-    title: "Deployment and support",
+    stepNumber: "06",
+    title: "Launch",
     summary:
-      "After your approval, we publish on your domain, check the live experience and show your team how to manage it.",
+      "After approval, we publish the release and check the live customer journey.",
+    clientCollaboration: "Choose a release window and confirm the go-live checklist.",
+    keyOutputs: ["Release plan", "Live checks"],
+  },
+  {
+    stepNumber: "07",
+    title: "Support",
+    summary:
+      "We show your team how to manage the product and agree on updates and support.",
     clientCollaboration:
       "We walk through everyday updates and agree on any ongoing support.",
     keyOutputs: ["Launch verification", "Handover notes and maintenance options"],

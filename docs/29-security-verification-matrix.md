@@ -6,6 +6,18 @@ Maps **DataVerse Technologies** security controls to current official industry s
 
 > **Assurance Disclaimer:** Security goals are built around defence-in-depth, zero trust, and verifiable controls. DataVerse Technologies does **not** claim to be "100% unhackable", "bank-certified", or formally ASVS-compliant until verification evidence is completed.
 
+## Homepage release controls, 2026-12-30
+
+Theme preference tests check a valid selection, an invalid token and the default, including the absence of public caching for personalized markup. The display preference carries no credentials.
+
+| Scope            | Verification                                                                                                                                                                                                     | Remaining work                                                                                                                                                                                          |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public HTML      | Fresh nonce, same-origin scripts, deny framing, reduced browser permissions, server-rendered metadata. See `tests/experience.test.mjs`.                                                                          | Inline CSS remains for framework styles. Check edge caching and live headers after an authorized deployment.                                                                                            |
+| Drafts           | Same-origin POST, JSON only, no CORS grants, byte and time limits, Zod validation and honeypot. Safe responses, no payload logging or database calls.                                                            | Counters are per process. Add distributed controls before accepting leads.                                                                                                                              |
+| Protected access | `tests/private-boundary.test.mjs` exercises hashing, rotation, disabled and expired sessions, editor scope, role rejection and revocation during scanning.                                                       | Test adapters only. Identity, audit retention, database restrictions and multi-instance enforcement need live verification.                                                                             |
+| Media            | Private in-memory WebP only. Enforce 2 MiB, simple extension, type, RIFF length and signature, scanner digest and count, single frame, decode limits and metadata removal. Recheck authorization before writing. | Simulated scan verdicts only. No upload endpoint. A real scanner, storage and access review are required.                                                                                               |
+| Pipeline         | `npm run verify:release` runs project-specific static source and secret rules, image decoding, npm audit, formatting, lint, type generation, typecheck, build and tests.                                         | Block high and critical findings. Review lower findings with an owner, resolution and residual risk before release. Local rules do not cover complete Git history or substitute for independent review. |
+
 ## Authoritative Standards Registry (Reviewed: 2026-12-27)
 
 | Standard                                                   | Version / Status                                                                                     | Official Source                                                                                                     | Primary Docs Using It        |
@@ -44,10 +56,10 @@ Maps **DataVerse Technologies** security controls to current official industry s
 - **PW (Produce Well-Secured Software):** Threat modeling (`30-threat-model.md`), Zod + server authz, `npm audit`, WSTG testing (`31-security-testing-plan.md`).
 - **RV (Respond to Vulnerabilities):** Incident response playbook (`33-security-incident-response.md`), regression tests, retest verification before closure.
 
-## Services preview checks
+## Services and Interactive Demos preview checks
 
 - Run `node --test tests/services.test.mjs` after the build with the same `VERCEL_ENV`. Check the main navigation, all six detail links, the three division targets, indexing and the absence of submission or file controls in the demo.
-- Select a different appointment, change questions and run the reminder example. Check that the choices stay in the page, disappear on reload and trigger no requests to submit information. Check keyboard navigation, reduced motion and narrow layouts.
+- Follow the link from `/services` to `/interactive-demos`. Test dashboard range and keyboard controls, inquiry routing, preset chat responses, and subscription plan, seat limits and sample totals. Check reset, reload, local state isolation, reduced motion and narrow screens. Verify that no demo submits information or initiates a payment.
 - Review the complete changed file list, source diffs, encodings, control characters, dependencies and secret scan before pushing. Keep demo values independent of URL parameters and browser storage.
 - These examples have no server endpoint. Any future live input or upload needs independent server validation and the controls in the security policy before acceptance.
 

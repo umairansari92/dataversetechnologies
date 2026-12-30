@@ -16,6 +16,10 @@ Defines planned Next.js Route Handler endpoints (`route.ts`), conventions, and r
 { "success": false, "error": { "code": "VALIDATION_ERROR", "message": "Please check your input.", "fields": {} } }
 ```
 
+## Request boundaries
+
+The browser requests a draft review from the route handler. The BFF checks the origin, method, encoding, streamed length and request limit before parsing JSON. The server service applies a strict Zod schema and business validation. It accepts no query, persistence flags or arbitrary fields. Confirmation never means delivery. The media handler is internal code with no route. Do not expose it without a verified session provider, restricted storage and a working full-byte scanner.
+
 ## Local implementation of draft validation
 
 `POST /api/drafts/validate` is public, same-origin and stateless apart from temporary request counters. It accepts a UTF-8 JSON object up to 8,192 bytes. The body must have exactly these seven string keys.
@@ -30,7 +34,7 @@ Defines planned Next.js Route Handler endpoints (`route.ts`), conventions, and r
 | description | 900   | At least ten characters, with text or digits. LF allowed |
 | website     | 0     | Empty honeypot                                           |
 
-Lengths use UTF-16 units after NFC normalization. The client and server both check the fields. Success returns `{"success":true,"data":{"valid":true}}` with no submitted content. This confirms validation only. The browser builds an encoded draft for a fixed recipient. The user sends it separately. Invalid input produces a safe error envelope. Errors include 400 for invalid JSON or query parameters, 403 for origin mismatch, 405 for unsupported methods, 408 for a read exceeding five seconds, 413 for oversized bodies, 415 for unsupported media, 422 for field errors and 429 for throttling. The framework handles unsupported methods.
+The backend checks raw lengths and NFC-normalized lengths in UTF-16 units. The client and server both check the fields. Success returns `{"success":true,"data":{"valid":true}}` with no submitted content. This confirms validation only. The browser builds an encoded draft for a fixed recipient. The user sends it separately. Invalid input produces a safe error envelope. Errors include 400 for invalid JSON or query parameters, 403 for origin mismatch, 405 for unsupported methods, 408 for a read exceeding five seconds, 413 for oversized bodies, 415 for unsupported media, 422 for field errors and 429 for throttling. The framework handles unsupported methods.
 
 The limiter allows 15 checks per minute per bucket per process and bounds the map to 1,024 buckets. Outside Vercel, or without the platform header, requests share one bucket. No request body is persisted. Before introducing lead storage or message delivery, add durable distributed limits, retention controls and the separately reviewed submission contract.
 

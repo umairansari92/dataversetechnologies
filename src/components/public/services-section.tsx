@@ -1,48 +1,48 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { serviceDivisions } from "@/lib/site-config";
-import { ServiceDirectory } from "./services/service-directory";
+import { HeroMotion } from "./home/hero-motion";
+import styles from "./business/services.module.css";
 
+const outcomes = {
+  "web-development":
+    "For businesses that have outgrown a basic site or a shared spreadsheet. We build online stores, customer portals and SaaS products where people can place orders, manage accounts and track progress.",
+  "ai-solutions":
+    "Give busy support teams a website or WhatsApp assistant that answers routine questions from approved guides and passes exceptions to a person.",
+  "business-automation":
+    "For teams chasing updates across several tools. Connect forms, email and customer records so every lead has an owner and a next step.",
+};
 export function ServicesSection() {
   return (
-    <section id="services" aria-labelledby="services-heading">
-      <div className="frame split pt-[var(--section)] pb-12">
-        <div className="reveal">
-          <p className="lens">Services</p>
-          <h2 className="heading" id="services-heading">
-            What gets in your customers’ way?
-          </h2>
-          <Link href="/services" className="jump mt-5">
-            Compare all services <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </div>
-        <nav aria-label="Jump to a service division">
-          {serviceDivisions.map((division, index) => (
-            <a
-              key={division.id}
-              href={"#division-" + division.id}
-              className="group flex items-center gap-4 border-b border-white/15 py-5 hover:text-sky-200"
-            >
-              <span className="font-mono text-sm text-sky-300">{division.number}</span>
-              <span className="text-lg tracking-tight sm:text-xl">
-                {
-                  [
-                    "They can’t book online",
-                    "They’re waiting for an answer",
-                    "They keep chasing updates",
-                  ][index]
-                }
-              </span>
-              <ArrowDownRight
-                className="ml-auto shrink-0 transition-transform group-hover:translate-y-1"
-                size={19}
-                aria-hidden="true"
-              />
-            </a>
-          ))}
-        </nav>
+    <section
+      className={"frame " + styles.section}
+      id="services"
+      aria-labelledby="services-heading"
+    >
+      <div className={styles.heading}>
+        <h2 id="services-heading" className="heading">
+          What we do
+        </h2>
+        <Link className="jump" href="/services">
+          All services <ArrowUpRight />
+        </Link>
       </div>
-      <ServiceDirectory />
+      <div className={styles.spread}>
+        {serviceDivisions.map((division) => (
+          <article className="reveal" id={"division-" + division.id} key={division.id}>
+            <div className={styles.model}>
+              <HeroMotion name={division.id} />
+            </div>
+            <div>
+              <h3>{division.title}</h3>
+              <p>{outcomes[division.id]}</p>
+              <Link href={"/services#division-" + division.id} className="jump">
+                Explore {division.title} <ArrowUpRight />
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

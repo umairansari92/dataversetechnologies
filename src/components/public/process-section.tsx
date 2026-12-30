@@ -33,7 +33,7 @@ export function ProcessSection({ detailed = false }: { detailed?: boolean }) {
                 <details>
                   <summary>What you review</summary>
                   <p>{phase.clientCollaboration}</p>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-300">
+                  <ul className="text-detail mt-3 list-disc space-y-2 pl-5 text-sm">
                     {phase.keyOutputs.map((output) => (
                       <li key={output}>{output}</li>
                     ))}

@@ -7,7 +7,7 @@
   transition: background var(--speed);
 }
 .header[data-raised] {
-  background: #070a12e8;
+  background: color-mix(in srgb, var(--background) 94%, transparent);
   backdrop-filter: blur(18px);
 }
 .bar,
@@ -23,9 +23,9 @@
   justify-content: space-between;
 }
 .desktop {
-  gap: clamp(1.2rem, 2.3vw, 2.5rem);
-  color: #c3c9d8;
-  font-size: 0.9rem;
+  gap: clamp(1.1rem, 2vw, 2.2rem);
+  color: var(--foreground-muted);
+  font-size: 0.875rem;
   font-weight: 500;
 }
 .desktop > a,
@@ -37,7 +37,7 @@
 }
 .desktop a:hover,
 .desktop a[aria-current] {
-  color: white;
+  color: var(--foreground);
 }
 .desktop > a:after,
 .group > a:after {
@@ -82,7 +82,7 @@
 .panel a,
 .mobile nav a {
   gap: 1rem;
-  min-height: 50px;
+  min-height: 48px;
   padding: 0.6rem 0.9rem;
   border-radius: 0.5rem;
 }
@@ -108,7 +108,7 @@
     transform: translateY(-6px);
   }
 }
-@media (max-width: 58rem) {
+@media (max-width: 65rem) {
   .desktop {
     display: none;
   }
@@ -125,6 +125,99 @@
 }
 @media (max-width: 25rem) {
   .bar :global(.bright) svg {
+    display: none;
+  }
+}
+.mobileRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.mobileRow button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.mobileRow button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.mobileRow > div {
+  grid-column: 1/-1;
+  padding-left: 0.85rem;
+  color: var(--foreground-muted);
+  font-size: 0.94rem;
+}
+@media (max-width: 22rem) {
+  .bar :global(.bright) {
+    padding-inline: 0.55rem;
+    font-size: 0.775rem;
+  }
+  .bar > a > img {
+    width: 1.8rem;
+  }
+  .bar > a {
+    gap: 0.4rem;
+  }
+}
+@media (scripting: none) {
+  .group > button,
+  .mobile > button {
+    display: none;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.switcher {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--foreground);
+  border-radius: 50%;
+  transition: background var(--speed);
+}
+.switcher:hover {
+  background: var(--wash);
+}
+.night,
+:global(html[data-theme="sage"]) .day {
+  display: none;
+}
+:global(html[data-theme="sage"]) .night {
+  display: block;
+}
+@media (max-width: 43rem) {
+  .controls {
+    gap: 0.18rem;
+  }
+}
+@media (max-width: 23rem) {
+  .controls {
+    gap: 0;
+  }
+  .bar > a > img {
+    width: 1.65rem;
+  }
+  .bar > a > span {
+    font-size: 0.9rem;
+  }
+  .bar > a > span > span {
+    font-size: 0.58rem;
+  }
+  .bar :global(.bright) {
+    font-size: 0.74rem;
+    padding-inline: 0.5rem;
+  }
+  .mobile > button {
+    width: 40px;
+  }
+}
+@media (scripting: none) {
+  .switcher {
     display: none;
   }
 }

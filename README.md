@@ -5,7 +5,7 @@
 
 DataVerse Technologies is a founder-led digital solutions company operated by Umair from Pakistan, serving clients internationally. This repository hosts the Next.js platform replacing the preserved legacy static portfolio (`legacy/`).
 
-> **Current Status:** Phase 2 — Documentation & AI Governance (foundation initialized; public website pages, backend APIs, CMS, and admin dashboard are **not yet implemented**). See [project-management/STATUS.md](./project-management/STATUS.md).
+> The public site and draft validation are implemented. The revised homepage is under local review. Private services are not connected to live providers. See [project status](./project-management/STATUS.md).
 
 ## Current Tech Stack
 
@@ -17,18 +17,20 @@ DataVerse Technologies is a founder-led digital solutions company operated by Um
 | Styling | Tailwind CSS `4.3.5` (`@tailwindcss/postcss`) | Installed |
 | Icons & Utilities | `lucide-react`, `clsx`, `tailwind-merge` | Installed |
 | Quality Tooling | ESLint `9`, Prettier `3` (+ Tailwind plugin) | Installed |
-| Runtime | Node.js `22` / npm `10` | Configured |
-| Backend API | Next.js Route Handlers | Recommended (not yet built) |
+| Runtime | Node.js `24` / npm `11` | Tested locally, Node 24 targeted in CI |
+| Backend API | Next.js Route Handlers | Draft validation only |
 | Database | MongoDB Atlas | Proposed (pending approval/setup) |
-| Validation | Zod | Proposed (not yet installed) |
+| Validation | Zod | Strict inquiry and media schemas |
 | Media | Cloudinary | Proposed (not yet installed) |
-| Deployment | Vercel | Planned |
+| Deployment | Vercel | Release checks configured |
+
+Use Node 24 for the test runner with native TypeScript imports. Run `npm run verify:release` for security checks, lint, formatting, types, production build and tests. For tests alone, first build with the same site URL and environment, then run `npm test`. The deployment command performs the full check. Build success does not authorize publication.
 
 ## Getting Started
 
 ```powershell
 # Install dependencies
-npm install
+npm ci --ignore-scripts
 
 # Copy environment template
 Copy-Item .env.example .env.local

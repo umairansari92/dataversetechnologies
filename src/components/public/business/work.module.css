@@ -1,0 +1,131 @@
+.wrap {
+  padding-block: var(--marketing-space);
+}
+.title {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 1.7vw, 1.8rem);
+}
+.projects article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+.cover {
+  width: 100%;
+  aspect-ratio: 1.72;
+  border-radius: var(--radius);
+  border: var(--subtle-line);
+  background: linear-gradient(132deg, var(--surface-elevated), var(--surface));
+  padding: 9% 7% 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  container-type: inline-size;
+}
+.cover img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 1.5rem #02081788;
+  border-radius: 0.3rem;
+  transition: transform 0.55s var(--ease);
+}
+.projects article:hover img {
+  transform: translateY(-3%) scale(1.04);
+}
+.projects article:nth-child(2) .cover {
+  background: var(--surface-elevated);
+}
+.projects article:nth-child(4) .cover {
+  background: linear-gradient(135deg, var(--surface-elevated), var(--surface));
+}
+.typeset {
+  background: var(--background);
+  color: var(--foreground);
+  width: 100%;
+  aspect-ratio: 2.02;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 12%;
+  border-radius: 0.3rem;
+}
+.typeset strong {
+  font: 800 10cqw/1 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.typeset span {
+  font-size: 4cqw;
+  margin-top: 3cqw;
+}
+.category {
+  font-size: 0.78rem;
+  margin-top: 1.3rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+.projects h3 {
+  margin: 0.26rem 0 0.7rem;
+  font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+.summary {
+  font-size: 0.95rem;
+  color: var(--foreground-muted);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.status,
+.stack {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--foreground-muted);
+}
+.status {
+  margin-top: auto;
+  color: var(--foreground);
+  font-weight: 550;
+}
+.projects a {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+}
+.projects a:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+@media (max-width: 65rem) {
+  .projects {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.3rem 1.5rem;
+  }
+}
+@media (max-width: 37rem) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    gap: 0.5rem;
+    margin-bottom: 1.4rem;
+  }
+  .summary {
+    margin-bottom: 0.6rem;
+  }
+  .stack {
+    margin-bottom: 0;
+  }
+  .projects {
+    gap: 1.85rem;
+  }
+}

@@ -50,20 +50,20 @@ export function ServiceDirectory() {
           >
             <div>
               <div
-                className="mb-4 flex items-center gap-3 text-sky-300"
+                className="text-accent mb-4 flex items-center gap-3"
                 aria-hidden="true"
               >
                 <DivisionIcon size={24} strokeWidth={1.65} />
-                <span className="h-px w-8 bg-blue-300" />
+                <span className="bg-accent h-px w-8" />
                 <span className="font-mono text-sm">{division.number}</span>
               </div>
               <h2 id={headingId} className="heading reveal">
                 {division.title}
               </h2>
-              <p className="mt-4 max-w-lg leading-relaxed text-slate-300 lg:text-lg">
+              <p className="text-detail mt-4 max-w-lg leading-relaxed lg:text-lg">
                 {description}
               </p>
-              <ul className="mt-8 mb-6 divide-y divide-white/15 border-y border-white/15">
+              <ul className="divide-foreground/15 border-foreground/15 mt-8 mb-6 divide-y border-y">
                 {coreServices
                   .filter((service) => service.divisionId === division.id)
                   .map((service) => (
@@ -75,7 +75,7 @@ export function ServiceDirectory() {
                         <h3 className="text-lg leading-snug font-bold tracking-tight sm:text-xl">
                           {service.title}
                         </h3>
-                        <p className="mt-1 text-[0.95rem] leading-relaxed text-slate-300">
+                        <p className="text-detail mt-1 text-[0.95rem] leading-relaxed">
                           {serviceExamples[service.slug]}
                         </p>
                         <ArrowUpRight size={22} aria-hidden="true" />

@@ -19,7 +19,11 @@ export function ProjectBrief({ division, placement = "hero" }: BriefProps) {
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        {placement === "service" ? "Discuss this service" : "Let’s talk"}{" "}
+        {placement === "service"
+          ? "Discuss this service"
+          : placement === "navigation"
+            ? "Get a Quote"
+            : "Start a Project"}{" "}
         <ArrowUpRight aria-hidden="true" />
       </button>
       {isOpen && (

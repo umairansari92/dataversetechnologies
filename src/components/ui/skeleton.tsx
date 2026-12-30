@@ -14,7 +14,7 @@ export function Skeleton({ tone = "dark", className, ...props }: SkeletonProps) 
       aria-hidden="true"
       className={cn(
         "animate-pulse rounded-md",
-        tone === "dark" ? "bg-white/10" : "bg-slate-200",
+        tone === "dark" ? "bg-foreground/10" : "bg-surface",
         className,
       )}
       {...props}
