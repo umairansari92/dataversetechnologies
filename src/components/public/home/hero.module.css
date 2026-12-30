@@ -213,10 +213,16 @@
 }
 .scene[data-scene="world"] .canvas {
   /* Align the sphere with the poster and keep the laptop in front of the routes. */
+  object-fit: fill;
   width: 71.6%;
   left: 13.9%;
   top: -7.8%;
-  clip-path: polygon(0 0, 100% 0, 100% 54%, 66% 57.5%, 58% 80%, 24% 85%, 0 85%);
+  clip-path: polygon(0 0, 100% 0, 100% 53.2%, 66.8% 58%, 59.9% 80%, 24% 85%, 0 85%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-scene="world"] .canvas[data-ready="true"] {
+    transition: opacity 0.5s var(--ease);
+  }
 }
 .lid {
   position: absolute;

@@ -1,8 +1,8 @@
 # Project Status — DataVerse Technologies
 
-**Globe motion approved for production, 2026-12-30**
+**Continuous Earth rotation approved for production, 2026-12-30**
 
-The homepage globe turns gently in both themes. The laptop and icons stay fixed. The existing pause control, reduced motion setting and still image fallback remain available.
+The homepage globe now turns eastward at a steady 1.53 degrees per second in both themes and resumes at the same longitude after scrolling. The laptop and icons stay fixed. The existing pause control, reduced motion setting and still image fallback remain available.
 
 **Public website approved for release, 2026-12-30**
 
