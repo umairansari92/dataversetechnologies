@@ -1,5 +1,9 @@
 # Release Notes
 
+## Synchronized theme colors (2026-12-31)
+
+The owner approved the synchronized version of the 1000 ms dissolve. Check the heading, controls and background immediately before and after 500 ms in both directions. Confirm the fallback interpolates the color tokens, the switch remains keyboard accessible and reduced motion still skips the animation. No dependency, environment, data or API changes are required. The previous deployment at `ed7e7d6` is the rollback target.
+
 ## Theme cross-dissolve (2026-12-31)
 
 The owner approved the 1000 ms transition on `feat/theme-reveal`. Verify both directions on desktop and mobile, keyboard input, reduced motion, saved theme on reload and uninterrupted navigation. Browsers without view transitions use a fading tint. This release requires no new dependencies, environment variables, migrations or data changes. The previous production deployment at `128ab39` is the rollback target.

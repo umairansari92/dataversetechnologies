@@ -11,9 +11,9 @@ Default to charcoal `#1C211F` with muted green `#C3D5C1` text. Light mode revers
 The header switch reads `data-theme-effect` from the root layout. The production choice is `dissolve`.
 
 - `circle` remains available. A 900 ms soft edge travels from the center of the switch to the farthest viewport corner.
-- `dissolve` is the approved default. It blends the two full viewport snapshots over 1000 ms. The foreground and background swap colors, so a straight 50% blend would hide the text. The transition changes text polarity quickly near the midpoint and compensates for the change in background brightness.
+- `dissolve` uses one continuous 1000 ms opacity curve for the whole incoming viewport, including text and controls. The outgoing capture softens briefly near the midpoint so letter edges remain visible when charcoal and sage overlap. Keep both endpoints and avoid a step or brightness correction at 50%.
 
-Both options use the same theme tokens and preference cookie. Without native view transitions, the page applies the palette immediately and fades a light tint, with a ripple for the circular variant. Reduced motion and forced colors skip the animation. Scrolling, resizing or moving to another control ends the effect without undoing the choice.
+Both options use the same theme tokens and preference cookie. Without native view transitions, the dissolve interpolates the registered palette colors on the root with the same duration and easing. The circular option uses a tinted ripple. Reduced motion and forced colors skip the animation. Scrolling, resizing or moving to another control ends the effect without undoing the choice.
 
 ### Homepage globe
 

@@ -67,6 +67,7 @@
   position: absolute;
   right: -5.15%;
   width: 59.3%;
+  opacity: var(--art-opacity, 1);
   mix-blend-mode: var(--art-blend);
   filter: var(--art-filter);
 }

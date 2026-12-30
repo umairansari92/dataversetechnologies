@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import postcss from "postcss";
 import { origin, pageHtml } from "./site.mjs";
 const homepage = await pageHtml("/");
 const contact = await pageHtml("/contact");
@@ -214,5 +215,51 @@ test("Theme cookies select a complete server-rendered palette and default to cha
     assert.match(markup, /Switch to muted green/);
     assert.match(markup, /Switch to charcoal/);
     assert.doesNotMatch(response.headers.get("cache-control") ?? "", /\bpublic\b/);
+  }
+});
+
+test("Theme text and surfaces share one continuous one-second dissolve", () => {
+  const styles = postcss.parse(readFileSync("src/app/theme-transition.css", "utf8"));
+  const dissolve = styles.nodes.find((rule) => rule.params === "theme-dissolve");
+  assert.ok(dissolve);
+  // Extra stops at 49.99% and 50% used to switch the ink in a single frame.
+  assert.deepEqual(
+    dissolve.nodes.map((frame) => [frame.selector, frame.first.value]),
+    [
+      ["from", "0"],
+      ["to", "1"],
+    ],
+  );
+  const rules = new Map();
+  styles.walkRules((rule) => {
+    rules.set(
+      rule.selector,
+      Object.fromEntries(rule.nodes.map((node) => [node.prop, node.value])),
+    );
+  });
+  const root = rules.get(":root");
+  assert.equal(root["--dissolve-time"], "1000ms");
+  const reveal = rules.get(
+    ':root[data-theme-reveal="dissolve"]::view-transition-new(root)',
+  );
+  assert.equal(
+    reveal.animation,
+    "theme-dissolve var(--dissolve-time) var(--dissolve-ease) both",
+  );
+  const fallback = rules.get(':root[data-theme-reveal="fade"]');
+  assert.equal(fallback["transition-duration"], "var(--dissolve-time)");
+  assert.equal(fallback["transition-timing-function"], "var(--dissolve-ease)");
+  const colors = postcss.list.comma(fallback["transition-property"]);
+  for (const token of [
+    "--background",
+    "--foreground",
+    "--foreground-muted",
+    "--accent",
+  ]) {
+    assert.ok(colors.includes(token), token);
+    assert.ok(
+      styles.nodes.some((rule) => rule.name === "property" && rule.params === token),
+      token,
+    );
   }
 });
