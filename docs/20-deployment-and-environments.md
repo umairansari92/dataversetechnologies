@@ -21,7 +21,7 @@ Defines environment separation and the planned **Vercel** deployment process.
 
 ## Public release checks
 
-The production hostname defaults to Vercel’s production project URL. Use Node 24 for release checks. The build command invokes `npm run verify:release`. Make sure the branch deployment succeeds and the production status refers to the released commit. Verify `/portfolio`, `/interactive-demos`, the four project profiles and both palettes along with the standard checks.
+The production hostname defaults to Vercel’s production project URL. Use Node 24 for release checks. GitHub Actions runs `npm run verify:release` for both preview and production in clean checkouts. Vercel repeats the source scan and dependency audit before building Next.js. Promote only the exact tree that passed both jobs and the branch deployment. Confirm the production status refers to the released commit. Verify `/portfolio`, `/interactive-demos`, the four project profiles and both palettes along with the standard checks.
 
 ## Release Flow (Phase 12)
 

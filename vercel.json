@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "outputDirectory": ".next",
-  "buildCommand": "npm run verify:release"
+  "buildCommand": "npm run check:security && npm audit --audit-level=high && npm run build"
 }

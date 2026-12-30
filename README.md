@@ -24,7 +24,7 @@ DataVerse Technologies is a founder-led digital solutions company operated by Um
 | Media | Cloudinary | Proposed (not yet installed) |
 | Deployment | Vercel | Release checks configured |
 
-Use Node 24 for the test runner with native TypeScript imports. Run `npm run verify:release` for security checks, lint, formatting, types, production build and tests. For tests alone, first build with the same site URL and environment, then run `npm test`. The deployment command performs the full check. Build success does not authorize publication.
+Use Node 24 for the test runner with native TypeScript imports. Run `npm run verify:release` for security checks, lint, formatting, types, production build and tests. For tests alone, first build with the same site URL and environment, then run `npm test`. GitHub Actions performs the full check for preview and production. Vercel repeats the source scan and dependency audit before building Next.js. Build success does not authorize publication.
 
 ## Getting Started
 

@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Reworked the navigation, hero, services, six problems, project library, founder commitments, seven milestones, industries and guides. The standalone software demos and booking example remain available.
 - Added Three.js routes over responsive artwork with a still fallback. Limited featured projects to four.
-- Added per-request CSP nonces, strict draft validation, private access and media modules without live endpoints, and a release check for GitHub and Vercel.
+- Added per-request CSP nonces, strict draft validation, private access and media modules without live endpoints, and preview and production checks in GitHub Actions. Vercel repeats security checks before building.
 
 - Replaced the embedded Services example with a link to `/interactive-demos`. The page shows web applications, AI automation, chatbot development and SaaS development through four local demos.
 - Added Demos to the site navigation and sitemap. The project brief opens with the relevant division preselected. Portfolio retains the embedded booking example.
