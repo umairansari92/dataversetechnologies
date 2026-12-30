@@ -212,10 +212,11 @@
   display: none;
 }
 .scene[data-scene="world"] .canvas {
-  width: 66.667%;
-  left: 16.667%;
-  top: -6.5%;
-  mask-image: linear-gradient(145deg, black 63%, transparent 69%);
+  /* Align the sphere with the poster and keep the laptop in front of the routes. */
+  width: 71.6%;
+  left: 13.9%;
+  top: -7.8%;
+  clip-path: polygon(0 0, 100% 0, 100% 54%, 66% 57.5%, 58% 80%, 24% 85%, 0 85%);
 }
 .lid {
   position: absolute;

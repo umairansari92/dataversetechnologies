@@ -15,6 +15,7 @@ const descriptions = {
 
 export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
   const descriptionId = useId();
+  const poster = useRef<HTMLImageElement>(null);
   const target = useRef<HTMLCanvasElement>(null);
   const interaction = useRef<HTMLButtonElement>(null);
   const [optIn, setOptIn] = useState(false);
@@ -26,7 +27,8 @@ export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
   useEffect(() => {
     const canvas = target.current;
     const control = interaction.current;
-    if (!canvas || !control) return;
+    const image = poster.current;
+    if (!canvas || !control || !image) return;
     const reduce = matchMedia("(prefers-reduced-motion:reduce)");
     let controller: AbortController | undefined;
     let visible = false;
@@ -70,6 +72,7 @@ export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
           .then((module) =>
             module?.animateKnot(
               canvas,
+              image,
               control,
               context,
               software,
@@ -128,6 +131,7 @@ export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
       <picture>
         <source media="(max-width: 700px)" srcSet={"/scenes/" + name + "-small.webp"} />
         <Image
+          ref={poster}
           width={name === "world" ? 1536 : 960}
           height={name === "world" ? 1024 : 960}
           src={"/scenes/" + name + ".webp"}
