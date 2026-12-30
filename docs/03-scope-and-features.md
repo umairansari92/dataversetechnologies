@@ -6,11 +6,10 @@ Defines what is in scope, out of scope, and deferred so development stays focuse
 
 ## Current Phase Status
 
-- **Implemented (Phase 1):** Next.js 16 App Router foundation, strict TypeScript, Tailwind CSS v4 tokens, `Manrope`/`Inter` fonts, baseline `robots.ts` & `sitemap.ts`, `Container`, `Button`, `site-config.ts`, `utils.ts`, `.env.example`, lint/format config.
-- **In Progress (Phase 2):** Documentation and AI governance system.
-- **Not Yet Implemented:** All public pages, backend APIs, database, auth, admin dashboard, CMS, CRM, blog, integrations.
+- Public site, interactive demonstrations and inquiry draft review are implemented.
+- Protected access and media policies run against test adapters only. Live identity, lead delivery, database, admin dashboard and CMS remain pending.
 
-## Planned Public Website Pages (In Scope — Future Phases)
+## Public website pages
 
 1. Homepage (`/`)
 2. About Us (`/about`)
@@ -18,14 +17,15 @@ Defines what is in scope, out of scope, and deferred so development stays focuse
 4. Services overview (`/services`)
 5. Six individual service pages (`/services/[slug]`)
 6. Industries (`/industries`)
-7. Portfolio / Projects (`/projects`)
-8. Individual project case studies (`/projects/[slug]`)
+7. Portfolio / Projects (`/portfolio`)
+8. Individual project profiles (`/portfolio/[slug]`)
 9. Our Process (`/process`)
 10. Contact (`/contact`)
-11. Get a Quote (`/quote`)
-12. Blog / Insights (`/insights` or `/blog` — confirm URL slug before Phase 5)
-13. Privacy Policy (`/privacy`)
+11. Get a Quote (header dialog and `/contact`)
+12. Insights (`/insights` and `/insights/[slug]`)
+13. Privacy Policy (`/privacy-policy`)
 14. Terms and Conditions (`/terms`)
+15. Interactive Demos (`/interactive-demos`, web applications, AI automation, chatbot development and SaaS development)
 
 ## Planned Admin Platform Modules (In Scope — Future Phases)
 

@@ -1,8 +1,8 @@
-# 11 — Authentication and Authorization (Design Only)
+# 11. Authentication and authorization
 
-## Purpose
+Private login is not exposed. The session module takes a server identity verifier, rotates a 256-bit opaque token, persists its hash through a store interface, checks an absolute 30-minute lifetime and re-reads the actor’s active state, role and security revision. The host-only cookie is Secure, HttpOnly and SameSite Strict. Revoke on logout. Increment the actor revision on credential or privilege changes. Require a fresh login after any revision change.
 
-Defines the recommended security architecture for private admin access. **No authentication is implemented yet.**
+Only owners and assigned editors may prepare draft project media. Both the BFF and service call the access check. A real storage adapter must enforce the returned project, actor, role, session revision, expiration and assignment within the write, even if authorization changes during scanning. The current tests use temporary records. No production storage or identity verifier is bound.
 
 ## Recommended Session Strategy
 

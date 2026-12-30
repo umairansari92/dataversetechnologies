@@ -4,7 +4,7 @@ import Link from "next/link";
 import { industriesServed } from "@/lib/site-config";
 
 const useCases: Record<string, string> = {
-  smbs: "A repair shop can log a job once, then let customers check its status from a link on their phone.",
+  smbs: "A small team can track inquiries in a shared workspace and send customers a link to review each quote.",
   startups:
     "A startup can test its idea with a working signup, onboarding flow, and customer dashboard before investing in more features.",
   education:
@@ -47,7 +47,7 @@ export function IndustriesSection() {
                 key={industry.id}
                 aria-pressed={selected === industry.id}
                 onClick={() => setSelected(industry.id)}
-                className="focus-visible:outline-brand-blue aria-pressed:border-brand-navy aria-pressed:bg-brand-navy cursor-pointer rounded-lg border border-slate-300 px-3.5 py-3 text-sm hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:text-white"
+                className="focus-visible:outline-brand-blue aria-pressed:border-accent aria-pressed:bg-brand-navy border-field hover:border-accent aria-pressed:text-foreground cursor-pointer rounded-lg border px-3.5 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 {industry.title}
               </button>
@@ -56,7 +56,7 @@ export function IndustriesSection() {
           <p
             key={selected}
             aria-live="polite"
-            className="enter text-brand-navy mt-7 min-h-22 border-l-2 border-blue-600 pl-5 text-lg leading-relaxed"
+            className="enter text-foreground border-accent mt-7 min-h-22 border-l-2 pl-5 text-lg leading-relaxed"
           >
             {useCases[selected]}
           </p>

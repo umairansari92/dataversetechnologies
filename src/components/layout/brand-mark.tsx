@@ -8,7 +8,7 @@ export function BrandMark({ className }: { className?: string }) {
     <Link
       href="/"
       className={cn(
-        "font-display inline-flex items-center gap-2.5 rounded text-[1.25rem] font-bold tracking-[-.05em] text-white sm:text-[1.52rem]",
+        "font-display text-foreground inline-flex items-center gap-2.5 rounded text-[1.25rem] font-bold tracking-[-.05em] sm:text-[1.52rem]",
         className,
       )}
       aria-label={siteConfig.name + " home"}
@@ -19,9 +19,14 @@ export function BrandMark({ className }: { className?: string }) {
         width={44}
         height={30}
         unoptimized
-        className="w-9 sm:w-11"
+        className="w-9 sm:w-12"
       />
-      DataVerse
+      <span className="text-[1.06rem] leading-tight font-extrabold sm:text-[1.3rem]">
+        DataVerse
+        <span className="block font-sans text-[0.68rem] font-semibold tracking-[.02em] sm:text-[0.845rem]">
+          Technologies
+        </span>
+      </span>
     </Link>
   );
 }

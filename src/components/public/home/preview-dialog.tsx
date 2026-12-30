@@ -46,7 +46,7 @@ export function PreviewDialog({ title, children, onDismiss, wide }: DialogProps)
           onDismiss();
       }}
       className={cn(
-        "bg-brand-midnight text-brand-white [&_:focus-visible]:outline-brand-sky fixed inset-0 m-auto max-h-[90dvh] w-[92%] max-w-lg overscroll-contain rounded-3xl border border-white/15 p-5 shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm sm:p-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_button]:cursor-pointer",
+        "bg-brand-midnight text-brand-white [&_:focus-visible]:outline-brand-sky border-foreground/15 fixed inset-0 m-auto max-h-[90dvh] w-[92%] max-w-lg overscroll-contain rounded-3xl border p-5 shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm sm:p-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_button]:cursor-pointer",
         wide && "max-w-3xl",
       )}
     >
@@ -60,7 +60,7 @@ export function PreviewDialog({ title, children, onDismiss, wide }: DialogProps)
         <button
           type="button"
           aria-label="Close"
-          className="grid size-11 shrink-0 place-items-center rounded-full border border-white/20 hover:bg-white/10"
+          className="border-foreground/20 hover:bg-foreground/10 grid size-11 shrink-0 place-items-center rounded-full border"
           onClick={onDismiss}
         >
           <X size={18} aria-hidden="true" />

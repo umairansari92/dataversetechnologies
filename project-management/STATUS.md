@@ -1,7 +1,14 @@
 # Project Status — DataVerse Technologies
 
-**Current Phase:** Phase 5, Complete Public Company Website (Midnight release approved for production)
-**Last Updated:** 2026-12-30
+**Public website approved for release, 2026-12-30**
+
+The owner authorized the homepage, interactive demos, four project profiles, five guides, draft BFF and charcoal and muted green palettes for production. Confirm deployment separately using the Vercel status for the release commit.
+
+Durable sessions, MongoDB access, upload scanning and object storage require setup before enabling private operations. The session and media modules have test adapters only. There is no public admin or upload API, lead database or automatic message delivery. Confirm PEN-005 contact details before release. The school project uses a text cover pending an approved screenshot. No testimonials are published.
+
+## Interactive Demos preview (2026-12-30)
+
+The local branch `feat/interactive-demos` removes the Services lab and links to a sales dashboard, inquiry automation, chatbot and subscription manager. The four software examples are awaiting owner review. Production is unchanged.
 
 ## 3D interactions approved for production (2026-12-30)
 
@@ -21,18 +28,19 @@ The owner approved the [cinematic homepage](../docs/14-ui-ux-guidelines.md#cinem
 
 ## Phase Summary
 
-| Phase                                           | Status                                              | Notes                                                                                                                                                                                                                                |
-| ----------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Phase 1 — Repository Audit & Initial Foundation | Completed                                           | Next.js 16.5.3, React 19.3.1, TS 6.0.3, Tailwind v4, ESLint, Prettier, `legacy/` preserved                                                                                                                                           |
-| Phase 2 — Documentation & AI Governance         | Completed                                           | Root governance, `.agents/`, `docs/00`–`33`, `project-management/`, `.github/`                                                                                                                                                       |
-| Phase 3 — Architecture Review & Approval        | Partial (`ADR-005`, `ADR-006` confirmed)            | Single Next.js full-stack app & public route slugs confirmed; `PEN-001`–`006` & `ADR-102`–`104` pending                                                                                                                              |
-| Phase 4 — Design System & Public Website Shell  | Completed & Approved                                | Brand tokens, `SiteHeader`, `MobileNavigation`, `SiteFooter`, 7-section homepage, `not-found.tsx`, HTTP security headers                                                                                                             |
-| Phase 5 — Complete Public Website               | Implemented & QA Verified (awaiting owner approval) | All 16 new public routes (`/about`, `/founder`, `/services`, 6 service detail pages, `/industries`, `/portfolio`, `/process`, `/insights`, `/contact`, `/privacy-policy`, `/terms`), updated `sitemap.ts`, headless Chrome QA passed |
-| Phases 6–12                                     | Not Started                                         | Interactive inquiry API/form, MongoDB Atlas, admin auth, CMS, CRM, hardening                                                                                                                                                         |
+| Phase                                           | Status                                   | Notes                                                                                                                  |
+| ----------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Phase 1 — Repository Audit & Initial Foundation | Completed                                | Next.js 16.5.3, React 19.3.1, TS 6.0.3, Tailwind v4, ESLint, Prettier, `legacy/` preserved                             |
+| Phase 2 — Documentation & AI Governance         | Completed                                | Root governance, `.agents/`, `docs/00`–`33`, `project-management/`, `.github/`                                         |
+| Phase 3 — Architecture Review & Approval        | Partial (`ADR-005`, `ADR-006` confirmed) | Single Next.js full-stack app & public route slugs confirmed; `PEN-001`–`006` & `ADR-102`–`104` pending                |
+| Phase 4 — Design System & Public Website Shell  | Completed & Approved                     | Brand tokens, `SiteHeader`, `MobileNavigation`, `SiteFooter`, earlier homepage, `not-found.tsx`, HTTP security headers |
+| Phase 5 public website                          | Approved for deployment                  | 27 public routes, including four project profiles, five guides and the standalone demos                                |
+| Phase 6 inquiries                               | Draft review only                        | The browser prepares a manual email or WhatsApp handoff after server validation                                        |
+| Later private phases                            | Pending setup                            | Test adapters cover access and file policies. No live login, database, CMS, upload service or CRM is connected         |
 
 ## Implemented
 
-- Full public website across **17 public routes** (`/` + 16 Phase 5 routes)
+- Public website across **27 public routes**. The project, sector and guide catalogs live in `src/lib`.
 - Centralized CMS-ready content layer in `src/lib/public-content.ts` & `src/lib/site-config.ts`
 - Per-page SEO metadata builder (`src/lib/seo.ts`), dynamic `sitemap.ts`, `robots.ts`
 - Reusable components: `PageHero`, `CaseStudyCard`, `SiteHeader`, `MobileNavigation`, `SiteFooter`, `SectionHeading`, `Button`, `Container`, `Skeleton`
@@ -42,11 +50,15 @@ The owner approved the [cinematic homepage](../docs/14-ui-ux-guidelines.md#cinem
 ## Not Yet Implemented
 
 - Interactive Contact / Get a Quote form submission & `/api/inquiries` Route Handler (Phase 6)
-- MongoDB Atlas connection, schemas, and `src/server/` services (Phase 7)
-- Admin authentication, RBAC, CMS dashboard, Media library, CRM pipeline, activity logs (Phases 8–10)
-- Verified case-study entries in `/portfolio` and articles in `/insights` (pending `PEN-003` & editorial content)
+- MongoDB Atlas connection and restricted persistence adapters
+- Live authentication, database-backed permissions, CMS dashboard, media library, CRM and persistent audit logs
+- Client-approved case studies, published outcomes, testimonials and the school project screenshot
 - Legal/business sign-off on `/privacy-policy`, `/terms`, and provisional contact details (`PEN-005`)
 
-## Next Action
+## Verification and release
 
-Review Phase 5 public pages and confirm remaining `PEN-*` / `ADR-102`–`104` items in [BLOCKERS.md](./BLOCKERS.md) before starting Phase 6 / Phase 7.
+The local production build and a clean installation passed the release command. The local Chromium sweep covered 27 URLs at 11 widths from 320 to 1920 pixels, canonical URLs, same-site links and fragments, image decoding and overflow. Keyboard, manual draft review, the four demo flows and the WebGL fallback have separate browser checks. No real message was sent. Local timing is not field performance.
+
+The current React, JSX accessibility and import plugins declare support through ESLint 9. The clean install warns that this major is out of support. Recheck their peer ranges together before upgrading. Do not force peer dependencies.
+
+Review this local revision and confirm outstanding business and storage decisions in [BLOCKERS.md](./BLOCKERS.md) before enabling persistence.

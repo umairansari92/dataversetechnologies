@@ -22,9 +22,9 @@ export default function ProcessPage() {
       >
         <div className="actions">
           <a className="action primary" href="#process">
-            See all five steps
+            See all seven steps
           </a>
-          <Link href="/portfolio" className="action">
+          <Link href="/interactive-demos" className="action">
             Try a demo
           </Link>
         </div>

@@ -79,13 +79,13 @@ export const siteConfig = {
   slogan: "Innovate. Automate. Accelerate.",
   positioning: "Web Development | AI Solutions | Business Automation",
   eyebrow: "Web Development · AI Solutions · Business Automation",
-  heroHeadline: "Web, AI and automation working as one.",
+  heroHeadline: "Build Smarter. Grow Faster. Stay Ahead.",
   heroSupportingText:
-    "We build websites, AI assistants and connected tools that take customers from their first question to a confirmed order.",
+    "We help businesses build modern digital experiences, develop intelligent software, and automate operations through practical technology and AI solutions.",
   coreMessage:
     "We don't just build digital products. We solve business problems through technology.",
   description:
-    "Founder-led digital solutions company delivering web development, AI solutions, and business automation for organizations in Pakistan and worldwide.",
+    "DataVerse Technologies is a founder-led company in Karachi, Pakistan. We build websites, custom software, AI assistants and automated workflows for businesses worldwide.",
   configuredUrl: resolveConfiguredSiteUrl(),
   founder: {
     name: "Umair",
@@ -107,9 +107,11 @@ export const siteConfig = {
 
 export const primaryNavigationLinks: readonly NavigationLink[] = [
   { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-  { label: "Our process", href: "/process" },
+  { label: "Solutions", href: "/industries" },
+  { label: "Our Work", href: "/portfolio" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

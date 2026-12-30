@@ -1,6 +1,6 @@
 .hero {
-  background: var(--color-brand-midnight, #0b1220);
-  color: var(--color-brand-white, #f8fafc);
+  background: var(--background);
+  color: var(--foreground);
   overflow: clip;
 }
 .intro {
@@ -21,7 +21,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid #ffffff30;
+  border-top: 1px solid var(--border);
 }
 .directory a {
   display: flex;
@@ -38,13 +38,13 @@
 }
 .directory a svg {
   margin-left: auto;
-  color: #a9bdd6;
+  color: var(--foreground-muted);
   transition:
     transform 0.25s,
     color 0.25s;
 }
 .directory a:is(:hover, :focus-visible) {
-  color: #7dd3fc;
+  color: var(--accent);
 }
 .directory a:is(:hover, :focus-visible) svg {
   color: inherit;
@@ -55,6 +55,7 @@
   outline-offset: -2px;
 }
 .stack {
+  filter: var(--illustration-filter);
   width: 119%;
   margin: -5% 0 -5% -8%;
   pointer-events: none;
@@ -113,7 +114,7 @@
     padding-block: 1.05rem;
   }
   .directory a:not(:last-child) {
-    border-bottom: 1px solid #ffffff20;
+    border-bottom: 1px solid var(--border);
     margin: 0;
   }
 }
@@ -159,8 +160,8 @@
   display: grid;
   gap: 1.25rem;
   justify-items: center;
-  background-color: #eaf0f8;
-  background-image: radial-gradient(#afc3dd95 0.8px, transparent 1px);
+  background-color: var(--background-secondary);
+  background-image: radial-gradient(var(--border) 0.8px, transparent 1px);
   background-size: 16px 16px;
   padding: 1.75rem clamp(1.2rem, 3vw, 3rem) 1.25rem;
   border-radius: 12px;
@@ -173,19 +174,19 @@
   gap: 0.5rem;
   font-size: 0.81rem;
   font-weight: 500;
-  color: #35465f;
+  color: var(--foreground-muted);
 }
 .demo figcaption span {
   height: 1px;
-  background-color: #a3b5ca;
+  background-color: var(--border);
   flex: 1;
 }
 .interface {
   width: min(100%, 25rem);
-  border: 1px solid #d3dfeb;
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1.4rem;
-  background: white;
+  background: var(--surface);
   box-shadow:
     0 12px 29px -15px #0d2f5636,
     0 2px 4px #0d2f5609;
@@ -194,7 +195,7 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
   padding-bottom: 1rem;
 }
 .exampleTitle h3 {
@@ -203,7 +204,7 @@
   font-weight: 700;
 }
 .exampleTitle > svg {
-  color: #2563eb;
+  color: var(--accent);
   flex-shrink: 0;
 }
 .booking {
@@ -215,8 +216,8 @@
 .option,
 .question {
   cursor: pointer;
-  color: #263a54;
-  border: 1px solid #8191a6;
+  color: var(--foreground-muted);
+  border: 1px solid var(--control-border);
   font-size: 0.84rem;
   min-height: 2.75rem;
   border-radius: 7px;
@@ -231,26 +232,26 @@
 }
 .option:hover,
 .question:hover {
-  background: #f1f5f9;
-  border-color: #2563eb;
+  background: var(--background-secondary);
+  border-color: var(--accent);
 }
 .option[aria-pressed="true"],
 .question[aria-pressed="true"] {
-  background: #eaf2ff;
-  color: #1748b5;
-  border-color: #2563eb;
+  background: var(--surface-elevated);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .option:focus-visible,
 .question:focus-visible,
 .nextLink:focus-visible {
-  outline: 2px solid #1d4ed8;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .nextLink {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #1d4ed8;
+  color: var(--accent);
   font-size: 0.9rem;
   font-weight: 500;
   min-height: 2.75rem;
@@ -269,7 +270,7 @@
   margin-right: 5%;
   padding: 0.7rem 1rem;
   min-height: 6.4rem;
-  background: #eff4fa;
+  background: var(--background-secondary);
   border-radius: 12px 12px 12px 3px;
   animation: reveal 0.28s ease-out;
 }
@@ -291,26 +292,26 @@
   top: calc(50% + 1.25rem);
   left: 1.2rem;
   height: calc(50% + 0.2rem);
-  border-left: 1px dashed #98a9c1;
+  border-left: 1px dashed var(--control-border);
 }
 .workflow li > svg:first-child {
   width: 2.4rem;
   height: 2.4rem;
   padding: 0.6rem;
   flex-shrink: 0;
-  color: #354962;
-  background: #eef2f8;
+  color: var(--foreground-muted);
+  background: var(--background-secondary);
   border-radius: 50%;
 }
 .workflow li > svg:last-child {
   margin-left: auto;
-  color: #2563eb;
+  color: var(--accent);
   flex-shrink: 0;
   animation: reveal 0.32s backwards;
 }
 .workflow[data-complete="true"] li > svg:first-child {
-  background: #e5f1ff;
-  color: #1d4ed8;
+  background: var(--surface-elevated);
+  color: var(--accent);
 }
 .workflow li:nth-child(2) > svg:last-child {
   animation-delay: 0.2s;

@@ -6,11 +6,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/admin/", "/api/"],
+        ...(process.env.VERCEL_ENV === "preview"
+          ? { disallow: "/" }
+          : { allow: "/", disallow: ["/admin", "/api/"] }),
       },
     ],
-    ...(siteConfig.configuredUrl
+    ...(process.env.VERCEL_ENV !== "preview" && siteConfig.configuredUrl
       ? { sitemap: `${siteConfig.configuredUrl}/sitemap.xml` }
       : {}),
   };

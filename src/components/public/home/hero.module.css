@@ -2,14 +2,14 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: radial-gradient(ellipse 46% 83% at 78% 49%, #17276066, transparent 83%);
+  background: radial-gradient(ellipse 46% 83% at 78% 49%, var(--wash), transparent 83%);
 }
 .hero:before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: radial-gradient(#9cbfff40 0.75px, transparent 1px);
+  background-image: radial-gradient(var(--border) 0.75px, transparent 1px);
   background-size: 25px 25px;
   mask-image: radial-gradient(ellipse 45% 90% at 78% 50%, black, transparent);
 }
@@ -90,7 +90,7 @@
 .canvas[data-ready="true"] {
   opacity: 1;
 }
-.scene:has(.canvas[data-ready="true"]) .poster {
+.scene:not([data-scene="world"]):has(.canvas[data-ready="true"]) .poster {
   opacity: 0;
 }
 .interaction {
@@ -111,7 +111,7 @@
 }
 .strip {
   border-top: 1px solid var(--border);
-  background: #0a0f1b;
+  background: var(--background-secondary);
 }
 .strip ul {
   display: flex;
@@ -124,13 +124,13 @@
 .strip li {
   font: 600 clamp(0.95rem, 1.3vw, 1.24rem)/1.4 var(--font-display);
   letter-spacing: -0.03em;
-  color: #c1cada;
+  color: var(--foreground-muted);
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 .strip svg {
-  color: #91a6c6;
+  color: var(--accent);
   width: 1.4em;
   height: 1.4em;
 }
@@ -157,7 +157,11 @@
     margin-top: 0.2rem;
   }
   .hero {
-    background: radial-gradient(ellipse 95% 45% at 50% 77%, #17276066, transparent 95%);
+    background: radial-gradient(
+      ellipse 95% 45% at 50% 77%,
+      var(--wash),
+      transparent 95%
+    );
   }
   .hero:before {
     mask-image: linear-gradient(transparent 40%, black);
@@ -195,4 +199,34 @@
   to {
     clip-path: inset(0);
   }
+}
+
+.scene[data-scene="world"] {
+  aspect-ratio: 3/2;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 9%, #000 95%, transparent),
+    linear-gradient(transparent, #000 6%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+.scene[data-scene="world"]:before {
+  display: none;
+}
+.scene[data-scene="world"] .canvas {
+  width: 66.667%;
+  left: 16.667%;
+  top: -6.5%;
+  mask-image: linear-gradient(145deg, black 63%, transparent 69%);
+}
+.lid {
+  position: absolute;
+  left: 69.9%;
+  top: 64.3%;
+  width: 7%;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(-9deg) skewX(-20deg);
+  filter: brightness(1.24);
+}
+
+.scene:not([data-scene="world"]) :is(.poster, .canvas) {
+  filter: var(--illustration-filter);
 }

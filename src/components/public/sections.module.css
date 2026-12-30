@@ -3,7 +3,7 @@
   position: relative;
   overflow: clip;
   isolation: isolate;
-  background: radial-gradient(ellipse 55% 135% at 85% 40%, #15214192, transparent);
+  background: radial-gradient(ellipse 55% 135% at 85% 40%, var(--wash), transparent);
 }
 .banner {
   padding-block: clamp(4rem, 7vw, 7.8rem);
@@ -17,7 +17,7 @@
   background: repeating-radial-gradient(
     ellipse 38% 160% at 98% 165%,
     transparent 0 22px,
-    #839fff30 23px,
+    var(--border) 23px,
     transparent 24px
   );
   mask-image: linear-gradient(110deg, transparent 48%, #000 98%);
@@ -38,7 +38,7 @@
   margin-block: -14%;
 }
 .finish {
-  background-color: #0c1121;
+  background-color: var(--background-secondary);
 }
 .finish h2 {
   max-width: 18ch;
@@ -108,9 +108,9 @@
     box-shadow var(--speed);
 }
 .timeline > li[data-active] > span {
-  background: #205aca;
-  color: #fff;
-  box-shadow: 0 0 24px #3e83ff44;
+  background: var(--foreground);
+  color: var(--background);
+  box-shadow: 0 0 24px var(--wash);
   border-color: var(--primary);
 }
 .timeline h3 {

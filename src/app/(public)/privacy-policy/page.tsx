@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
       <section className="band paper">
         <Container>
           <div className="max-w-4xl space-y-10 text-[1.05rem] leading-relaxed">
-            <div className="border-l-2 border-blue-600 pl-5 text-sm leading-relaxed">
+            <div className="border-accent border-l-2 pl-5 text-sm leading-relaxed">
               <strong>Notice:</strong> This is a preliminary draft prepared during
               website development. Business owner and legal review (including final
               contact email, retention schedule, and analytics disclosures) is required
@@ -41,6 +41,12 @@ export default function PrivacyPolicyPage() {
                 receive the contact details and project information you voluntarily
                 provide (such as your name, email address, company name, and project
                 requirements).
+              </p>
+              <p className="text-ink-secondary">
+                When you switch themes, we save your color preference in a first-party
+                cookie for up to one year. It contains only your choice of charcoal or
+                muted green. You can switch colors again or clear the cookie in your
+                browser.
               </p>
             </div>
 

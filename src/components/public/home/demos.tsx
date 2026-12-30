@@ -7,7 +7,7 @@ import { PreviewDialog } from "./preview-dialog";
 import styles from "./demos.module.css";
 
 const choiceStyle =
-  "rounded-xl border border-white/20 px-3 py-2.5 text-sm hover:bg-white/10 aria-pressed:border-sky-300 aria-pressed:bg-sky-400/10";
+  "rounded-xl border border-foreground/20 px-3 py-2.5 text-sm hover:bg-foreground/10 aria-pressed:border-accent aria-pressed:bg-accent/10";
 const colors = [
   { label: "Indigo", hex: "#5343b6" },
   { label: "Forest", hex: "#19624f" },
@@ -83,7 +83,7 @@ function ResumeDemo() {
   const [color, setColor] = useState<string>(colors[0].hex);
   return (
     <>
-      <p className="mb-6 text-slate-300">
+      <p className="text-detail mb-6">
         Try different layouts and colors on a sample resume.
       </p>
       <div className="grid items-start gap-5 sm:grid-cols-[1fr_2fr]">
@@ -109,7 +109,7 @@ function ResumeDemo() {
               {colors.map((accent) => (
                 <button
                   key={accent.hex}
-                  className="grid size-9 place-items-center rounded-full border border-white/40"
+                  className="border-foreground/40 grid size-9 place-items-center rounded-full border"
                   style={{ backgroundColor: accent.hex }}
                   aria-label={accent.label}
                   aria-pressed={color === accent.hex}
@@ -127,7 +127,7 @@ function ResumeDemo() {
             layout === "Classic" && styles.classic,
             layout === "Compact" && styles.compact,
           )}
-          style={{ ["--accent" as string]: color }}
+          style={{ ["--resume-accent" as string]: color }}
         >
           <SampleResume />
         </div>
@@ -154,7 +154,7 @@ function FarmDemo() {
         : [];
   return (
     <>
-      <p className="mb-5 text-slate-300">
+      <p className="text-detail mb-5">
         Booking assistant simulation. These listings are examples and no visit will be
         booked.
       </p>
@@ -167,7 +167,7 @@ function FarmDemo() {
       />
       <div aria-live="polite">
         {visit.length > 0 && (
-          <p className="mb-3 ml-auto w-fit rounded-2xl bg-blue-700 px-4 py-3">
+          <p className="bg-surface mb-3 ml-auto w-fit rounded-2xl px-4 py-3">
             {visit.join(" · ")}
           </p>
         )}
@@ -185,7 +185,7 @@ function FarmDemo() {
         ))}
       </div>
       {visit.length > 0 && (
-        <div className="mt-4 flex gap-5 text-sm text-sky-300">
+        <div className="text-accent mt-4 flex gap-5 text-sm">
           <button
             className="py-2 hover:underline"
             onClick={() => setVisit(visit.slice(0, -1))}
@@ -214,10 +214,10 @@ export function ProjectDemo({ kind }: { kind: "resume" | "farm" }) {
       >
         {isResume ? <ResumeCover /> : <FarmCover />}
         <span className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <span className="font-display text-xl font-semibold tracking-tight group-hover:text-sky-300">
+          <span className="font-display group-hover:text-accent text-xl font-semibold tracking-tight">
             {title}
           </span>
-          <span className="text-sm text-slate-300">
+          <span className="text-detail text-sm">
             {isResume ? "Resume builder" : "AI booking assistant"}
           </span>
         </span>

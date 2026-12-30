@@ -6,6 +6,7 @@ import type { ModelName } from "./animate-knot";
 import styles from "./hero.module.css";
 
 const descriptions = {
+  world: "A globe connecting a laptop, code and business reports",
   ribbon: "Three loops of blue glass around a shared core",
   "web-development": "Connected layers of a web application",
   "ai-solutions": "A network of connected points around a core",
@@ -29,9 +30,21 @@ export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
     const reduce = matchMedia("(prefers-reduced-motion:reduce)");
     let controller: AbortController | undefined;
     let visible = false;
-    const followPreference = () => setPlaying(!reduce.matches);
+    const followPreference = () => {
+      setPlaying(!reduce.matches);
+      sync();
+    };
     const sync = () => {
       const shouldRender = visible && !document.hidden;
+      if (shouldRender && reduce.matches && !requested) {
+        controller?.abort();
+        controller = undefined;
+        player.current = undefined;
+        setReady(false);
+        setLoading(false);
+        setOptIn(false);
+        return;
+      }
       if (shouldRender && !controller) {
         setPlaying((current) => current ?? !reduce.matches);
         const current = new AbortController();
@@ -115,16 +128,26 @@ export function HeroMotion({ name = "ribbon" }: { name?: ModelName }) {
       <picture>
         <source media="(max-width: 700px)" srcSet={"/scenes/" + name + "-small.webp"} />
         <Image
-          width={960}
-          height={960}
+          width={name === "world" ? 1536 : 960}
+          height={name === "world" ? 1024 : 960}
           src={"/scenes/" + name + ".webp"}
-          alt={ready ? "" : descriptions[name]}
+          alt={ready && name !== "world" ? "" : descriptions[name]}
           className={styles.poster}
           unoptimized
-          fetchPriority={name === "ribbon" ? "high" : "auto"}
-          loading={name === "ribbon" ? "eager" : "lazy"}
+          fetchPriority={name === "ribbon" || name === "world" ? "high" : "auto"}
+          loading={name === "ribbon" || name === "world" ? "eager" : "lazy"}
         />
       </picture>
+      {name === "world" && (
+        <Image
+          width={84}
+          height={58}
+          src="/home/dataverse.svg"
+          alt=""
+          unoptimized
+          className={styles.lid}
+        />
+      )}
       <canvas
         ref={target}
         className={styles.canvas}

@@ -1,45 +1,42 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createServer } from "node:http";
-import { once } from "node:events";
-import { after, before, test } from "node:test";
-import next from "next";
+import { test } from "node:test";
+import { origin, pageHtml } from "./site.mjs";
+const homepage = await pageHtml("/");
+const contact = await pageHtml("/contact");
+const about = await pageHtml("/about");
 
-const webApplication = next({ dev: false, hostname: "127.0.0.1" });
-const server = createServer(webApplication.getRequestHandler());
-let origin;
-before(async () => {
-  await webApplication.prepare();
-  server.listen(0, "127.0.0.1");
-  await once(server, "listening");
-  origin = "http://127.0.0.1:" + server.address().port;
-});
-after(async () => {
-  server.close();
-  await webApplication.close();
-});
-
-test("The build includes the inquiry fields, five milestones, four scene posters and sample tools", () => {
-  const homepage = readFileSync(".next/server/app/index.html", "utf8");
-  assert.equal(homepage.match(/<h1\b/g)?.length, 1);
+test("The public site includes seven milestones, the inquiry, five posters and the sample tools", async () => {
+  assert.ok((await pageHtml("/portfolio")).includes('id="lab"'));
+  assert.ok(contact.includes('id="faq"'));
+  assert.doesNotMatch(homepage, /id="lab"|Book a studio tour/);
+  let position = -1;
   for (const id of [
-    "lab",
+    "hero-heading",
     "services",
+    "solutions",
     "work",
     "about",
-    "industries",
     "process",
-    "faq",
+    "industries",
+    "insights",
     "contact",
-  ])
-    assert.ok(homepage.includes('id="' + id + '"'));
+  ]) {
+    const nextPosition = homepage.indexOf('id="' + id + '"');
+    assert.ok(nextPosition > position, id);
+    position = nextPosition;
+  }
+  assert.equal(homepage.match(/<h1\b/g)?.length, 1);
   for (const name of [
+    "world",
     "ribbon",
     "web-development",
     "ai-solutions",
     "business-automation",
   ]) {
-    assert.ok(homepage.includes('data-scene="' + name + '"'));
+    assert.ok(
+      (name === "ribbon" ? about : homepage).includes('data-scene="' + name + '"'),
+    );
     const poster = readFileSync("public/scenes/" + name + ".webp");
     assert.equal(poster.toString("ascii", 8, 12), "WEBP");
     assert.ok(poster.length < 250 * 1024);
@@ -52,24 +49,26 @@ test("The build includes the inquiry fields, five milestones, four scene posters
     "budget",
     "description",
   ])
-    assert.ok(homepage.includes('name="' + field + '"'));
+    assert.ok(contact.includes('name="' + field + '"'));
   for (const label of [
-    "Discovery and consultation",
-    "Strategy and planning",
-    "Design and development",
-    "Testing and quality assurance",
-    "Deployment and support",
+    "Discovery",
+    "Planning",
+    "Design",
+    "Development",
+    "Testing",
+    "Launch",
+    "Support",
   ])
     assert.ok(homepage.includes(label));
 });
 
-test("Scene posters render without a toolbar or an active control before 3D loads", () => {
+test("Scene posters render without a toolbar or an active control before 3D loads", async () => {
   for (const [route, count] of [
-    ["index", 4],
+    ["", 4],
     ["services", 3],
     ["about", 1],
   ]) {
-    const page = readFileSync(".next/server/app/" + route + ".html", "utf8");
+    const page = await pageHtml("/" + route);
     const scenes = Array.from(
       page.matchAll(/<div [^>]*data-scene="[^"]+">([\s\S]*?)<\/div>/g),
     );
@@ -146,4 +145,73 @@ test("Repeated submissions share a bounded request limit", async () => {
   }
   assert.equal(response.status, 429);
   assert.equal(response.headers.get("retry-after"), "60");
+});
+
+test("Every rendered page has a fresh nonce and restrictive script policy", async () => {
+  const nonces = new Set();
+  for (const path of ["/", "/", "/services", "/portfolio/nikhaar"]) {
+    const response = await fetch(origin + path);
+    const policy = response.headers.get("content-security-policy");
+    const nonce = policy?.match(/'nonce-([^']+)'/)?.[1];
+    assert.ok(nonce);
+    assert.match(policy, /frame-ancestors 'none'/);
+    assert.doesNotMatch(
+      policy.split(";").find((segment) => segment.includes("script-src ")),
+      /unsafe-inline|unsafe-eval/,
+    );
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(response.headers.get("x-frame-options"), "DENY");
+    const markup = await response.text();
+    assert.ok(markup.includes('nonce="' + nonce + '"'));
+    assert.ok(!nonces.has(nonce));
+    nonces.add(nonce);
+  }
+});
+
+test("Projects and insights have working public detail pages and unique titles", async () => {
+  const titles = new Set();
+  for (const [directory, count] of [
+    ["portfolio", 4],
+    ["insights", 5],
+  ]) {
+    const paths = new Set(
+      Array.from(
+        homepage.matchAll(new RegExp('href="(/' + directory + '/[a-z-]+)"', "g")),
+        (link) => link[1],
+      ),
+    );
+    assert.equal(paths.size, count);
+    for (const path of paths) {
+      const page = await pageHtml(path);
+      assert.equal(page.match(/<h1\b/g)?.length, 1);
+      const title = page.match(/<title>(.*?)<\/title>/)?.[1];
+      assert.ok(title && !titles.has(title));
+      titles.add(title);
+      assert.ok(page.includes('href="/contact"'));
+    }
+  }
+});
+
+test("There is no public upload or private data endpoint", async () => {
+  const response = await fetch(origin + "/api/admin/media", { method: "POST" });
+  assert.ok([404, 405].includes(response.status));
+});
+
+test("Theme cookies select a complete server-rendered palette and default to charcoal", async () => {
+  for (const [preference, expected] of [
+    ["sage", "sage"],
+    ["charcoal", "charcoal"],
+    ["invalid", "charcoal"],
+    ["", "charcoal"],
+  ]) {
+    const response = await fetch(origin + "/", {
+      headers: { cookie: "dv-theme=" + preference },
+    });
+    const markup = await response.text();
+    assert.equal(response.status, 200);
+    assert.ok(markup.includes('data-theme="' + expected + '"'));
+    assert.match(markup, /Switch to muted green/);
+    assert.match(markup, /Switch to charcoal/);
+    assert.doesNotMatch(response.headers.get("cache-control") ?? "", /\bpublic\b/);
+  }
 });

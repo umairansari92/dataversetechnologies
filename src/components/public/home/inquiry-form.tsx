@@ -44,7 +44,7 @@ function Review({ draft, edit }: { draft: string; edit: () => void }) {
         also copy the text below.
       </p>
       <p
-        className="my-5 max-h-[32dvh] overflow-auto rounded-xl border border-white/20 bg-white/5 p-5 [overflow-wrap:anywhere] whitespace-pre-wrap"
+        className="border-foreground/20 bg-foreground/5 my-5 max-h-[32dvh] overflow-auto rounded-xl border p-5 [overflow-wrap:anywhere] whitespace-pre-wrap"
         tabIndex={0}
       >
         {draft}
@@ -225,7 +225,7 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
             );
           })}
         </fieldset>
-        <p className="my-4 text-sm leading-relaxed text-slate-400">
+        <p className="text-muted my-4 text-sm leading-relaxed">
           We check the draft on our server without saving it. You send it yourself.
           Leave out passwords and sensitive details.{" "}
           <Link href="/privacy-policy" className="underline">
@@ -233,7 +233,7 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
           </Link>
         </p>
         {warning && (
-          <p role="alert" className="mb-4 text-rose-200">
+          <p role="alert" className="text-error mb-4">
             {warning}{" "}
             <a
               className="underline"

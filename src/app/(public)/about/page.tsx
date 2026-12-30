@@ -18,7 +18,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About DataVerse"
         title="Software built around the way you work."
-        description="DataVerse Technologies is a founder-led software studio in Pakistan. We build websites, AI assistants and business systems for teams around the world."
+        description="DataVerse Technologies is a founder-led software company in Karachi, Pakistan. We build websites, AI assistants and business systems for teams around the world."
         model="ribbon"
       >
         <div className="actions">

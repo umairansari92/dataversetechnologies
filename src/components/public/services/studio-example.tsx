@@ -62,7 +62,7 @@ function StudioCalendar() {
       <div className={styles.exampleTitle}>
         <CalendarDays size={20} aria-hidden="true" />
         <h3>Book a studio tour</h3>
-        <span className="ml-auto flex items-center gap-1.5 text-sm text-slate-600">
+        <span className="text-detail ml-auto flex items-center gap-1.5 text-sm">
           <Clock3 size={15} aria-hidden="true" />
           30 min
         </span>
@@ -87,7 +87,7 @@ function StudioCalendar() {
         ) : (
           <>
             <div role="group" aria-label="Tour day in April">
-              <p className="mb-3 text-sm font-medium text-slate-600">April</p>
+              <p className="text-detail mb-3 text-sm font-medium">April</p>
               <div className="grid grid-cols-5 gap-2">
                 {days.map((choice) => (
                   <button
@@ -161,7 +161,7 @@ function StudioAssistant() {
         aria-live="polite"
         aria-atomic="true"
       >
-        <p className="bg-brand-navy self-end rounded-xl rounded-br-sm px-4 py-2 text-white">
+        <p className="bg-brand-navy text-foreground self-end rounded-xl rounded-br-sm px-4 py-2">
           {question.prompt}
         </p>
         <p key={question.prompt} className={styles.reply}>
@@ -239,7 +239,7 @@ function StudioWorkflow() {
             <ActionIcon size={20} aria-hidden="true" />
             <div>
               <p className="font-semibold">{title}</p>
-              <p className="text-sm text-slate-600">{detail}</p>
+              <p className="text-detail text-sm">{detail}</p>
             </div>
             {hasRun && <Check size={18} aria-hidden="true" />}
           </li>
@@ -285,7 +285,7 @@ export function StudioExample({ division }: { division: ServiceDivisionId }) {
           }
         />
       </div>
-      <p className="text-center text-xs leading-relaxed text-slate-600">
+      <p className="text-detail text-center text-xs leading-relaxed">
         {division === "web-development"
           ? "Simulation only. No real booking is made."
           : division === "ai-solutions"
