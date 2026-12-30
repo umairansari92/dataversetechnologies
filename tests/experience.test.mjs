@@ -210,6 +210,7 @@ test("Theme cookies select a complete server-rendered palette and default to cha
     const markup = await response.text();
     assert.equal(response.status, 200);
     assert.ok(markup.includes('data-theme="' + expected + '"'));
+    assert.match(markup, /<html[^>]*data-theme-effect="dissolve"/);
     assert.match(markup, /Switch to muted green/);
     assert.match(markup, /Switch to charcoal/);
     assert.doesNotMatch(response.headers.get("cache-control") ?? "", /\bpublic\b/);

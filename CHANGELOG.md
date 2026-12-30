@@ -4,6 +4,11 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## Theme cross-dissolve, 2026-12-31
+
+- The shared header now switches between charcoal and muted green with a 1000 ms cross-dissolve. The saved preference still applies before the first render. Reduced motion and forced colors skip the animation.
+- Separated the two words in the brand link so its visible text matches its accessible name.
+
 ## Continuous Earth rotation, 2026-12-30
 
 - Replaced the rocking globe with continuous eastward rotation at 1.53 degrees per second. The map resumes at its last longitude after scrolling away. The laptop and icons stay still.

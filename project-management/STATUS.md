@@ -1,5 +1,9 @@
 # Project Status — DataVerse Technologies
 
+**Theme cross-dissolve approved for production, 2026-12-31**
+
+The owner approved version B with a 1000 ms cross-dissolve for the shared header. The circular reveal remains inactive. No changes to the globe, forms, cookies or hosting configuration are required.
+
 **Continuous Earth rotation approved for production, 2026-12-30**
 
 The homepage globe now turns eastward at a steady 1.53 degrees per second in both themes and resumes at the same longitude after scrolling. The laptop and icons stay fixed. The existing pause control, reduced motion setting and still image fallback remain available.
