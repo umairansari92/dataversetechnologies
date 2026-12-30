@@ -4,6 +4,10 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## Continuous Earth rotation, 2026-12-30
+
+- Replaced the rocking globe with continuous eastward rotation at 1.53 degrees per second. The map resumes at its last longitude after scrolling away. The laptop and icons stay still.
+
 ## Homepage globe, 2026-12-30
 
 - Added a slow turn to the homepage globe while the laptop stays in place. The globe shares the existing pause, visibility and reduced motion controls. Corrected the initial frame size when the scene loads or resizes.

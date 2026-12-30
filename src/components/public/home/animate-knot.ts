@@ -1,8 +1,11 @@
-import { Scene, PerspectiveCamera, WebGLRenderer } from "three";
+import { Scene, PerspectiveCamera, OrthographicCamera, WebGLRenderer } from "three";
 import { release, ribbon } from "./knot-renderer";
 import type { ServiceDivisionId } from "@/lib/site-config";
 
 export type ModelName = "ribbon" | "world" | ServiceDivisionId;
+
+// Resume at the same longitude when the hero scrolls back into view.
+const globeTime = new WeakMap<HTMLCanvasElement, number>();
 
 // The renderer is shared even when the edges of two sections are in view.
 // The visible canvases retain the last frame while paused or offscreen.
@@ -35,7 +38,6 @@ function relinquish() {
 
 export async function animateKnot(
   canvas: HTMLCanvasElement,
-  poster: HTMLImageElement,
   control: HTMLButtonElement,
   gl: WebGL2RenderingContext,
   software: boolean,
@@ -47,13 +49,16 @@ export async function animateKnot(
     software ||
     matchMedia("(max-width:700px)").matches ||
     navigator.hardwareConcurrency <= 4;
-  if (name === "world") await poster.decode();
   const target = canvas.getContext("2d");
   if (!target || signal.aborted) return;
   const engine = acquire(gl);
 
   const scene = new Scene();
-  const camera = new PerspectiveCamera(38, 1, 0.1, 30);
+  // Preserve the size and proportions of the illustrated globe at all longitudes.
+  const camera =
+    name === "world"
+      ? new OrthographicCamera(-2.66, 2.66, 2.66, -2.66, 0.1, 30)
+      : new PerspectiveCamera(38, 1, 0.1, 30);
   camera.position.z = 8;
   // Wait for the GPU to finish before copying the frame. Reading directly
   // after render can stall the main thread on slower graphics processors.
@@ -61,7 +66,7 @@ export async function animateKnot(
   let ready = false,
     dirty = true;
   let frame = 0,
-    seconds = 0,
+    seconds = globeTime.get(canvas) ?? 0,
     last = 0,
     angle = 0,
     tilt = 0,
@@ -99,6 +104,7 @@ export async function animateKnot(
     "abort",
     () => {
       stop();
+      if (name === "world") globeTime.set(canvas, seconds);
       size.disconnect();
       release(scene);
       relinquish();
@@ -107,7 +113,7 @@ export async function animateKnot(
   );
   const sculpture =
     name === "world"
-      ? (await import("./network")).network(compact, poster)
+      ? await import("./network").then(({ network }) => network(compact))
       : name === "ribbon"
         ? await ribbon(compact)
         : (await import("../services/models")).createDivision(name, compact);
@@ -245,7 +251,7 @@ export async function animateKnot(
         tilt += vertical * 0.008;
         drag.left = event.clientX;
         drag.top = event.clientY;
-      } else if (playing && event.pointerType === "mouse") {
+      } else if (playing && name !== "world" && event.pointerType === "mouse") {
         hover = (event.offsetX / control.clientWidth - 0.5) * 0.26;
       } else return;
       requestRender();

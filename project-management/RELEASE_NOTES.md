@@ -1,5 +1,9 @@
 # Release Notes
 
+## Continuous Earth rotation (2026-12-30)
+
+The owner approved `fix/continuous-earth-rotation`. The globe rotates eastward around a fixed axis using a local map. Check the map, pause and resume, both themes and the still fallback. The automated test checks the direction and speed over two full turns. No dependency, environment, API or database changes are required. The previous production deployment at `a7298b5` is the rollback target.
+
 ## Homepage globe (2026-12-30)
 
 The owner approved the preview on `feat/gentle-globe-motion`. The globe follows a 22 second cycle using the existing Three.js renderer and responsive artwork. The first frame now uses the measured canvas size. Check motion, tap to pause and resume, both themes and the still fallback after deployment. No dependencies, environment variables, database or API changes are required. The previous deployment of `73c50bd` remains the rollback target.
