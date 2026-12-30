@@ -4,6 +4,10 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## Synchronized theme colors, 2026-12-31
+
+- Removed the abrupt text color change halfway through the 1000 ms theme switch. Headings, controls and backgrounds now dissolve together. Browsers without native view transitions animate the shared palette.
+
 ## Theme cross-dissolve, 2026-12-31
 
 - The shared header now switches between charcoal and muted green with a 1000 ms cross-dissolve. The saved preference still applies before the first render. Reduced motion and forced colors skip the animation.

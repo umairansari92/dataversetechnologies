@@ -111,7 +111,7 @@ export function toggleTheme(button: HTMLButtonElement) {
   }
 
   root.dataset.themeReveal = circular ? "fallback" : "fade";
-  const animationName = circular ? "theme-ripple" : "theme-veil";
+  const animationName = circular ? "theme-ripple" : "theme-ink";
   applyTheme(theme);
   root.addEventListener(
     "animationend",

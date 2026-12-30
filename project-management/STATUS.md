@@ -1,5 +1,9 @@
 # Project Status — DataVerse Technologies
 
+**Synchronized theme colors approved for production, 2026-12-31**
+
+The owner approved the right-hand preview on `fix/sync-theme-dissolve`. The page, controls and text now share a single 1000 ms cross-dissolve. This supersedes the midpoint switch in the earlier release.
+
 **Theme cross-dissolve approved for production, 2026-12-31**
 
 The owner approved version B with a 1000 ms cross-dissolve for the shared header. The circular reveal remains inactive. No changes to the globe, forms, cookies or hosting configuration are required.

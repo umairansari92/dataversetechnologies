@@ -7,6 +7,7 @@
 :root {
   --reveal-time: 900ms;
   --dissolve-time: 1000ms;
+  --dissolve-ease: cubic-bezier(0.38, 0.06, 0.62, 0.94);
   --reveal-ease: cubic-bezier(0.36, 0.1, 0.32, 1);
   --reveal-feather: clamp(12px, 1.55vmax, 28px);
   --reveal-origin: var(--reveal-x) var(--reveal-y);
@@ -37,17 +38,30 @@
     );
     animation: theme-unfold var(--reveal-time) var(--reveal-ease) both;
   }
-  /* Fade the new surface over the full old frame. Their visible weights
-     always add up to one, so the document canvas never flashes through. */
+  /* One continuous opacity curve for the entire incoming page. The old
+     snapshot stays opaque so the document canvas cannot show through. */
   :root[data-theme-reveal="dissolve"]::view-transition-new(root) {
-    animation: theme-dissolve var(--dissolve-time) ease-in both;
+    animation: theme-dissolve var(--dissolve-time) var(--dissolve-ease) both;
+  }
+  /* Ink and paper swap colors. Soften only the outgoing snapshot near the
+     crossover so the letter edges survive the otherwise equal blend. */
+  :root[data-theme-reveal="dissolve"]::view-transition-old(root) {
+    animation: theme-defocus var(--dissolve-time) ease-in-out both;
   }
   :root[data-theme-reveal="dissolve"]::view-transition-image-pair(root) {
-    animation: theme-exposure var(--dissolve-time) ease-in both;
+    background-color: var(--foreground);
   }
-  /* Keep contrast intact without snapshots. Fade a single veil while a
-     translucent circle clears it, instead of tweening every text node. */
-  :root[data-theme-reveal="fade"]::before,
+  /* Interpolate the shared color tokens once, including gradient stops. */
+  :root[data-theme-reveal="fade"] {
+    transition-property:
+      --background, --foreground, --background-secondary, --surface, --surface-elevated,
+      --foreground-muted, --muted, --accent, --primary, --secondary, --border,
+      --control-border, --error, --art-filter, --art-blend;
+    transition-behavior: allow-discrete;
+    transition-duration: var(--dissolve-time);
+    transition-timing-function: var(--dissolve-ease);
+    animation: theme-ink var(--dissolve-time) ease-in-out both;
+  }
   :root[data-theme-reveal="fallback"]::before,
   :root[data-theme-reveal="fallback"]::after {
     position: fixed;
@@ -57,9 +71,6 @@
     pointer-events: none;
     background: var(--foreground);
     animation: theme-veil var(--reveal-time) var(--reveal-ease) both;
-  }
-  :root[data-theme-reveal="fade"]::before {
-    animation-duration: var(--dissolve-time);
   }
   :root[data-theme-reveal="fallback"]::after {
     z-index: 2147483647;
@@ -96,43 +107,117 @@
   }
 }
 
-/* Charcoal and sage trade places. An equal blend would hide every letter.
-   Bridge that point with matched surface tones and keep the ink distinct. */
-:root[data-theme-reveal="dissolve"] {
-  --lift: brightness(1.282) contrast(0.78);
-  --shade: brightness(0.82) contrast(1.22);
-  --exit-tone: var(--lift);
-  --entry-tone: var(--shade);
-}
-:root[data-theme-reveal="dissolve"][data-theme="charcoal"] {
-  --exit-tone: var(--shade);
-  --entry-tone: var(--lift);
-}
 @keyframes theme-dissolve {
   from {
     opacity: 0;
-  }
-  49.99% {
-    opacity: 0.335;
-  }
-  50% {
-    opacity: 0.665;
-    animation-timing-function: ease-out;
   }
   to {
     opacity: 1;
   }
 }
-@keyframes theme-exposure {
-  from,
-  to {
-    filter: brightness(1) contrast(1);
+
+@keyframes theme-defocus {
+  0%,
+  32%,
+  72%,
+  100% {
+    filter: blur(0);
   }
-  49.99% {
-    filter: var(--exit-tone);
+  52% {
+    filter: blur(2.5px);
+  }
+}
+
+/* The illustration uses discrete blend modes. Change them while it is
+   faded out so it never switches ahead of the surrounding colors. */
+@property --art-opacity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@keyframes theme-ink {
+  0%,
+  100% {
+    --art-opacity: 1;
+  }
+  0%,
+  33%,
+  67%,
+  100% {
+    text-shadow: none;
   }
   50% {
-    filter: var(--entry-tone);
-    animation-timing-function: ease-out;
+    --art-opacity: 0;
+    text-shadow:
+      0 0 1px var(--charcoal),
+      0 0 3px color-mix(in srgb, var(--charcoal) 65%, transparent);
   }
+}
+
+/* Typed colors let the fallback tween theme tokens on the root instead
+   of creating a separate transition for each element on a long page. */
+@property --background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --background-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --surface-elevated {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --foreground-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --control-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --error {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
 }
