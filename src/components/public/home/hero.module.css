@@ -70,6 +70,7 @@
 }
 .scene:before {
   position: absolute;
+  pointer-events: none;
   inset: -10% -5%;
   background: var(--gradient-glow);
   z-index: -1;

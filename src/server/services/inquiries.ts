@@ -5,6 +5,7 @@ import { checkInquiry, limits } from "@/lib/inquiry";
 const draftSchema = z.strictObject({
   fullName: z.string().max(limits.fullName),
   email: z.string().max(limits.email),
+  mobileNumber: z.string().max(limits.mobileNumber).default(""),
   company: z.string().max(limits.company),
   interest: z.string().max(limits.interest),
   budget: z.string().max(limits.budget),

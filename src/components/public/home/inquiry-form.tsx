@@ -19,11 +19,24 @@ import {
 import styles from "./inquiry.module.css";
 
 const fields = [
-  { key: "fullName", title: "Full name", auto: "name" },
-  { key: "email", title: "Business email", auto: "email" },
-  { key: "company", title: "Company name", auto: "organization" },
+  { key: "fullName", title: "Full name", type: "text", auto: "name" },
+  { key: "email", title: "Business email", type: "email", auto: "email" },
+  {
+    key: "mobileNumber",
+    title: "Mobile number",
+    type: "tel",
+    auto: "tel",
+    optional: true,
+  },
+  {
+    key: "company",
+    title: "Company name",
+    type: "text",
+    auto: "organization",
+    optional: true,
+  },
   { key: "interest", title: "Service interest", choices: interests },
-  { key: "budget", title: "Project budget (USD)", choices: budgets },
+  { key: "budget", title: "Budget (USD)", choices: budgets, optional: true },
   { key: "description", title: "Project description" },
 ] as const;
 
@@ -174,7 +187,7 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
           <legend className="sr-only">Project inquiry</legend>
           {fields.map((field) => {
             const { key, title } = field;
-            const optional = key === "company" || key === "budget";
+            const optional = "optional" in field && field.optional;
             const common = {
               name: key,
               id: prefix + key,
@@ -185,9 +198,7 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
             return (
               <div
                 key={key}
-                className={
-                  key === "description" || key === "budget" ? styles.wide : undefined
-                }
+                className={key === "description" ? styles.wide : undefined}
               >
                 <label htmlFor={common.id}>
                   {title}
@@ -215,7 +226,7 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
                 ) : (
                   <input
                     {...common}
-                    type={key === "email" ? "email" : "text"}
+                    type={field.type}
                     autoComplete={field.auto}
                     maxLength={limits[key]}
                   />
