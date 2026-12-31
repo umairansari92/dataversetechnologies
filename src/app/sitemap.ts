@@ -6,7 +6,6 @@ import { coreServices, siteConfig } from "@/lib/site-config";
 const staticPublicRoutes = [
   "",
   "/about",
-  "/founder",
   "/services",
   "/interactive-demos",
   "/industries",

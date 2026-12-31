@@ -85,11 +85,12 @@ export const siteConfig = {
   coreMessage:
     "We don't just build digital products. We solve business problems through technology.",
   description:
-    "DataVerse Technologies is a founder-led company in Karachi, Pakistan. We build websites, custom software, AI assistants and automated workflows for businesses worldwide.",
+    "DataVerse Technologies is a software development company in Karachi, Pakistan. We build websites, custom software, AI assistants and automated workflows for businesses worldwide.",
   configuredUrl: resolveConfiguredSiteUrl(),
   founder: {
     name: "Umair",
-    location: "Pakistan (Serving Clients Worldwide)",
+    role: "Founder & CEO",
+    location: "Karachi, Pakistan",
   },
   /**
    * Provisional contact details retained from the legacy portfolio.

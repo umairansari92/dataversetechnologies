@@ -13,7 +13,7 @@ Defines what is in scope, out of scope, and deferred so development stays focuse
 
 1. Homepage (`/`)
 2. About Us (`/about`)
-3. Founder (`/founder`)
+3. CEO message on About Us (`/about#ceo-message`). The former `/founder` URL redirects here.
 4. Services overview (`/services`)
 5. Six individual service pages (`/services/[slug]`)
 6. Industries (`/industries`)

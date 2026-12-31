@@ -111,9 +111,8 @@ export function BusinessDemos() {
             {selected.invitation}
           </h2>
           <p>
-            Work directly with Umair, founder of DataVerse Technologies in Karachi,
-            Pakistan. We work with businesses worldwide on new projects and ongoing
-            support.
+            Tell us which parts of the demo would help your team and what you’d want to
+            change. We’ll help you plan the first version.
           </p>
         </div>
         <div className={styles.contact}>

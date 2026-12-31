@@ -4,6 +4,10 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## Company About page, 2026-12-31
+
+- Reworked About around company services, pricing, review, approval, and support. The only portrait and personal introduction appear in the CEO message. The previous founder URL redirects to it. Homepage and footer links now focus on the company.
+
 ## Homepage layout, 2026-12-31
 
 - Removed the project and technology strip below the homepage hero. What we do now follows the hero directly. Featured projects and the full portfolio remain available.

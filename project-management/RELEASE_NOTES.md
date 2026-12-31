@@ -1,5 +1,9 @@
 # Release Notes
 
+## Company About page (2026-12-31)
+
+Check the company introduction, single CEO portrait and note, project terms, industries and contact links on `/about`. Verify both themes on mobile and desktop, the homepage company link, the permanent redirect from `/founder` to `/about#ceo-message`, and the removal of the former URL from the sitemap. This release requires no changes to dependencies, environment variables, APIs or stored data. The previous production deployment at `82316ea` is the rollback target.
+
 ## Homepage layout (2026-12-31)
 
 The hero now leads straight to What we do. Check both themes on mobile and desktop and confirm CVifyPro and Edu Liaquatabad remain in Featured projects. This change has no dependency, data, API or configuration changes. The previous deployment at `7355f60` is the rollback target.

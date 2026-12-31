@@ -85,7 +85,7 @@ function isField(name: string): name is keyof Inquiry {
 }
 export function composeDraft(inquiry: Inquiry) {
   return [
-    "Hi Umair,",
+    "Hello DataVerse,",
     "I’m " +
       inquiry.fullName +
       (inquiry.company ? " from " + inquiry.company : "") +

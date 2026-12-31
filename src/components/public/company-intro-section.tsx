@@ -1,58 +1,82 @@
 import Link from "next/link";
-import { ArrowUpRight, Route, MessagesSquare, Braces } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
-import styles from "./sections.module.css";
+import { ArrowUpRight } from "lucide-react";
+import { serviceDivisions, type ServiceDivisionId } from "@/lib/site-config";
+import { workingAgreement } from "@/lib/public-content";
+import styles from "./company-intro-section.module.css";
 
-const reasons = [
-  {
-    icon: Route,
-    title: "Start with the work",
-    body: "Walk us through the last order that went wrong. We’ll trace where the customer got stuck and decide what to fix first.",
-  },
-  {
-    icon: MessagesSquare,
-    title: "Keep people in control",
-    body: "Your team decides which questions AI can answer, which records it can read and when a person takes over.",
-  },
-  {
-    icon: Braces,
-    title: "Make changes easier",
-    body: "We connect the systems you already use and document how they fit together, so a new service or policy doesn’t mean starting again.",
-  },
-];
+const examples: Record<ServiceDivisionId, string> = {
+  "web-development":
+    "We design business websites, online stores, and subscription apps. A customer portal can give buyers a place to review quotes, approve orders, and check delivery dates.",
+  "ai-solutions":
+    "We build assistants that answer questions using your policies and product information. When a request needs a judgment call, the assistant passes it to your staff.",
+  "business-automation":
+    "We connect your forms, inbox, and sales tools so each new inquiry reaches the right person, with a reminder to follow up if it’s still open.",
+};
+
 export function CompanyIntroSection() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="band indigo">
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className={"frame " + styles.company}
+    >
+      <div className={styles.overview}>
+        <h2 id="about-heading" className="heading">
+          What we build
+        </h2>
+        <p className="lead">
+          DataVerse Technologies is a software development company based in Karachi,
+          Pakistan. We work with startups launching their first product, established
+          businesses updating older systems, and digital agencies looking for a
+          development partner. We take on projects in Pakistan and worldwide.
+        </p>
+      </div>
+      <div className={styles.services}>
+        {serviceDivisions.map(({ id, title }) => (
+          <div key={id}>
+            <h3 className="subheading">
+              <Link href={"/services#division-" + id}>
+                {title} <ArrowUpRight size={20} aria-hidden="true" />
+              </Link>
+            </h3>
+            <p>{examples[id]}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function WorkingAgreement() {
+  return (
+    <section
+      className={styles.agreement}
+      id="working-together"
+      aria-labelledby="working-heading"
+    >
       <div className="frame split">
         <div>
-          <p className="lens">Why DataVerse</p>
-          <h2 id="about-heading" className="heading">
-            Work directly with the developer.
+          <p className="lens">How we work</p>
+          <h2 id="working-heading" className="heading">
+            What you can expect
           </h2>
           <p className="lead">
-            From the first sketch to launch, you’ll work with {siteConfig.founder.name},
-            the founder of DataVerse Technologies.
+            Before we quote a project, we walk through a real task with the people who
+            do it. That helps us decide what to keep, what to change, and whether your
+            current tools can do the job.
           </p>
-          <div className="mt-5 flex flex-wrap gap-x-6">
-            <Link className="jump" href="/founder">
-              Meet Umair <ArrowUpRight aria-hidden="true" />
-            </Link>
-            <Link href="/about" className="jump">
-              About us <ArrowUpRight aria-hidden="true" />
-            </Link>
-          </div>
+          <Link className="jump mt-5" href="/process">
+            See the full process <ArrowUpRight aria-hidden="true" />
+          </Link>
         </div>
-        <ul className={styles.story}>
-          {reasons.map(({ icon: Icon, title, body }) => (
-            <li className="reveal" key={title}>
-              <Icon aria-hidden="true" />
-              <div>
-                <h3 className="subheading">{title}</h3>
-                <p className="lead">{body}</p>
-              </div>
-            </li>
+        <dl>
+          {workingAgreement.map(({ title, description }) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{description}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
     </section>
   );

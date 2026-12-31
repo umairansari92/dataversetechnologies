@@ -10,7 +10,7 @@ export function HeroSection() {
     <section className={styles.hero} aria-labelledby="hero-heading">
       <div className={"frame " + styles.composition}>
         <div className={styles.copy}>
-          <p className="lens enter">Founder-led digital solutions company</p>
+          <p className="lens enter">Digital solutions company</p>
           <h1 id="hero-heading" className="enter">
             {opening}.<br />
             {growth}. <span>{lead}</span>
