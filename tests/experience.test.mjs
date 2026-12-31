@@ -7,6 +7,17 @@ const homepage = await pageHtml("/");
 const contact = await pageHtml("/contact");
 const about = await pageHtml("/about");
 
+test("The homepage goes directly from the hero to services and keeps featured work", () => {
+  const sections = Array.from(
+    homepage.matchAll(/<section\b[^>]*>/g),
+    (match) => match[0],
+  );
+  assert.match(sections[0], /aria-labelledby="hero-heading"/);
+  assert.match(sections[1], /id="services"/);
+  assert.doesNotMatch(homepage, /aria-label="Project experience"|Technologies we use/);
+  assert.match(homepage, /id="work-heading"/);
+});
+
 test("The public site includes seven milestones, the inquiry, five posters and the sample tools", async () => {
   assert.ok((await pageHtml("/portfolio")).includes('id="lab"'));
   assert.ok(contact.includes('id="faq"'));

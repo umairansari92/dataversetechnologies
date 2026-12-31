@@ -1,5 +1,9 @@
 # Release Notes
 
+## Homepage layout (2026-12-31)
+
+The hero now leads straight to What we do. Check both themes on mobile and desktop and confirm CVifyPro and Edu Liaquatabad remain in Featured projects. This change has no dependency, data, API or configuration changes. The previous deployment at `7355f60` is the rollback target.
+
 ## Synchronized theme colors (2026-12-31)
 
 The owner approved the synchronized version of the 1000 ms dissolve. Check the heading, controls and background immediately before and after 500 ms in both directions. Confirm the fallback interpolates the color tokens, the switch remains keyboard accessible and reduced motion still skips the animation. No dependency, environment, data or API changes are required. The previous deployment at `ed7e7d6` is the rollback target.

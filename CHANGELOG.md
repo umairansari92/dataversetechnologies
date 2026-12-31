@@ -4,6 +4,10 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## Homepage layout, 2026-12-31
+
+- Removed the project and technology strip below the homepage hero. What we do now follows the hero directly. Featured projects and the full portfolio remain available.
+
 ## Synchronized theme colors, 2026-12-31
 
 - Removed the abrupt text color change halfway through the 1000 ms theme switch. Headings, controls and backgrounds now dissolve together. Browsers without native view transitions animate the shared palette.
