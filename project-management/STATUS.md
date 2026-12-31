@@ -1,5 +1,9 @@
 # Project Status — DataVerse Technologies
 
+**About portrait approved for production, 2027-01-01**
+
+The owner approved the wider CEO photo and responsive message layout on `feat/about-portrait`. The original photo keeps its full frame in both themes.
+
 **Company About page approved for production, 2026-12-31**
 
 The owner approved the company About page on `feat/founder-about`. It describes DataVerse services and what clients can expect from an estimate through handover. The founder’s photo and introduction appear once in the CEO message. The former profile redirects there.

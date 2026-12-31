@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import postcss from "postcss";
+import sharp from "sharp";
 import { origin, pageHtml } from "./site.mjs";
 const homepage = await pageHtml("/");
 const contact = await pageHtml("/contact");
@@ -18,13 +19,19 @@ test("The homepage goes directly from the hero to services and keeps featured wo
   assert.match(homepage, /id="work-heading"/);
 });
 
-test("The company leads About and only the CEO message carries a portrait", () => {
+test("The company leads About and only the CEO message carries a portrait", async () => {
   const main = about.match(/<main\b[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
   assert.match(main, /<h1[^>]*>DataVerse Technologies<\/h1>/);
   const note = main.match(/<aside[^>]*id="ceo-message"[\s\S]*?<\/aside>/)?.[0];
   assert.ok(note);
   assert.match(note, /alt="Portrait of Umair"/);
+  const portrait = note.match(/<img\b[^>]*src="\/home\/umair.webp"[^>]*>/)?.[0];
+  assert.ok(portrait);
+  const { width, height } = await sharp("public/home/umair.webp").metadata();
+  assert.ok(width > height);
+  assert.ok(portrait.includes(`width="${width}"`));
+  assert.ok(portrait.includes(`height="${height}"`));
   assert.match(note, /Founder &amp; CEO/);
   assert.equal(main.match(/src="\/home\/umair.webp"/g)?.length, 1);
   const companyCopy = main.replace(note, "").replace(/<[^>]+>/g, " ");
