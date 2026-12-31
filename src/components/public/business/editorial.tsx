@@ -3,37 +3,37 @@ import { ArrowUpRight } from "lucide-react";
 import { guides } from "@/lib/guides";
 import { sectors } from "@/lib/markets";
 import styles from "./editorial.module.css";
+
 const principles = [
   [
-    "Direct access",
-    "You work with Umair, the founder, from the first call through launch.",
+    "A clear scope",
+    "You know what’s included, what it costs, and when you’ll see the first working version.",
   ],
   [
-    "Software that fits",
-    "We follow an actual task with your team before deciding what to build or keep.",
+    "Your existing tools",
+    "We check what your current systems can do before recommending a new one.",
   ],
   [
-    "Visible progress",
-    "Review working screens at agreed milestones. Scope and cost changes come to you first.",
+    "Regular reviews",
+    "Your team tries the software with familiar tasks and gives feedback before launch.",
   ],
   [
-    "Room to grow",
-    "We separate features and document how they connect so a new integration needn’t mean a rebuild.",
-  ],
-  [
-    "Help after launch",
-    "Choose a handover for your team or arrange continued maintenance and updates.",
+    "Ongoing support",
+    "We provide handover notes and can arrange maintenance as your needs change.",
   ],
 ];
+
 export function Why() {
   return (
-    <section className={styles.band} id="about">
+    <section className={styles.band} id="about" aria-labelledby="why-heading">
       <div className={"frame " + styles.split}>
         <div>
           <p className="lens">Why DataVerse</p>
-          <h2 className="heading">Work directly with the person building it.</h2>
-          <Link href="/founder" className="jump mt-6">
-            Meet Umair <ArrowUpRight />
+          <h2 id="why-heading" className="heading">
+            How we work with your team
+          </h2>
+          <Link href="/about" className="jump mt-6">
+            About DataVerse <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
         <dl>

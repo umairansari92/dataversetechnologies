@@ -4,7 +4,13 @@ import { siteConfig } from "@/lib/site-config";
 import { InquiryForm } from "./home/inquiry-form";
 import styles from "./sections.module.css";
 
-export function ContactCtaSection({ inline = false }: { inline?: boolean }) {
+export function ContactCtaSection({
+  inline = false,
+  description = "Bring one task your team repeats or one question customers keep asking. We’ll work out where to start.",
+}: {
+  inline?: boolean;
+  description?: string;
+}) {
   return (
     <section className={"band " + styles.finish} aria-labelledby="next-heading">
       <div className="frame">
@@ -12,10 +18,7 @@ export function ContactCtaSection({ inline = false }: { inline?: boolean }) {
         <h2 id="next-heading" className="heading reveal">
           What would you like to make easier?
         </h2>
-        <p className="lead">
-          Bring one task your team repeats or one question customers keep asking. We’ll
-          work out where to start.
-        </p>
+        <p className="lead">{description}</p>
         <div className="actions">
           <Link className="action primary" href={inline ? "#contact" : "/contact"}>
             Let’s talk <ArrowUpRight aria-hidden="true" />
@@ -40,8 +43,8 @@ export function ContactSection({ page = false }: { page?: boolean }) {
             Tell us about your project.
           </Title>
           <p className="lead">
-            Prepare a brief or reach Umair directly. A short description of your current
-            process is enough.
+            Send us a short description of what you need, or contact us by email or
+            WhatsApp.
           </p>
           <div className="mt-6 flex flex-col items-start">
             <a

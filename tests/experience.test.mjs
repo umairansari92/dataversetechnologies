@@ -18,6 +18,40 @@ test("The homepage goes directly from the hero to services and keeps featured wo
   assert.match(homepage, /id="work-heading"/);
 });
 
+test("The company leads About and only the CEO message carries a portrait", () => {
+  const main = about.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+  assert.ok(main);
+  assert.match(main, /<h1[^>]*>DataVerse Technologies<\/h1>/);
+  const note = main.match(/<aside[^>]*id="ceo-message"[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(note);
+  assert.match(note, /alt="Portrait of Umair"/);
+  assert.match(note, /Founder &amp; CEO/);
+  assert.equal(main.match(/src="\/home\/umair.webp"/g)?.length, 1);
+  const companyCopy = main.replace(note, "").replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(companyCopy, /\b(Umair|I|my|me)\b/i);
+  assert.doesNotMatch(homepage, /src="\/home\/umair.webp"|href="\/founder"/);
+  assert.match(homepage, /id="about"[^>]*>[\s\S]*?href="\/about"/);
+  assert.match(main, /id="working-together"/);
+  for (const target of [
+    "/portfolio",
+    "/process",
+    "/contact",
+    "/services#division-web-development",
+    "/services#division-ai-solutions",
+    "/services#division-business-automation",
+  ]) {
+    assert.ok(main.includes('href="' + target + '"'), target);
+  }
+});
+
+test("Existing founder links open the CEO message on About", async () => {
+  const response = await fetch(origin + "/founder", { redirect: "manual" });
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get("location"), "/about#ceo-message");
+  const sitemap = await pageHtml("/sitemap.xml");
+  assert.doesNotMatch(sitemap, /\/founder<\/loc>/);
+});
+
 test("The public site includes seven milestones, the inquiry, five posters and the sample tools", async () => {
   assert.ok((await pageHtml("/portfolio")).includes('id="lab"'));
   assert.ok(contact.includes('id="faq"'));

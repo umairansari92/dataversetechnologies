@@ -28,8 +28,7 @@ const links = [
     items: [
       { href: "/process", label: "Our Process" },
       { href: "/interactive-demos", label: "Interactive Demos" },
-      { href: "/founder", label: "Founder" },
-      { href: "https://github.com/umairansari92", label: "Founder on GitHub" },
+      { href: "/about#working-together", label: "Working With Us" },
     ],
   },
 ];
@@ -43,8 +42,8 @@ export function SiteFooter() {
             <BrandMark />
             <p className="text-muted mt-4 mb-5">{siteConfig.slogan}</p>
             <p className="mb-4 max-w-xs text-sm">
-              Founder-led software development, AI and automation. Based in Karachi,
-              Pakistan. Working worldwide.
+              Software development, AI, and automation. Based in Karachi, Pakistan.
+              Working worldwide.
             </p>
             <a
               className="hover:text-accent block min-h-10 [overflow-wrap:anywhere]"

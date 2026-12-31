@@ -7,7 +7,7 @@ import styles from "./hero.module.css";
 
 const descriptions = {
   world: "A globe connecting a laptop, code and business reports",
-  ribbon: "Three loops of blue glass around a shared core",
+  ribbon: "Three interlocking glass loops",
   "web-development": "Connected layers of a web application",
   "ai-solutions": "A network of connected points around a core",
   "business-automation": "Signals passing through a series of workflow steps",

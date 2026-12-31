@@ -1,5 +1,9 @@
 # Project Status — DataVerse Technologies
 
+**Company About page approved for production, 2026-12-31**
+
+The owner approved the company About page on `feat/founder-about`. It describes DataVerse services and what clients can expect from an estimate through handover. The founder’s photo and introduction appear once in the CEO message. The former profile redirects there.
+
 **Homepage layout approved for production, 2026-12-31**
 
 The owner approved removing the project and technology strip between the hero and What we do. The homepage retains the separate Featured projects section.
@@ -50,7 +54,7 @@ The owner approved the [cinematic homepage](../docs/14-ui-ux-guidelines.md#cinem
 | Phase 2 — Documentation & AI Governance         | Completed                                | Root governance, `.agents/`, `docs/00`–`33`, `project-management/`, `.github/`                                         |
 | Phase 3 — Architecture Review & Approval        | Partial (`ADR-005`, `ADR-006` confirmed) | Single Next.js full-stack app & public route slugs confirmed; `PEN-001`–`006` & `ADR-102`–`104` pending                |
 | Phase 4 — Design System & Public Website Shell  | Completed & Approved                     | Brand tokens, `SiteHeader`, `MobileNavigation`, `SiteFooter`, earlier homepage, `not-found.tsx`, HTTP security headers |
-| Phase 5 public website                          | Approved for deployment                  | 27 public routes, including four project profiles, five guides and the standalone demos                                |
+| Phase 5 public website                          | Approved for deployment                  | 26 canonical pages, including four project profiles, five guides and the standalone demos                              |
 | Phase 6 inquiries                               | Draft review only                        | The browser prepares a manual email or WhatsApp handoff after server validation                                        |
 | Later private phases                            | Pending setup                            | Test adapters cover access and file policies. No live login, database, CMS, upload service or CRM is connected         |
 

@@ -33,7 +33,7 @@ Before writing final service copy, conduct real keyword research and fill verifi
 | Custom business management software (CRM, school, HR) | Commercial / Transactional | `/services/custom-business-management-software` |
 | Industry solutions & real case studies                | Commercial / Informational | `/industries`, `/projects/[slug]`               |
 | Guides on web modernization, AI, automation           | Informational              | `/insights` or `/blog` (`PEN-006`)              |
-| DataVerse Technologies / Umair                        | Brand                      | `/`, `/about`, `/founder`                       |
+| DataVerse Technologies / Umair                        | Brand                      | `/`, `/about`                                   |
 
 ## Technical SEO & JavaScript SEO Checklist
 

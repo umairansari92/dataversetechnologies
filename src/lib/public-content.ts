@@ -573,22 +573,26 @@ export const processPhases: readonly ProcessPhaseDetail[] = [
     keyOutputs: ["Launch verification", "Handover notes and maintenance options"],
   },
 ];
-export const founderProfile = {
-  name: "Umair",
-  role: "Founder & Lead Developer",
-  location: "Pakistan (Serving Clients Worldwide)",
-  summary:
-    "Umair founded DataVerse Technologies to help businesses solve practical operational and digital challenges, combining full-stack web development, AI solutions, and workflow automation.",
-  focusAreas: [
-    "Full-stack web development with modern React, Next.js, and TypeScript",
-    "Practical AI chatbots, conversational agents, and system integrations",
-    "Business process automation and custom management software",
-    "Security-minded architecture and technical SEO foundations",
-  ],
-  workingModel: [
-    "Direct founder involvement from discovery through technical delivery",
-    "Remote, contract-based, and project-based engagements worldwide",
-    "Team-based delivery with trusted specialists when project scope requires it",
-    "Honest communication focused on practical business outcomes",
-  ],
-} as const;
+
+export const workingAgreement = [
+  {
+    title: "Scope, cost, and timing",
+    description:
+      "We put the deliverables, estimated cost, and schedule in writing. If a change affects the price or launch date, we ask for your approval before we go ahead.",
+  },
+  {
+    title: "Working previews",
+    description:
+      "Your team can try a key task, such as entering an order or issuing a refund, while there’s still time to change how it works.",
+  },
+  {
+    title: "Testing and approval",
+    description:
+      "We test across devices, check who can access each feature, and walk through what happens when something goes wrong. You approve the release before it goes live.",
+  },
+  {
+    title: "Handover and support",
+    description:
+      "We show your team how to manage the software and leave written instructions. If you’d like ongoing maintenance, we agree on the coverage and cost separately.",
+  },
+] as const;

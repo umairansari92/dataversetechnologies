@@ -43,28 +43,6 @@
 .finish h2 {
   max-width: 18ch;
 }
-.story {
-  display: grid;
-  gap: 1.1rem;
-}
-.story li {
-  padding-bottom: 1.6rem;
-  border-bottom: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 2.6rem minmax(0, 1fr);
-  gap: 0.65rem;
-}
-.story li:last-child {
-  padding-bottom: 0;
-  border: 0;
-}
-.story svg {
-  color: var(--accent);
-  margin-top: 0.32rem;
-}
-.story p {
-  margin-top: 0.65rem;
-}
 .timeline {
   position: relative;
 }
@@ -188,6 +166,13 @@
   .art {
     width: min(100%, 28rem);
     margin: 0 auto -2rem;
+  }
+  .banner:has([data-scene="ribbon"]) {
+    padding-block: 2.75rem;
+  }
+  .art:has([data-scene="ribbon"]) {
+    width: min(73%, 16rem);
+    margin: 0 auto -1rem;
   }
   .timeline > li {
     padding-left: 3.7rem;

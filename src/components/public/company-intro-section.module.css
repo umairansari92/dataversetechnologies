@@ -1,0 +1,72 @@
+.company,
+.agreement {
+  padding-block: var(--marketing-space);
+}
+.overview,
+.services {
+  display: grid;
+  gap: var(--gap);
+}
+.overview {
+  grid-template-columns: 0.88fr 1.12fr;
+  align-items: baseline;
+}
+.overview p {
+  max-width: 64ch;
+  margin-top: 0;
+}
+.services {
+  margin-top: clamp(2rem, 4.5vw, 4rem);
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 4%;
+}
+.services > div {
+  border-top: var(--subtle-line);
+  padding-top: 1.35rem;
+}
+.services a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 0.7rem;
+  font-size: clamp(1.25rem, 1.85vw, 1.7rem);
+}
+.services svg {
+  flex-shrink: 0;
+  transition: transform var(--speed) var(--ease);
+}
+.services a:hover svg {
+  transform: translate(2px, -2px);
+}
+.services p,
+.agreement dd {
+  color: var(--foreground-muted);
+  line-height: 1.7;
+  margin-top: 0.7rem;
+}
+.agreement {
+  border-top: var(--subtle-line);
+}
+.agreement dt {
+  font: 700 1.24rem/1.4 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.agreement dl > div + div {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: var(--subtle-line);
+}
+@media (max-width: 56rem) {
+  .overview,
+  .services {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .services > div {
+    padding-top: 0.8rem;
+  }
+  .services p {
+    margin-top: 0.3rem;
+  }
+}
