@@ -14,6 +14,7 @@ export const budgets = [
 export const limits = {
   fullName: 80,
   email: 254,
+  mobileNumber: 32,
   company: 120,
   interest: 48,
   budget: 48,
@@ -37,6 +38,13 @@ function isInquiry(input: unknown): input is Inquiry {
 function safeText(text: string, multiline = false) {
   const value = multiline ? text.replaceAll("\n", "") : text;
   return value.isWellFormed() && !/[\p{Cc}\p{Zl}\p{Zp}\p{Bidi_Control}]/u.test(value);
+}
+function validMobileNumber(number: string) {
+  const groups = number.replace(/\((\d+)\)/g, "$1");
+  const digits = groups.replace(/\D/g, "");
+  return (
+    digits.length >= 7 && digits.length <= 15 && /^\+?\d+(?:[ .-]\d+)*$/.test(groups)
+  );
 }
 function validEmail(email: string) {
   const [user, host, ...extra] = email.split("@");
@@ -72,6 +80,9 @@ export function checkInquiry(
   }
   if (!/\p{L}/u.test(inquiry.fullName)) errors.fullName = "Enter your full name.";
   if (!validEmail(inquiry.email)) errors.email = "Enter a valid email address.";
+  if (inquiry.mobileNumber && !validMobileNumber(inquiry.mobileNumber))
+    errors.mobileNumber =
+      "Enter a mobile number with 7 to 15 digits, or leave this field blank.";
   if (!interests.includes(inquiry.interest))
     errors.interest = "Choose a service or select Help me decide.";
   if (inquiry.budget && !budgets.includes(inquiry.budget))
@@ -93,7 +104,9 @@ export function composeDraft(inquiry: Inquiry) {
     "Service interest: " + inquiry.interest,
     inquiry.budget && "Project budget (USD): " + inquiry.budget,
     inquiry.description,
-    "You can reach me at " + inquiry.email,
+    "You can reach me at " +
+      inquiry.email +
+      (inquiry.mobileNumber ? " or " + inquiry.mobileNumber : ""),
   ]
     .filter(Boolean)
     .join("\n\n");

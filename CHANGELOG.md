@@ -4,6 +4,11 @@ All notable changes to the DataVerse Technologies platform are documented in thi
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.
 
+## Optional mobile number, 2027-01-01
+
+- Added an optional mobile number to the project inquiry form. Visitors can review it before opening their email app or WhatsApp.
+- Fixed a decorative background that intercepted taps on the service inquiry button on mobile.
+
 ## CEO portrait, 2027-01-01
 
 - Replaced the small CEO headshot on About with the full landscape photo. The message sits beside the photo on wider screens and below it on phones.

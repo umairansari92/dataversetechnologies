@@ -1,5 +1,9 @@
 # Project Status — DataVerse Technologies
 
+**Contact form approved for production, 2027-01-01**
+
+The shared project brief accepts an optional mobile number. The browser and server check its format. The number appears in the manual email or WhatsApp draft only when provided. The server does not store it.
+
 **About portrait approved for production, 2027-01-01**
 
 The owner approved the wider CEO photo and responsive message layout on `feat/about-portrait`. The original photo keeps its full frame in both themes.

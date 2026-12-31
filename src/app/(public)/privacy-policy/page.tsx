@@ -39,8 +39,9 @@ export default function PrivacyPolicyPage() {
                 shares the text with the selected email or messaging service. When you
                 contact {siteConfig.name} via email or direct messaging channels, we
                 receive the contact details and project information you voluntarily
-                provide (such as your name, email address, company name, and project
-                requirements).
+                provide, such as your name, email address, company name, and project
+                requirements. If you include a mobile number, it appears in your draft
+                so we can reach you there.
               </p>
               <p className="text-ink-secondary">
                 When you switch themes, we save your color preference in a first-party

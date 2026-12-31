@@ -22,19 +22,22 @@ The browser requests a draft review from the route handler. The BFF checks the o
 
 ## Local implementation of draft validation
 
-`POST /api/drafts/validate` is public, same-origin and stateless apart from temporary request counters. It accepts a UTF-8 JSON object up to 8,192 bytes. The body must have exactly these seven string keys.
+`POST /api/drafts/validate` is public, same-origin and stateless apart from temporary request counters. It accepts a UTF-8 JSON object up to 8,192 bytes. Only the string fields below are accepted. Older clients may omit `mobileNumber`. All other keys must be present.
 
-| Field       | Limit | Contract                                                 |
-| ----------- | ----- | -------------------------------------------------------- |
-| fullName    | 80    | At least one letter                                      |
-| email       | 254   | Single address, domain with a suffix                     |
-| company     | 120   | Empty allowed                                            |
-| interest    | 48    | A configured division title or Help me decide            |
-| budget      | 48    | Empty or one of the UI options in USD                    |
-| description | 900   | At least ten characters, with text or digits. LF allowed |
-| website     | 0     | Empty honeypot                                           |
+| Field        | Limit | Contract                                                           |
+| ------------ | ----- | ------------------------------------------------------------------ |
+| fullName     | 80    | At least one letter                                                |
+| email        | 254   | Single address, domain with a suffix                               |
+| mobileNumber | 32    | Optional, blank or 7 to 15 digits in local or international format |
+| company      | 120   | Empty allowed                                                      |
+| interest     | 48    | A configured division title or Help me decide                      |
+| budget       | 48    | Empty or one of the UI options in USD                              |
+| description  | 900   | At least ten characters, with text or digits. LF allowed           |
+| website      | 0     | Empty honeypot                                                     |
 
 The backend checks raw lengths and NFC-normalized lengths in UTF-16 units. The client and server both check the fields. Success returns `{"success":true,"data":{"valid":true}}` with no submitted content. This confirms validation only. The browser builds an encoded draft for a fixed recipient. The user sends it separately. Invalid input produces a safe error envelope. Errors include 400 for invalid JSON or query parameters, 403 for origin mismatch, 405 for unsupported methods, 408 for a read exceeding five seconds, 413 for oversized bodies, 415 for unsupported media, 422 for field errors and 429 for throttling. The framework handles unsupported methods.
+
+Mobile numbers may include a leading plus sign, spaces, periods, hyphens and parenthesized groups of digits. This is a format check only. A blank or omitted number stays out of the reviewed text and both contact links.
 
 The limiter allows 15 checks per minute per bucket per process and bounds the map to 1,024 buckets. Outside Vercel, or without the platform header, requests share one bucket. No request body is persisted. Before introducing lead storage or message delivery, add durable distributed limits, retention controls and the separately reviewed submission contract.
 

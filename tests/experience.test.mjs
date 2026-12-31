@@ -97,6 +97,7 @@ test("The public site includes seven milestones, the inquiry, five posters and t
   for (const field of [
     "fullName",
     "email",
+    "mobileNumber",
     "company",
     "interest",
     "budget",

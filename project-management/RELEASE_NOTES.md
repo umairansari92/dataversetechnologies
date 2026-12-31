@@ -1,5 +1,9 @@
 # Release Notes
 
+## Optional mobile number (2027-01-01)
+
+The owner approved the updated project brief on `feat/optional-mobile`. Check the Contact page, Get a Quote and service dialogs with and without a number. Verify mobile tap targets and the reviewed email and WhatsApp text without sending a message. Older requests without `mobileNumber` remain valid. No new dependency, configuration or database changes are required. The rollback target is `a7030f2`.
+
 ## CEO portrait (2027-01-01)
 
 Verify the new 1536 by 1280 WebP on `/about#ceo-message` in both themes. Check that the full photo appears once with the message beside it on desktop and below it on phones. No changes to dependencies, configuration, APIs or stored data are required. The previous production deployment at `ebbabb4` is the rollback target.
