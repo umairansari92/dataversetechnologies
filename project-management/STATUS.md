@@ -1,5 +1,9 @@
 # Project Status — DataVerse Technologies
 
+**Homepage layout approved for production, 2026-12-31**
+
+The owner approved removing the project and technology strip between the hero and What we do. The homepage retains the separate Featured projects section.
+
 **Synchronized theme colors approved for production, 2026-12-31**
 
 The owner approved the right-hand preview on `fix/sync-theme-dissolve`. The page, controls and text now share a single 1000 ms cross-dissolve. This supersedes the midpoint switch in the earlier release.
