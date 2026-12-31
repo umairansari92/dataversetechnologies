@@ -1,5 +1,9 @@
 # Release Notes
 
+## CEO portrait (2027-01-01)
+
+Verify the new 1536 by 1280 WebP on `/about#ceo-message` in both themes. Check that the full photo appears once with the message beside it on desktop and below it on phones. No changes to dependencies, configuration, APIs or stored data are required. The previous production deployment at `ebbabb4` is the rollback target.
+
 ## Company About page (2026-12-31)
 
 Check the company introduction, single CEO portrait and note, project terms, industries and contact links on `/about`. Verify both themes on mobile and desktop, the homepage company link, the permanent redirect from `/founder` to `/about#ceo-message`, and the removal of the former URL from the sitemap. This release requires no changes to dependencies, environment variables, APIs or stored data. The previous production deployment at `82316ea` is the rollback target.
