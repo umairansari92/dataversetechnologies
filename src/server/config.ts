@@ -18,7 +18,6 @@ export const acceptsInquiries = () => cmsPublished() && workspaceEnabled();
 export function uploadLimit() {
   try {
     cloudConfig();
-    scanConfig();
     return imageLimit();
   } catch {
     return 0;
@@ -91,32 +90,10 @@ export function cloudConfig() {
     throw new Error("Media setup incomplete");
   return { cloud_name, api_key, api_secret, secure: true };
 }
-export function scanConfig() {
-  const settings = process.env;
-  const host = z
-    .string()
-    .regex(/^[a-zA-Z0-9.-]+$/)
-    .parse(settings.CLAMD_HOST);
-  const pem = (value?: string) =>
-    Buffer.from(z.string().min(40).parse(value), "base64");
-  return {
-    host,
-    servername: host,
-    port: z.coerce
-      .number()
-      .int()
-      .min(1)
-      .max(65535)
-      .parse(settings.CLAMD_PORT ?? 3310),
-    ca: pem(settings.CLAMD_CA_BASE64),
-    cert: pem(settings.CLAMD_CERT_BASE64),
-    key: pem(settings.CLAMD_KEY_BASE64),
-  };
-}
 export const imageLimit = () =>
   z.coerce
     .number()
     .int()
     .min(1024)
-    .max(4 * 1024 * 1024)
+    .max(2 * 1024 * 1024)
     .parse(process.env.PROJECT_IMAGE_MAX_BYTES ?? 2097152);

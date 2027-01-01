@@ -1,5 +1,9 @@
 # Release Notes
 
+## Owner project uploads (2027-01-02)
+
+Keep the current activation mode. No database changes. Confirm the public portfolio and admin access boundary. In isolated staging, check authorized upload of a still image, WebP delivery without metadata, rejection of a corrupt file and deletion. Check the [size limit](../docs/34-operations.md) before activation. To roll back, restore `7d13525` and leave uploads disabled unless the previous private scanner is configured.
+
 ## Operations workspace release candidate (2027-01-01)
 
 The owner requested a setup deployment without credentials. Verify the four public projects, manual draft review and inactive sign-in. The owner will add the settings directly. Keep data collection and the CMS disabled until [the target checks](../docs/34-operations.md) pass. Confirm isolated staging storage, backup and recovery, an active owner and provider tests. Verify the existing public portfolio links against the approved published records before switching traffic. Test a submission, an owner sign-in, a publication and an unpublish on staging. Smoke check public routes and private access after promotion. Roll back the application to `f3dbbdb` if needed and retain the database and pending notifications for reconciliation.

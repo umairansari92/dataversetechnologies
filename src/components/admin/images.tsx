@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowUp, ArrowDown, Trash2 } from "lucide-react";
-import { MAX_IMAGES, imageTypes, type ImageView } from "@/lib/cms";
+import { MAX_IMAGES, acceptsImageType, imageTypes, type ImageView } from "@/lib/cms";
 import { errorText } from "./actions";
 
 function upload(
@@ -29,7 +29,7 @@ function upload(
         reject(
           Error(
             request.status === 503
-              ? "Image storage or scanning is unavailable. No image was attached."
+              ? "Image storage is unavailable. No image was attached."
               : response?.error?.code === "STAGING_FULL"
                 ? "Save your current selection or wait for unused uploads to expire."
                 : "Upload rejected. Check your session, file type and dimensions.",
@@ -72,10 +72,7 @@ export function Images({
           !file.name.includes(".") ||
           !file.size ||
           file.size > limit ||
-          !Object.entries(imageTypes).some(
-            ([type, extensions]) =>
-              file.type === type && extensions.includes(extension),
-          )
+          !acceptsImageType(file.type, extension)
         )
           throw Error("Choose a supported file within the size limit.");
         const image = await upload(id, file, extension, (percent) =>
@@ -129,13 +126,14 @@ export function Images({
       </div>
       {limit ? (
         <p>
-          JPEG, PNG, WebP or AVIF. Up to {Math.round(limit / 1024)} KB and 8 megapixels
-          per image. Save within one hour to keep new uploads.
+          Still JPEG, PNG, WebP or AVIF. Up to {Math.floor(limit / 1024)} KiB, 8
+          megapixels and 4096 pixels per side. Images are converted to WebP without
+          metadata. Save within one hour to keep new uploads.
         </p>
       ) : (
         <p>
-          Uploads are unavailable until image storage and scanning are configured. You
-          can still save your project.
+          Configure image storage and a valid size limit to enable uploads. You can
+          still save your project.
         </p>
       )}
       {images.map((image, index) => (

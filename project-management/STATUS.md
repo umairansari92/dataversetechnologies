@@ -1,8 +1,12 @@
 # Project Status — DataVerse Technologies
 
+## Owner image processing, 2027-01-02
+
+The setup deployment uses [Sharp reconstruction](../docs/24-decisions-log.md) for owner project images. No separate scanner credentials are needed. Verify signed delivery and deletion with a dedicated Cloudinary environment before enabling real uploads.
+
 ## Phase 2 release candidate, 2027-01-01
 
-The owner requested deployment. The working branch includes a MongoDB-backed inbox and notification outbox, private owner authentication, audit history, settings, media processing and portfolio publishing. See [setup and release checks](../docs/34-operations.md). The owner requested a setup deployment without credentials. Private authentication, direct intake and Gmail or Resend notifications stay disabled by default. The current four projects and manual email and WhatsApp drafts remain public. Provider credentials, private scanner, staging checks, real project links and retention approval remain outstanding.
+The owner requested deployment. The working branch includes a MongoDB-backed inbox and notification outbox, private owner authentication, audit history, settings, media processing and portfolio publishing. See [setup and release checks](../docs/34-operations.md). The owner requested a setup deployment without credentials. Private authentication, direct intake and Gmail or Resend notifications stay disabled by default. The current four projects and manual email and WhatsApp drafts remain public. Provider credentials, staging checks, real project links and retention approval remain outstanding.
 
 **Contact form approved for production, 2027-01-01**
 

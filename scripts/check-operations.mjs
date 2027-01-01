@@ -3,7 +3,6 @@ import {
   encryptionKey,
   mailConfig,
   cloudConfig,
-  scanConfig,
   imageLimit,
 } from "../src/server/config.ts";
 import { tables } from "../src/server/db/index.ts";
@@ -13,7 +12,6 @@ const checks = {
   "MFA encryption key": () => !!encryptionKey(),
   "Notification settings": () => mailConfig().success,
   "Cloudinary settings": () => !!cloudConfig() && !!imageLimit(),
-  "Scanner settings": () => !!scanConfig(),
   "Maintenance token": () => process.env.CRON_SECRET?.length >= 32,
   "Canonical HTTPS address": () =>
     new URL(process.env.NEXT_PUBLIC_SITE_URL).protocol === "https:",

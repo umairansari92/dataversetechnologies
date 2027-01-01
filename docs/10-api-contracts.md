@@ -18,7 +18,7 @@ Defines planned Next.js Route Handler endpoints (`route.ts`), conventions, and r
 
 ## Request boundaries
 
-The browser requests a draft review from the route handler. The BFF checks the origin, method, encoding, streamed length and request limit before parsing JSON. The server service applies a strict Zod schema and business validation. It accepts no query, persistence flags or arbitrary fields. Confirmation never means delivery. Only the project image endpoint in the operations table accepts media. It requires a verified owner session, a project, restricted storage and a working full-byte scanner.
+The browser requests a draft review from the route handler. The BFF checks the origin, method, encoding, streamed length and request limit before parsing JSON. The server service applies a strict Zod schema and business validation. It accepts no query, persistence flags or arbitrary fields. Confirmation never means delivery. Only the project image endpoint in the operations table accepts media. It requires an active owner session, a current project and authenticated storage. Send a single unencoded binary body with matching `Content-Type` and `X-File-Extension` (without a dot). The maximum is 2 MiB or a lower configured limit. Oversize requests return 413, unsupported types or invalid containers 415, decoding or output failures 422 and unavailable storage configuration 503. Only the regenerated WebP can be staged. See [ADR-011](24-decisions-log.md).
 
 ## Local implementation of draft validation
 
