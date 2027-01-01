@@ -13,38 +13,114 @@ import {
 after(async () => {
   if (globalThis.dvMongo) await (await globalThis.dvMongo).client.close();
 });
-test("Sharp fully decodes four formats and both byte streams require a scan", async () => {
-  const image = sharp({
-    create: { width: 200, height: 125, channels: 3, background: "navy" },
+function sample(width = 200, height = 125) {
+  return sharp({
+    create: { width, height, channels: 4, background: "rgba(0,30,120,0.6)" },
   });
+}
+
+test("Four raster formats are fully decoded and rewritten without original metadata", async () => {
   for (const format of ["png", "jpeg", "webp", "avif"]) {
-    const bytes = await image.clone().withMetadata().toFormat(format).toBuffer();
-    const scans = [];
-    const output = await inspectImage(
-      bytes,
-      "image/" + format,
-      format,
-      async (buffer) => {
-        scans.push(buffer);
-        return true;
-      },
-    );
-    assert.deepEqual(scans, [bytes, output.data]);
+    const bytes = await sample().withMetadata().toFormat(format).toBuffer();
+    const output = await inspectImage(bytes, "image/" + format, format);
     assert.equal(output.info.format, "webp");
-    assert.equal((await sharp(output.data).metadata()).exif, undefined);
-    await assert.rejects(
-      inspectImage(bytes, "image/" + format, format, async () => false),
+    const header = await sharp(output.data).metadata();
+    assert.equal(header.width, 200);
+    assert.equal(header.height, 125);
+    for (const key of ["exif", "icc", "iptc", "xmp"])
+      assert.equal(header[key], undefined);
+    assert.equal(
+      (await sharp(output.data).raw().toBuffer()).length,
+      200 * 125 * header.channels,
     );
+    if (format !== "jpeg") assert.equal(header.hasAlpha, true);
+    for (const broken of [
+      bytes.subarray(0, 12),
+      bytes.subarray(0, bytes.length - 1),
+      Buffer.concat([bytes, Buffer.from("trailing bytes")]),
+    ])
+      await assert.rejects(inspectImage(broken, "image/" + format, format), {
+        status: 415,
+      });
   }
-  await assert.rejects(
-    inspectImage(Buffer.alloc(2500000), "image/png", "png", async () => true),
-  );
-  await assert.rejects(
-    inspectImage(Buffer.from("<svg/>"), "image/png", "png", async () => true),
-  );
-  const valid = await image.png().toBuffer();
-  await assert.rejects(inspectImage(valid, "image/webp", "webp", async () => true));
-  await assert.rejects(inspectImage(valid, "image/png", "png"));
+  const portrait = await sample(3000, 1200)
+    .withMetadata({ orientation: 6 })
+    .jpeg({ progressive: true })
+    .toBuffer();
+  const rotated = await inspectImage(portrait, "image/jpeg", "jpg");
+  assert.deepEqual([rotated.info.width, rotated.info.height], [819, 2048]);
+});
+
+test("Size, signature, MIME, extension, dimensions and single-frame rules reject invalid input", async () => {
+  const bytes = await sample().png().toBuffer();
+  for (const [candidate, mime, extension] of [
+    [Buffer.from("<svg/>"), "image/png", "png"],
+    [Buffer.from("not an image"), "image/webp", "webp"],
+    [bytes, "image/webp", "webp"],
+    [bytes, "image/png", "jpeg"],
+    [bytes, "image/png", "../png"],
+    [bytes, "image/png", "png.txt"],
+    [bytes, "image/svg+xml", "svg"],
+    [Buffer.concat([bytes, bytes]), "image/png", "png"],
+    [
+      Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), Buffer.alloc(100)]),
+      "image/png",
+      "png",
+    ],
+  ])
+    await assert.rejects(inspectImage(candidate, mime, extension), { status: 415 });
+  await assert.rejects(inspectImage(Buffer.alloc(2097153), "image/png", "png"), {
+    status: 413,
+  });
+  const damaged = Buffer.from(bytes);
+  damaged[damaged.length - 1] ^= 1;
+  await assert.rejects(inspectImage(damaged, "image/png", "png"), { status: 415 });
+  const oversized = await sample(4097, 2).png().toBuffer();
+  await assert.rejects(inspectImage(oversized, "image/png", "png"), { status: 422 });
+  const tooManyPixels = await sample(3000, 2700).png().toBuffer();
+  await assert.rejects(inspectImage(tooManyPixels, "image/png", "png"), {
+    status: 422,
+  });
+  const animation = await sharp(randomBytes(12 * 12 * 3 * 2), {
+    raw: { width: 12, height: 24, channels: 3, pageHeight: 12 },
+  })
+    .webp({ delay: [100, 100] })
+    .toBuffer();
+  assert.equal((await sharp(animation).metadata()).pages, 2);
+  await assert.rejects(inspectImage(animation, "image/webp", "webp"), { status: 415 });
+});
+
+test("A damaged image with matching container boundaries cannot pass decoding", async () => {
+  const original = await sample().jpeg().toBuffer();
+  const truncated = Buffer.concat([
+    original.subarray(0, original.length - 40),
+    original.subarray(-2),
+  ]);
+  await assert.rejects(inspectImage(truncated, "image/jpeg", "jpg"), { status: 422 });
+});
+
+test("Cloudinary configuration enables uploads without a scanner and enforces the 2 MiB ceiling", async () => {
+  const { uploadLimit } = await import("../src/server/config.ts");
+  assert.equal(uploadLimit(), 0);
+  const previous = process.env.PROJECT_IMAGE_MAX_BYTES;
+  try {
+    process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME = "unit-test";
+    process.env.CLOUDINARY_API_SECRET = randomBytes(16).toString("hex");
+    process.env.CLOUDINARY_API_KEY = randomBytes(10).toString("hex");
+    assert.equal(uploadLimit(), 2097152);
+    process.env.PROJECT_IMAGE_MAX_BYTES = "2097153";
+    assert.equal(uploadLimit(), 0);
+    process.env.PROJECT_IMAGE_MAX_BYTES = "65536";
+    assert.equal(uploadLimit(), 65536);
+  } finally {
+    process.env.PROJECT_IMAGE_MAX_BYTES = previous;
+    for (const key of [
+      "NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME",
+      "CLOUDINARY_API_SECRET",
+      "CLOUDINARY_API_KEY",
+    ])
+      process.env[key] = "";
+  }
 });
 test("Cloudinary URL signatures use only managed paths and keep private configuration off the client", async () => {
   process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME = "unit-test";

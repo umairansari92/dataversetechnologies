@@ -272,3 +272,119 @@ test("Private notes, filtered search, retries, origin checks and fresh login rul
   );
   assert.equal((await post("session/register", {})).status, 403);
 });
+
+test("Only an authorized owner can stage a new WebP through the real project image route", async (context) => {
+  const { createHash, randomUUID, randomBytes } = await import("node:crypto");
+  const { default: sharp } = await import("sharp");
+  const { v2: cloudinary } = await import("cloudinary");
+  const { Writable } = await import("node:stream");
+  const { default: https } = await import("node:https");
+  const account = await users.findOne({ role: "owner" });
+  const project = await database.collection("projects").findOne({ slug: "cvifypro" });
+  const assets = database.collection("media_assets");
+  const token = randomBytes(32).toString("base64url");
+  const sessionId = createHash("sha256").update(token).digest("hex");
+  await sessions.insertOne({
+    _id: sessionId,
+    actorId: account._id,
+    revision: account.revision,
+    expiresAt: new Date(Date.now() + 1800000),
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  context.after(async () => {
+    for (const key of [
+      "NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME",
+      "CLOUDINARY_API_SECRET",
+      "CLOUDINARY_API_KEY",
+    ])
+      process.env[key] = "";
+    await sessions.deleteOne({ _id: sessionId });
+  });
+  const source = await sharp({
+    create: { width: 56, height: 27, channels: 3, background: "teal" },
+  })
+    .withMetadata()
+    .png()
+    .toBuffer();
+  const send = (body, headers = {}, id = project._id) =>
+    fetch(origin + "/api/admin/projects/" + id + "/images", {
+      method: "POST",
+      headers: {
+        origin,
+        cookie: "__Host-dv-session=" + token,
+        "content-type": "image/png",
+        "x-file-extension": "png",
+        ...headers,
+      },
+      body,
+    });
+  const uploads = [];
+  // Even an accidentally unmocked provider must not leave the test process.
+  context.mock.method(https, "request", () => {
+    throw Error("Unexpected external request");
+  });
+  context.mock.method(
+    cloudinary.uploader,
+    "upload_stream",
+    (options, done) =>
+      new Writable({
+        write(chunk, encoding, callback) {
+          uploads.push({ chunk, options });
+          done(null, {
+            public_id: options.public_id,
+            resource_type: "image",
+            type: "authenticated",
+            version: 1,
+            format: "webp",
+            bytes: chunk.length,
+            width: 56,
+            height: 27,
+            secure_url:
+              "https://res.cloudinary.com/" +
+              options.cloud_name +
+              "/image/authenticated/v1/" +
+              options.public_id +
+              ".webp",
+          });
+          callback();
+        },
+      }),
+  );
+  assert.equal(
+    (await send(source, { origin: "https://unrelated.example" })).status,
+    403,
+  );
+  assert.equal((await send(source, { cookie: "" })).status, 401);
+  assert.equal((await send(source)).status, 503);
+  process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME = "unit-test";
+  process.env.CLOUDINARY_API_SECRET = randomBytes(20).toString("hex");
+  process.env.CLOUDINARY_API_KEY = randomBytes(10).toString("hex");
+  assert.equal((await send(source, {}, randomUUID())).status, 404);
+  assert.equal((await send(source, { "x-file-extension": "jpg" })).status, 415);
+  assert.equal((await send(source, { "content-encoding": "gzip" })).status, 400);
+  assert.equal((await send(Buffer.from("no pixels"))).status, 415);
+  assert.equal((await send(Buffer.alloc(2097153))).status, 413);
+  assert.equal(uploads.length, 0);
+  assert.equal(await assets.countDocuments({ projectId: project._id }), 0);
+  const response = await send(source);
+  assert.equal(response.status, 201);
+  const payload = await response.json();
+  assert.equal(uploads.length, 1);
+  const [{ chunk, options }] = uploads;
+  assert.deepEqual(options.allowed_formats, ["webp"]);
+  assert.equal(options.type, "authenticated");
+  assert.equal(options.overwrite, false);
+  const header = await sharp(chunk).metadata();
+  assert.equal(header.format, "webp");
+  assert.equal(header.exif, undefined);
+  const saved = await assets.findOne({ _id: payload.data.id });
+  assert.equal(saved.state, "staged");
+  assert.equal(saved.projectId, project._id);
+  assert.equal(saved.ownerId, account._id);
+  assert.equal(saved.bytes, chunk.length);
+  assert.equal(saved.publicId, options.public_id);
+  await sessions.deleteOne({ _id: sessionId });
+  assert.equal((await send(source)).status, 401);
+  assert.equal(uploads.length, 1);
+});

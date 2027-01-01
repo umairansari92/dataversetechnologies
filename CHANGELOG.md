@@ -1,5 +1,10 @@
 # Changelog
 
+## Owner project images, 2027-01-02
+
+- Removed ClamAV setup for owner-only portfolio images. Sharp rebuilds a still WebP from validated pixels before signed storage. Input and output are capped at 2 MiB.
+- Added tests for malformed images, authorization, revocation and the exact bytes sent to a simulated storage provider.
+
 ## Operations workspace release candidate, 2027-01-01
 
 - Added persistence after explicit inquiry submission, notification retries, private notes and search.

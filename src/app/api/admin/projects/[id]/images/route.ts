@@ -9,7 +9,8 @@ import { failure, sameOrigin, readBody, limited } from "@/server/bff/request";
 import { owner } from "@/server/security/owner";
 import { sessionCookie } from "@/server/security/access";
 import { stage } from "@/server/services/assets";
-import { imageLimit } from "@/server/config";
+import { acceptsImageType } from "@/lib/cms";
+import { uploadLimit } from "@/server/config";
 export async function POST(
   request: NextRequest,
   context: RouteContext<"/api/admin/projects/[id]/images">,
@@ -24,7 +25,10 @@ export async function POST(
       return failure(400, "INVALID_REQUEST");
     const extension = request.headers.get("x-file-extension") ?? "";
     const mime = request.headers.get("content-type") ?? "";
-    const bytes = await readBody(request, imageLimit());
+    if (!acceptsImageType(mime, extension)) return failure(415, "UNSUPPORTED_TYPE");
+    const limit = uploadLimit();
+    if (!limit) return failure(503, "UNAVAILABLE");
+    const bytes = await readBody(request, limit);
     if (bytes instanceof Response) return bytes;
     return success(
       await stage(

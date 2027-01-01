@@ -21,6 +21,8 @@ Establishes security, privacy, and secret-handling requirements across the entir
 
 ## Complete File Inspection & Upload Policy (Mandatory)
 
+**Owner project image exception.** Under [ADR-011](24-decisions-log.md), only `POST /api/admin/projects/[id]/images` replaces the malware scan, scanner quarantine and scan verdict in steps 4, 8 and 9. Require same origin, throttling, an active authorized owner, a current project and bounded bytes in memory. Check file boundaries and format, fully decode one still image, then re-encode from pixels with Sharp. Reject failures before storage. Only a validated metadata-free WebP may reach authenticated Cloudinary storage. Record `image.uploaded` only after successful staging. This event carries no antivirus verdict. All other requirements remain in force.
+
 Every byte of an uploaded file must pass applicable inspection before trusted use — filenames, extensions, and client-declared MIME types are never sufficient:
 
 1. Enforce strict request and file size limits.

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { defaults, inquiryStates, projectStates, textField } from "@/lib/cms";
 import { protectedData } from "./guard";
-import { mailConfig, cloudConfig, scanConfig } from "../config";
+import { mailConfig, cloudConfig, imageLimit } from "../config";
 
 export type Search = Promise<Record<string, string | string[] | undefined>>;
 export const pageSize = 12;
@@ -207,7 +207,7 @@ export async function settings() {
     services: [
       ["Email configuration", mailConfig().success],
       ["Cloudinary credentials", configured(cloudConfig)],
-      ["Scan configuration", configured(scanConfig)],
+      ["Image size limit", configured(imageLimit)],
     ] as const,
   };
 }

@@ -21,7 +21,7 @@ DataVerse Technologies is a founder-led digital solutions company operated by Um
 | Backend API | Next.js Route Handlers | Contact, owner operations and maintenance |
 | Database | MongoDB Atlas | Driver installed, Atlas setup pending |
 | Validation | Zod | Strict inquiry and media schemas |
-| Media | Cloudinary | Signed server uploads, setup pending |
+| Media | Cloudinary | Owner-only Sharp reconstruction and signed WebP uploads, setup pending |
 | Deployment | Vercel | Release checks configured |
 
 Use Node 24 and a test mongod executable on PATH or via `MONGOD_PATH` for the test runner with native TypeScript imports. Run `npm run verify:release` for security checks, lint, formatting, types, production build and tests. For tests alone, first build with the same site URL and environment, then run `npm test`. GitHub Actions performs the full check for preview and production. Vercel repeats the source scan and dependency audit before building Next.js. Build success does not authorize publication.

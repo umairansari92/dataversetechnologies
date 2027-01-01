@@ -1,5 +1,11 @@
 # 24 — Architecture & Decisions Log
 
+## ADR-011. Reconstruct owner portfolio images, 2027-01-02
+
+At the owner's request, replace the external scanner in ADR-009 only for `POST /api/admin/projects/[id]/images`. No public or document uploads are authorized. Keep originals in bounded request memory. Reject format mismatches, invalid containers, animations and excessive dimensions. Use Sharp to decode to raw pixels and encode a new static WebP. Check the result before signed, authenticated storage. See [upload policy](12-security-policy.md) and [limits](34-operations.md).
+
+This reduces exposure to embedded content and avoids a separate scanning service. There is no malware verdict. Decoder vulnerabilities and harmful visual content remain possible. Keep codecs patched, use only owner-reviewed material and disable uploads if a codec is unsafe. The general scanning and quarantine requirements continue to apply to all other uploads.
+
 ## ADR-010. Separate setup from activation, 2027-01-01
 
 The owner will configure providers directly. Default to the original public portfolio and manual contact. A private import mode keeps public traffic separate from the new database until explicit activation. Gmail SMTP uses a dedicated App Password as an alternative to Resend. Both send only to the configured recipient. Hold unconfirmed SMTP attempts for review to avoid duplicates. See the [setup guide](34-operations.md).

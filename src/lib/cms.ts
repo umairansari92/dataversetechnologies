@@ -15,6 +15,11 @@ export const imageTypes = {
   "image/webp": ["webp"],
   "image/avif": ["avif"],
 };
+export function acceptsImageType(mime: string, extension: string) {
+  return Object.entries(imageTypes).some(
+    ([type, extensions]) => mime === type && extensions.includes(extension),
+  );
+}
 export const MAX_IMAGES = 5;
 export const textField = (length: number) =>
   z

@@ -33,7 +33,7 @@ Defines clear "Done" criteria for each major milestone so progress is verified o
 - [ ] Threat model ([30-threat-model.md](./30-threat-model.md)) updated for all new attack surfaces.
 - [ ] Frontend **and** independent backend validation tested (including boundary, malformed, and mass-assignment tests).
 - [ ] Authentication, session rotation/revocation, and server-side authorization tests passed (`401`/`403`/IDOR/privilege escalation).
-- [ ] Full-file inspection, malware scanning, quarantine, and fail-closed upload controls verified where uploads exist.
+- [ ] Verify fail-closed inspection, malware scanning and quarantine for general uploads. For the owner image exception in ADR-011 verify access, bounded decoding, WebP reconstruction and private storage in staging.
 - [ ] `npm audit` reviewed, secret scan passed, static analysis reviewed, and dynamic security testing (WSTG v4.2) completed where applicable.
 - [ ] Zero unresolved Critical or High findings without explicit documented owner risk acceptance.
 - [ ] Security regression tests passed; logs, alerts, backup restore test, and incident response readiness confirmed.

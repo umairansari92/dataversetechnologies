@@ -24,6 +24,7 @@ const environment = {
   CRON_SECRET: randomBytes(32).toString("hex"),
   VERCEL: "",
 };
+environment.PROJECT_IMAGE_MAX_BYTES = String(2 * 1024 * 1024);
 environment.TEST_OWNER_PASSWORD = randomBytes(32).toString("hex");
 environment.TEST_OTP = randomBytes(20).toString("hex");
 environment.TEST_RECOVERY = randomBytes(16).toString("hex");
@@ -35,7 +36,7 @@ for (const key of [
   "CONTACT_NOTIFICATION_EMAIL",
   "CLOUDINARY_API_KEY",
   "CLOUDINARY_API_SECRET",
-  "CLAMD_HOST",
+  "NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME",
 ])
   environment[key] = "";
 async function run(args) {
