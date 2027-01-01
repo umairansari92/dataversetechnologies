@@ -129,3 +129,8 @@
     gap: 1.85rem;
   }
 }
+.projects article,
+.typeset {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

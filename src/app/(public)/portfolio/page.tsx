@@ -5,17 +5,19 @@ import { PageHero } from "@/components/public/page-hero";
 import { ContactCtaSection } from "@/components/public/contact-cta-section";
 import { ExperienceLab } from "@/components/public/services/experience-lab";
 import { PortfolioPreviewSection } from "@/components/public/portfolio-preview-section";
-import { publishedCaseStudies } from "@/lib/public-content";
-import { CaseStudyCard } from "@/components/public/case-study-card";
+import { notFound } from "next/navigation";
 
 export const metadata = buildPageMetadata({
   title: "Our Work & Interactive Demos",
   description:
-    "Explore CVifyPro, Edu Liaquatabad, LifeSync Hub and Nikhaar, then try our interactive software demonstrations.",
+    "Browse our latest software projects and try interactive demonstrations of web applications, AI and automation.",
   path: "/portfolio",
 });
 
-export default function PortfolioPage() {
+export default async function PortfolioPage({ searchParams }: PageProps<"/portfolio">) {
+  const page = (await searchParams).page ?? "1";
+  if (typeof page !== "string" || !/^\d{1,4}$/.test(page) || Number(page) < 1)
+    notFound();
   return (
     <>
       <PageHero
@@ -32,17 +34,7 @@ export default function PortfolioPage() {
           </Link>
         </div>
       </PageHero>
-      <Work all />
-      {publishedCaseStudies.length > 0 && (
-        <section className="band paper">
-          <div className="frame">
-            <h2 className="heading">Published work</h2>
-            {publishedCaseStudies.map((study) => (
-              <CaseStudyCard key={study.slug} caseStudy={study} />
-            ))}
-          </div>
-        </section>
-      )}
+      <Work all page={Number(page)} />
       <PortfolioPreviewSection />
       <ExperienceLab />
       <ContactCtaSection />

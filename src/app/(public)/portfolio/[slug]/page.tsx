@@ -1,54 +1,28 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { projects } from "@/lib/projects";
-import { ProjectCover } from "@/components/public/business/work";
+import { publishedProject } from "@/server/services/portfolio";
+import { ProjectArticle } from "@/components/public/project-article";
 import { buildPageMetadata } from "@/lib/seo";
 type Details = { params: Promise<{ slug: string }> };
-function resolveProject(slug: string) {
-  return projects.find((project) => project.slug === slug) ?? notFound();
-}
 export async function generateMetadata({ params }: Details) {
-  const project = resolveProject((await params).slug);
-  return buildPageMetadata({
-    title: project.title + " | " + project.category,
-    description: project.summary,
+  const project = (await publishedProject((await params).slug)) ?? notFound();
+  const metadata = buildPageMetadata({
+    title:
+      project.seoTitle || [project.title, project.category].filter(Boolean).join(" | "),
+    description: project.seoDescription || project.tagline,
     path: "/portfolio/" + project.slug,
   });
+  const cover = project.images[0];
+  return cover
+    ? {
+        ...metadata,
+        openGraph: {
+          ...metadata.openGraph,
+          images: [{ url: cover.url, alt: cover.alt }],
+        },
+      }
+    : metadata;
 }
 export default async function ProjectPage({ params }: Details) {
-  const project = resolveProject((await params).slug);
-  return (
-    <article className="frame band">
-      <Link href="/portfolio" className="jump mb-8">
-        All projects
-      </Link>
-      <div className="split items-center">
-        <div>
-          <p className="lens">
-            {project.category} · {project.status}
-          </p>
-          <h1 className="heading">{project.title}</h1>
-          <p className="lead">{project.summary}</p>
-        </div>
-        <ProjectCover project={project} />
-      </div>
-      <div className="split border-foreground/15 mt-14 border-t pt-10">
-        <div>
-          <h2 className="subheading">What it does</h2>
-          <ul className="text-detail mt-4 list-disc space-y-2 pl-5">
-            {project.features.map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="subheading">Built with</h2>
-          <p className="lead">{project.technologies.join(" · ")}</p>
-          <Link className="action primary mt-7" href="/contact">
-            Discuss a similar project
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
+  const project = (await publishedProject((await params).slug)) ?? notFound();
+  return <ProjectArticle project={project} />;
 }

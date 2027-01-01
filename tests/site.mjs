@@ -15,6 +15,7 @@ export const origin = "http://127.0.0.1:" + server.address().port;
 after(async () => {
   server.close();
   await app.close();
+  if (globalThis.dvMongo) await (await globalThis.dvMongo).client.close();
 });
 
 export async function pageHtml(path) {

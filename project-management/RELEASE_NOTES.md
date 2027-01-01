@@ -1,5 +1,9 @@
 # Release Notes
 
+## Operations workspace release candidate (2027-01-01)
+
+The owner requested a setup deployment without credentials. Verify the four public projects, manual draft review and inactive sign-in. The owner will add the settings directly. Keep data collection and the CMS disabled until [the target checks](../docs/34-operations.md) pass. Confirm isolated staging storage, backup and recovery, an active owner and provider tests. Verify the existing public portfolio links against the approved published records before switching traffic. Test a submission, an owner sign-in, a publication and an unpublish on staging. Smoke check public routes and private access after promotion. Roll back the application to `f3dbbdb` if needed and retain the database and pending notifications for reconciliation.
+
 ## Optional mobile number (2027-01-01)
 
 The owner approved the updated project brief on `feat/optional-mobile`. Check the Contact page, Get a Quote and service dialogs with and without a number. Verify mobile tap targets and the reviewed email and WhatsApp text without sending a message. Older requests without `mobileNumber` remain valid. No new dependency, configuration or database changes are required. The rollback target is `a7030f2`.

@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
 import { pageHtml } from "./site.mjs";
 
@@ -35,7 +34,7 @@ test("Services is discoverable and all six detail pages have static links", asyn
   }
 });
 
-test("Services links to the standalone software demos", () => {
+test("Services links to the standalone software demos", async () => {
   assert.doesNotMatch(content, /id="lab"|Book a studio tour|<figure\b/);
   assert.match(content, /href="\/interactive-demos"[^>]*>Try the demos/);
   assert.equal(demoContent.match(/<h1\b/g)?.length, 1);
@@ -48,7 +47,7 @@ test("Services links to the standalone software demos", () => {
   assert.match(demoContent, /Reset demo/);
   assert.match(demoContent, /aria-haspopup="dialog"[^>]*>Discuss this service/);
   assert.match(demoContent, /href="\/contact"[^>]*>Other ways to contact us/);
-  const sitemap = readFileSync(".next/server/app/sitemap.xml.body", "utf8");
+  const sitemap = await pageHtml("/sitemap.xml");
   if (sitemap.includes("<loc>")) assert.match(sitemap, /\/interactive-demos<\/loc>/);
 });
 

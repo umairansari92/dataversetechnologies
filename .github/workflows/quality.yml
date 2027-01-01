@@ -23,4 +23,10 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci --ignore-scripts
+      - name: Prepare isolated MongoDB test binary
+        run: |
+          curl -fsSL --retry 3 https://repo.mongodb.org/apt/debian/dists/bookworm/mongodb-org/7.0/main/binary-amd64/mongodb-org-server_7.0.50_amd64.deb -o "$RUNNER_TEMP/mongo.deb"
+          echo "6d7e011dc0d89b40f7a555a0374d8135b4777a1bd3603509ab969d4adddcf9d6  $RUNNER_TEMP/mongo.deb" | sha256sum -c -
+          dpkg-deb -x "$RUNNER_TEMP/mongo.deb" "$RUNNER_TEMP/mongo"
+          echo "MONGOD_PATH=$RUNNER_TEMP/mongo/usr/bin/mongod" >> "$GITHUB_ENV"
       - run: npm run verify:release

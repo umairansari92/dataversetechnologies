@@ -1,5 +1,7 @@
 # 20 — Deployment and Environments
 
+For a setup deployment, leave `DATAVERSE_MODE` unset. Verify the original portfolio, manual drafts and disabled login. This deployment needs no credentials. Before activating data collection and the CMS, follow [operations setup](34-operations.md). Verify the target with `npm run check:operations` and test the complete provider workflow on staging.
+
 ## Purpose
 
 Defines environment separation and the planned **Vercel** deployment process.

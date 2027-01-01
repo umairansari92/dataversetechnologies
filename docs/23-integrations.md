@@ -6,9 +6,10 @@ Tracks planned, legacy, and pending third-party integrations. **Do not install o
 
 | Integration                           | Purpose                        | Current Status                            | Notes                                          |
 | ------------------------------------- | ------------------------------ | ----------------------------------------- | ---------------------------------------------- |
-| **MongoDB Atlas**                     | Primary database               | Proposed (Phase 7)                        | Schema drafted in `09-database-schema.md`      |
-| **Cloudinary**                        | Media upload & optimization    | Proposed (Phase 9)                        | Signed/validated uploads only                  |
-| **Email Provider** (e.g., Resend)     | Inquiry notification emails    | Pending selection                         | Choose before Phase 6/10                       |
+| **MongoDB Atlas**                     | Primary database               | Gateway installed, Atlas pending          | Schema drafted in `09-database-schema.md`      |
+| **Cloudinary**                        | Media upload & optimization    | Installed, live test pending              | Signed/validated uploads only                  |
+| **Gmail SMTP**                        | Owner inquiry notifications    | Transport tested with simulated responses | Dedicated App Password, exclusive with Resend  |
+| **Resend**                            | Inquiry notification emails    | Outbox implemented                        | Verified sender required                       |
 | **Google Analytics (`G-0K5EEQB813`)** | Traffic analytics              | Found in `legacy/` — **Pending decision** | Confirm whether to retain; load lazily         |
 | **Tawk.to Live Chat**                 | Live visitor chat widget       | Found in `legacy/` — **Pending decision** | Confirm whether to retain; evaluate perf/UX    |
 | **HubSpot Script (`243357160.js`)**   | External CRM/tracking          | Found in `legacy/` — **Pending decision** | Confirm if still needed once custom CRM exists |

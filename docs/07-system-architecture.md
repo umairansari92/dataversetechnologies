@@ -16,10 +16,10 @@ Keep the platform simple, single-repo, strongly typed, and maintainable. Introdu
 | Language       | TypeScript `6.0.3` (strict)                        | Installed                                                   |
 | Styling        | Tailwind CSS `4.3.5`                               | Installed                                                   |
 | Backend API    | Next.js Route Handlers (`src/app/api/**/route.ts`) | **Confirmed (`ADR-005`)** — single full-stack app initially |
-| Database       | MongoDB Atlas                                      | **Proposed** (pending approval/setup)                       |
-| Validation     | Zod                                                | **Proposed** (not yet installed)                            |
-| Media storage  | Cloudinary                                         | **Proposed** (not yet installed)                            |
-| Auth           | HTTP-only cookie sessions + server-side RBAC       | **Proposed** (not yet implemented)                          |
+| Database       | MongoDB Atlas                                      | Implemented locally, Atlas pending                          |
+| Validation     | Zod                                                | Installed                                                   |
+| Media storage  | Cloudinary                                         | Installed                                                   |
+| Auth           | HTTP-only cookie sessions + server-side RBAC       | Implemented, owner setup pending                            |
 | Hosting        | Vercel                                             | **Planned**                                                 |
 
 ## Confirmed Architecture Rules (`ADR-005`)

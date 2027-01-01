@@ -40,21 +40,68 @@ const fields = [
   { key: "description", title: "Project description" },
 ] as const;
 
-function Review({ draft, edit }: { draft: string; edit: () => void }) {
+function Review({
+  inquiry,
+  edit,
+  direct,
+}: {
+  inquiry: Inquiry;
+  edit: () => void;
+  direct: boolean;
+}) {
+  const draft = composeDraft(inquiry);
+  const [sending, setSending] = useState(false);
+  const [received, setReceived] = useState(false);
+  const [issue, setIssue] = useState("");
+  async function send() {
+    if (!direct || sending || received) return;
+    setSending(true);
+    setIssue("");
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(inquiry),
+        signal: AbortSignal.timeout(18000),
+      });
+      if (response.status === 429) {
+        setIssue("Please wait a few minutes or use email or WhatsApp.");
+        return;
+      }
+      const reply = await response.json();
+      if (!response.ok || reply?.success !== true || reply.data?.received !== true)
+        throw new Error("Unconfirmed");
+      setReceived(true);
+    } catch {
+      setIssue(
+        "We couldn’t confirm your submission. Try again or reach us by email or WhatsApp.",
+      );
+    } finally {
+      setSending(false);
+    }
+  }
   const contact = siteConfig.provisionalContact;
   const encoded = encodeURIComponent(draft);
   const heading = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     heading.current?.focus();
-  }, []);
+  }, [received]);
+  if (received)
+    return (
+      <p ref={heading} tabIndex={-1} role="status" className="lead">
+        Thanks, we’ve received your inquiry. We’ll review your brief and get back to
+        you.
+      </p>
+    );
   return (
     <div className="enter">
       <p role="status" tabIndex={-1} ref={heading} className="text-lg font-medium">
         Your draft is ready. Nothing has been sent.
       </p>
       <p className="lead">
-        Check the details, then send the message in your email app or WhatsApp. You can
-        also copy the text below.
+        {direct
+          ? "Send your inquiry directly to DataVerse, or use email or WhatsApp instead."
+          : "Open your draft in email or WhatsApp, then send it from there."}
       </p>
       <p
         className="border-foreground/20 bg-foreground/5 my-5 max-h-[32dvh] overflow-auto rounded-xl border p-5 [overflow-wrap:anywhere] whitespace-pre-wrap"
@@ -62,9 +109,24 @@ function Review({ draft, edit }: { draft: string; edit: () => void }) {
       >
         {draft}
       </p>
+      {issue && (
+        <p role="alert" className="text-error mb-4">
+          {issue}
+        </p>
+      )}
       <div className="flex flex-wrap gap-3">
+        {direct && (
+          <button
+            type="button"
+            className="action primary"
+            onClick={send}
+            disabled={sending}
+          >
+            {sending ? "Sending…" : "Send inquiry"} <ArrowRight aria-hidden="true" />
+          </button>
+        )}
         <a
-          className="action primary"
+          className={direct ? "action" : "action primary"}
           href={
             "mailto:" + contact.email + "?subject=Project%20inquiry&body=" + encoded
           }
@@ -82,7 +144,7 @@ function Review({ draft, edit }: { draft: string; edit: () => void }) {
           WhatsApp
         </a>
       </div>
-      <button className="jump mt-3" type="button" onClick={edit}>
+      <button className="jump mt-3" type="button" disabled={sending} onClick={edit}>
         Edit brief
       </button>
     </div>
@@ -91,7 +153,8 @@ function Review({ draft, edit }: { draft: string; edit: () => void }) {
 
 export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
   const prefix = useId();
-  const [draft, setDraft] = useState("");
+  const [direct, setDirect] = useState(false);
+  const [draft, setDraft] = useState<Inquiry | null>(null);
   const [errors, setErrors] = useState<Issues>({});
   const [pending, setPending] = useState(false);
   const [warning, setWarning] = useState("");
@@ -146,7 +209,8 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
         body.data.valid !== true
       )
         throw new Error("Unexpected response");
-      setDraft(composeDraft(result.inquiry));
+      setDirect(response.headers.get("X-Inquiry-Delivery") === "direct");
+      setDraft(result.inquiry);
     } catch {
       if (!controller.signal.aborted)
         setWarning(
@@ -161,9 +225,10 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
     <div>
       {draft && (
         <Review
-          draft={draft}
+          direct={direct}
+          inquiry={draft}
           edit={() => {
-            setDraft("");
+            setDraft(null);
             focus("description");
           }}
         />
@@ -237,8 +302,8 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
           })}
         </fieldset>
         <p className="text-muted my-4 text-sm leading-relaxed">
-          We check the draft on our server without saving it. You send it yourself.
-          Leave out passwords and sensitive details.{" "}
+          We check your draft without saving it. You choose how to send it. Leave out
+          passwords and sensitive details.{" "}
           <Link href="/privacy-policy" className="underline">
             Privacy
           </Link>

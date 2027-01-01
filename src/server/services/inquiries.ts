@@ -14,7 +14,12 @@ const draftSchema = z.strictObject({
 });
 
 // The backend accepts unknown input even when invoked without an HTTP handler.
-export function validInquiry(candidate: unknown) {
+export function parseInquiry(candidate: unknown) {
   const result = draftSchema.safeParse(candidate);
-  return result.success && checkInquiry(result.data).ok;
+  if (!result.success) return null;
+  const checked = checkInquiry(result.data);
+  return checked.ok ? checked.inquiry : null;
+}
+export function validInquiry(candidate: unknown) {
+  return !!parseInquiry(candidate);
 }

@@ -1,8 +1,8 @@
-# 09 — Database Schema (Design Only)
+# 09 — Database Schema
 
 ## Purpose
 
-Proposed **MongoDB Atlas** collection design for Phase 7+. **No database models or connections exist yet.**
+The operations schema below is implemented. Later content collections remain proposals.
 
 ## Shared Conventions
 
@@ -11,7 +11,29 @@ Proposed **MongoDB Atlas** collection design for Phase 7+. **No database models 
 - Prefer soft-archiving over hard deletion for business records and logs.
 - All slugs must be URL-safe, lowercase, and uniquely indexed.
 
-## Planned Collections
+## Operations migration 001
+
+Run the additive, repeatable migration in [the handover](34-operations.md). Models live in `src/server/db/models.ts`. String IDs use UUIDs except for hashed tokens, rate buckets, singleton settings and migration markers.
+
+| Collection                 | Behavior and indexes                                                                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| admin_users                | Unique email and unique partial owner index. Active role, revision, Argon2id, encrypted TOTP, replay counter, recovery digests and optional passkey.                            |
+| sessions                   | Token hash primary key, actor revision and TTL expiration with explicit time checks.                                                                                            |
+| challenges, inbox_searches | Short-lived challenge or owner-bound search, with TTL indexes.                                                                                                                  |
+| projects                   | Unique stable slug, publication, featured order and updated-time indexes. Up to five ordered image IDs and alt texts. Revisions protect writes. Deletion preserves a tombstone. |
+| media_assets               | Unique Cloudinary ID, owner, project, version, URL, bytes, dimensions, format, state and retry time. Indexed by project and cleanup state.                                      |
+| inquiries                  | Name, email, optional mobile and company, budget, service, description, status, revision, timestamp and private notes. Indexes on email and status plus time.                   |
+| notifications              | Inquiry ID as primary key, lease, attempts, provider ID and status. Indexed by next due time within status.                                                                     |
+| rate_limits, deduplication | Fixed time buckets and ten-minute duplicate fingerprints with TTL indexes.                                                                                                      |
+| company_settings           | Singleton with featured limit and email notification preference.                                                                                                                |
+| activity_logs              | Append-only actor, event and target identifiers. Newest-first and per-resource indexes.                                                                                         |
+| migrations                 | Completed version and timestamp.                                                                                                                                                |
+
+The server commits inquiry, duplicate marker and notification together. It commits project, asset associations and audit event together. External delivery and deletion happen separately. Owner writes recheck the session and active revision in the transaction.
+
+## Earlier design proposals
+
+The following planning table is historical. The operations migration above takes precedence.
 
 | Collection         | Key Fields                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Required Indexes                                                                                       |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |

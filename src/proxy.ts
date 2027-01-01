@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
       (development ? " 'unsafe-eval'" : ""),
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://res.cloudinary.com",
     "font-src 'self'",
     "connect-src 'self'" + (development ? " ws:" : ""),
     "frame-src 'none'",

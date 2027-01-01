@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [{ "path": "/api/maintenance", "schedule": "15 2 * * *" }],
   "framework": "nextjs",
   "outputDirectory": ".next",
   "buildCommand": "npm run check:security && npm audit --audit-level=high && npm run build"

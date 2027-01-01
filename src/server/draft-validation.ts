@@ -1,5 +1,6 @@
 import "server-only";
 import { failure, jsonRequest } from "./bff/request";
+import { acceptsInquiries } from "./config";
 import { validInquiry } from "./services/inquiries";
 
 export async function validateDraft(request: Request) {
@@ -9,7 +10,12 @@ export async function validateDraft(request: Request) {
     if (!validInquiry(candidate)) return failure(422, "VALIDATION_ERROR");
     return Response.json(
       { success: true, data: { valid: true } },
-      { headers: { "Cache-Control": "no-store" } },
+      {
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Inquiry-Delivery": acceptsInquiries() ? "direct" : "manual",
+        },
+      },
     );
   } catch {
     console.error(JSON.stringify({ event: "draft.validation_failed" }));

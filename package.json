@@ -10,19 +10,31 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node scripts/test.mjs",
     "check:security": "node scripts/check-security.mjs",
-    "verify:release": "npm run check:security && npm audit --audit-level=high && npm run format:check && npm run lint && next typegen && npm run typecheck && npm run build && npm test"
+    "verify:release": "npm run check:security && npm audit --audit-level=high && npm run format:check && npm run lint && next typegen && npm run typecheck && npm run build && npm test",
+    "db:migrate": "node --conditions=react-server --env-file-if-exists=.env.local scripts/migrate.mjs",
+    "owner": "node --conditions=react-server --env-file-if-exists=.env.local scripts/owner.mjs",
+    "check:operations": "node --conditions=react-server --env-file-if-exists=.env.local scripts/check-operations.mjs"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=24"
   },
   "dependencies": {
+    "@node-rs/argon2": "2.2.2",
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
+    "cloudinary": "2.12.1",
     "clsx": "^2.1.1",
+    "jose": "6.3.1",
     "lucide-react": "^1.96.0",
+    "mongodb": "8.0.0",
     "next": "^16.5.3",
+    "nodemailer": "11.4.1",
+    "otpauth": "9.6.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "server-only": "0.0.1",
     "sharp": "0.35.6",
     "tailwind-merge": "^3.7.3",
     "three": "0.188.0",

@@ -1,3 +1,4 @@
+// Retain approved public work until the owner activates the published database catalog.
 export type Project = {
   slug: string;
   title: string;
