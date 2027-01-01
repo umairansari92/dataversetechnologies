@@ -1,31 +1,20 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ProjectCover } from "./project-cover";
 import { ArrowUpRight } from "lucide-react";
-import { projects, featuredProjects, type Project } from "@/lib/projects";
+import { publishedProjects } from "@/server/services/portfolio";
 import styles from "./work.module.css";
 
-export function ProjectCover({ project }: { project: Project }) {
-  return (
-    <div className={styles.cover}>
-      {project.image ? (
-        <Image
-          width={980}
-          height={484}
-          src={"/work/" + project.image + ".webp"}
-          alt={project.alt ?? ""}
-          unoptimized
-        />
-      ) : (
-        <div className={styles.typeset}>
-          <strong>{project.title}</strong>
-          <span>{project.category}</span>
-        </div>
-      )}
-    </div>
-  );
-}
-export function Work({ all = false }: { all?: boolean }) {
-  const selected = all ? projects : featuredProjects(projects);
+export async function Work({
+  all = false,
+  page = 1,
+}: {
+  all?: boolean;
+  page?: number;
+}) {
+  const { selected, more } = await publishedProjects(all, page).catch(() => {
+    console.error(JSON.stringify({ event: "portfolio.unavailable" }));
+    return { selected: [], more: false };
+  });
   return (
     <section
       className={"frame " + styles.wrap}
@@ -42,14 +31,22 @@ export function Work({ all = false }: { all?: boolean }) {
           </Link>
         )}
       </div>
+      {!selected.length && (
+        <p className="lead">
+          No projects to display here yet.{" "}
+          <Link href="/interactive-demos" className="underline">
+            Explore interactive demos
+          </Link>
+        </p>
+      )}
       <div className={styles.projects}>
         {selected.map((project) => (
           <article key={project.slug} className="reveal">
             <ProjectCover project={project} />
             <p className={styles.category}>{project.category}</p>
             <h3>{project.title}</h3>
-            <p className={styles.summary}>{project.summary}</p>
-            <p className={styles.status}>{project.status}</p>
+            <p className={styles.summary}>{project.tagline}</p>
+            <p className={styles.status}>{project.kind}</p>
             <p className={styles.stack}>
               {project.technologies.slice(0, 2).join(" · ")}
             </p>
@@ -63,6 +60,20 @@ export function Work({ all = false }: { all?: boolean }) {
           </article>
         ))}
       </div>
+      {all && (
+        <div className="actions">
+          {page > 1 && (
+            <Link className="action" href={"/portfolio?page=" + (page - 1) + "#work"}>
+              Previous projects
+            </Link>
+          )}
+          {more && (
+            <Link className="action" href={"/portfolio?page=" + (page + 1) + "#work"}>
+              More projects
+            </Link>
+          )}
+        </div>
+      )}
     </section>
   );
 }

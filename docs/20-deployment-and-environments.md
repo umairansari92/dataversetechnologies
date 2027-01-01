@@ -1,5 +1,7 @@
 # 20 — Deployment and Environments
 
+Before any Phase 2 rollout, follow [operations setup](34-operations.md). Verify the target with `npm run check:operations` and test the complete provider workflow on staging.
+
 ## Purpose
 
 Defines environment separation and the planned **Vercel** deployment process.

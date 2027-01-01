@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines planned Next.js Route Handler endpoints (`route.ts`), conventions, and response shapes. The public draft check below is implemented. Lead submission and administrative endpoints remain proposed.
+Defines planned Next.js Route Handler endpoints (`route.ts`), conventions, and response shapes. The operations and draft contracts below are implemented. Older proposed routes remain for planning only.
 
 > **Boundary rule (`ADR-005`):** Server Components should call `src/server/services/*` directly for internal reads instead of fetching these routes over HTTP. Use Route Handlers as the explicit API boundary for browser requests (forms, filters, admin mutations) and external integrations.
 
@@ -18,7 +18,7 @@ Defines planned Next.js Route Handler endpoints (`route.ts`), conventions, and r
 
 ## Request boundaries
 
-The browser requests a draft review from the route handler. The BFF checks the origin, method, encoding, streamed length and request limit before parsing JSON. The server service applies a strict Zod schema and business validation. It accepts no query, persistence flags or arbitrary fields. Confirmation never means delivery. The media handler is internal code with no route. Do not expose it without a verified session provider, restricted storage and a working full-byte scanner.
+The browser requests a draft review from the route handler. The BFF checks the origin, method, encoding, streamed length and request limit before parsing JSON. The server service applies a strict Zod schema and business validation. It accepts no query, persistence flags or arbitrary fields. Confirmation never means delivery. Only the project image endpoint in the operations table accepts media. It requires a verified owner session, a project, restricted storage and a working full-byte scanner.
 
 ## Local implementation of draft validation
 
@@ -35,13 +35,32 @@ The browser requests a draft review from the route handler. The BFF checks the o
 | description  | 900   | At least ten characters, with text or digits. LF allowed           |
 | website      | 0     | Empty honeypot                                                     |
 
-The backend checks raw lengths and NFC-normalized lengths in UTF-16 units. The client and server both check the fields. Success returns `{"success":true,"data":{"valid":true}}` with no submitted content. This confirms validation only. The browser builds an encoded draft for a fixed recipient. The user sends it separately. Invalid input produces a safe error envelope. Errors include 400 for invalid JSON or query parameters, 403 for origin mismatch, 405 for unsupported methods, 408 for a read exceeding five seconds, 413 for oversized bodies, 415 for unsupported media, 422 for field errors and 429 for throttling. The framework handles unsupported methods.
+The backend checks raw lengths and NFC-normalized lengths in UTF-16 units. The client and server both check the fields. Success returns `{"success":true,"data":{"valid":true}}` with no submitted content. This confirms validation only. The visitor can submit the reviewed brief through the separate inquiry endpoint or use an email or WhatsApp draft addressed to the configured recipient. Invalid input produces a safe error envelope. Errors include 400 for invalid JSON or query parameters, 403 for origin mismatch, 405 for unsupported methods, 408 for a read exceeding five seconds, 413 for oversized bodies, 415 for unsupported media, 422 for field errors and 429 for throttling. The framework handles unsupported methods.
 
 Mobile numbers may include a leading plus sign, spaces, periods, hyphens and parenthesized groups of digits. This is a format check only. A blank or omitted number stays out of the reviewed text and both contact links.
 
-The limiter allows 15 checks per minute per bucket per process and bounds the map to 1,024 buckets. Outside Vercel, or without the platform header, requests share one bucket. No request body is persisted. Before introducing lead storage or message delivery, add durable distributed limits, retention controls and the separately reviewed submission contract.
+The limiter allows 15 checks per minute per bucket per process and bounds the map to 1,024 buckets. Outside Vercel, or without the platform header, requests share one bucket. Draft validation does not persist a request body. The separate inquiry endpoint stores confirmed submissions, checks shared rate limits and deduplicates in MongoDB. See the [operations handover](34-operations.md) for the retention decision required before launch.
 
-## Planned Public Endpoints
+## Operations endpoints
+
+All browser writes require an allowed same-origin request. Use JSON unless specified. Admin pages read via the protected server data layer. Unknown fields are rejected. Sessions are host-only secure cookies. Responses are not shared-cacheable. Expect 401 for missing identity, 403 for denied or stale authorization, 409 for a stale record or duplicate slug, 422 for invalid input and 503 if a dependency is unavailable.
+
+| Method and path                                            | Contract                                                                                                                                          |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST /api/inquiries                                        | Same fields as draft review. 201 after durable storage. 200 for an already saved duplicate within ten minutes. Both return `data.received`.       |
+| POST /api/admin/session/login                              | Email, password and authenticator or recovery code. Rotate session on success.                                                                    |
+| POST /api/admin/session/logout                             | Empty object. Revoke session and expire cookie.                                                                                                   |
+| POST /api/admin/session/challenge or /verify-key           | Create a discoverable passkey request or verify its single-use ID and assertion.                                                                  |
+| POST /api/admin/session/register, /save-key or /remove-key | Fresh owner session. Issue registration options, verify a credential or remove the key and revoke sessions.                                       |
+| POST /api/admin/search                                     | Owner-only query string in a JSON q field. Return an opaque ID for a ten-minute inbox search.                                                     |
+| POST /api/admin/inquiries/[id]                             | Update action with revision, status and note, or retry action for a recoverable notification.                                                     |
+| POST /api/admin/projects                                   | Strict project input in `src/lib/cms.ts`. Revision zero creates a draft. Later saves require the current revision. Publish or archive via status. |
+| DELETE /api/admin/projects                                 | Fresh owner, project ID, revision and explicit confirm flag. Soft deletion with separate cleanup.                                                 |
+| POST /api/admin/projects/[id]/images                       | Raw bytes, matching Content-Type and X-File-Extension. Returns a temporary image ID and signed preview after inspection.                          |
+| POST /api/admin/settings                                   | Fresh owner. Set notifications and featuredLimit from 1 to 4.                                                                                     |
+| GET /api/maintenance                                       | Scheduled service only. Require bearer CRON_SECRET. Process bounded retry and cleanup batches.                                                    |
+
+## Historical proposals
 
 | Method | Endpoint               | Purpose                                      | Auth / Protections                    |
 | ------ | ---------------------- | -------------------------------------------- | ------------------------------------- |

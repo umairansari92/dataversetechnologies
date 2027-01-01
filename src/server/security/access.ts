@@ -53,6 +53,7 @@ export function accessControl(store: SessionStore) {
     };
   }
   return {
+    current,
     // The identity verifier must run on the server. Never pass a request body as the actor.
     async signIn(verifyIdentity: () => Promise<unknown>, previous: unknown) {
       const actorId = z.uuid().safeParse(await verifyIdentity());

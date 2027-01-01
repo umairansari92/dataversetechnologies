@@ -5,7 +5,7 @@
 
 DataVerse Technologies is a founder-led digital solutions company operated by Umair from Pakistan, serving clients internationally. This repository hosts the Next.js platform replacing the preserved legacy static portfolio (`legacy/`).
 
-> The public site and draft validation are implemented. The revised homepage is under local review. Private services are not connected to live providers. See [project status](./project-management/STATUS.md).
+> The public site and private workspace share one Next.js deployment. See [operations setup](docs/34-operations.md) for migration, owner provisioning and provider requirements. See [project status](./project-management/STATUS.md).
 
 ## Current Tech Stack
 
@@ -18,13 +18,13 @@ DataVerse Technologies is a founder-led digital solutions company operated by Um
 | Icons & Utilities | `lucide-react`, `clsx`, `tailwind-merge` | Installed |
 | Quality Tooling | ESLint `9`, Prettier `3` (+ Tailwind plugin) | Installed |
 | Runtime | Node.js `24` / npm `11` | Tested locally, Node 24 targeted in CI |
-| Backend API | Next.js Route Handlers | Draft validation only |
-| Database | MongoDB Atlas | Proposed (pending approval/setup) |
+| Backend API | Next.js Route Handlers | Contact, owner operations and maintenance |
+| Database | MongoDB Atlas | Driver installed, Atlas setup pending |
 | Validation | Zod | Strict inquiry and media schemas |
-| Media | Cloudinary | Proposed (not yet installed) |
+| Media | Cloudinary | Signed server uploads, setup pending |
 | Deployment | Vercel | Release checks configured |
 
-Use Node 24 for the test runner with native TypeScript imports. Run `npm run verify:release` for security checks, lint, formatting, types, production build and tests. For tests alone, first build with the same site URL and environment, then run `npm test`. GitHub Actions performs the full check for preview and production. Vercel repeats the source scan and dependency audit before building Next.js. Build success does not authorize publication.
+Use Node 24 and a test mongod executable on PATH or via `MONGOD_PATH` for the test runner with native TypeScript imports. Run `npm run verify:release` for security checks, lint, formatting, types, production build and tests. For tests alone, first build with the same site URL and environment, then run `npm test`. GitHub Actions performs the full check for preview and production. Vercel repeats the source scan and dependency audit before building Next.js. Build success does not authorize publication.
 
 ## Getting Started
 

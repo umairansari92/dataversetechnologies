@@ -34,14 +34,16 @@ export default function PrivacyPolicyPage() {
               <h2 className="subheading">1. Information We Collect</h2>
               <p className="text-ink-secondary">
                 When you review a project brief, our server checks the fields without
-                recording the message. A temporary request counter limits abuse. Your
-                draft stays on this page until you choose a contact app. Opening a draft
-                shares the text with the selected email or messaging service. When you
-                contact {siteConfig.name} via email or direct messaging channels, we
-                receive the contact details and project information you voluntarily
-                provide, such as your name, email address, company name, and project
-                requirements. If you include a mobile number, it appears in your draft
-                so we can reach you there.
+                recording the message. A temporary request counter limits abuse. If you
+                select Send inquiry, we store your brief and contact details, including
+                any optional mobile number, in our private inquiry database and may send
+                an internal notification through Resend. You can also use email or
+                WhatsApp instead. Opening a draft shares the text with the selected
+                email or messaging service. When you contact {siteConfig.name} via email
+                or direct messaging channels, we receive the contact details and project
+                information you voluntarily provide, such as your name, email address,
+                company name, and project requirements. If you include a mobile number,
+                it appears in your draft so we can reach you there.
               </p>
               <p className="text-ink-secondary">
                 When you switch themes, we save your color preference in a first-party
@@ -64,9 +66,9 @@ export default function PrivacyPolicyPage() {
               <h2 className="subheading">3. Data Retention &amp; Security</h2>
               <p className="text-ink-secondary">
                 We apply data-minimization principles and reasonable technical controls
-                to protect inquiry records from unauthorized access. Final retention
-                periods and third-party processor disclosures (hosting, email,
-                analytics) will be confirmed before Phase 6/12 launch.
+                to protect inquiry records from unauthorized access. We keep inquiries
+                to manage correspondence and follow-up. The retention schedule is
+                pending review before launch.
               </p>
             </div>
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Operations workspace release candidate, 2027-01-01
+
+- Added persistence after explicit inquiry submission, notification retries, private notes and search.
+- Added owner provisioning, mandatory second factor for passwords, device passkey support, revocable sessions and activity history.
+- Added project management, signed image processing and published-only portfolio pages. The historical examples are excluded from production queries.
+
 All notable changes to the DataVerse Technologies platform are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses semantic versioning once public releases begin.

@@ -92,6 +92,7 @@ export async function jsonRequest(
   request: Request,
   scope: string,
   limit: number,
+  maxBytes = 8192,
 ): Promise<unknown> {
   if (!sameOrigin(request)) return failure(403, "ORIGIN_REJECTED");
   if (new URL(request.url).search) return failure(400, "INVALID_REQUEST");
@@ -103,7 +104,7 @@ export async function jsonRequest(
   )
     return failure(415, "UNSUPPORTED_TYPE");
   if (limited(request, scope, limit)) return failure(429, "RATE_LIMITED");
-  const bytes = await readBody(request, 8192);
+  const bytes = await readBody(request, maxBytes);
   if (bytes instanceof Response) return bytes;
   try {
     return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));

@@ -1,12 +1,12 @@
 # 11. Authentication and authorization
 
-Private login is not exposed. The session module takes a server identity verifier, rotates a 256-bit opaque token, persists its hash through a store interface, checks an absolute 30-minute lifetime and re-reads the actor’s active state, role and security revision. The host-only cookie is Secure, HttpOnly and SameSite Strict. Revoke on logout. Increment the actor revision on credential or privilege changes. Require a fresh login after any revision change.
+The owner signs in at `/admin/login`. There is no public registration. Provision through [the terminal procedure](34-operations.md). Passwords use Argon2id. TOTP seeds are encrypted using JWE with a separately managed key. The last used time step and consumed recovery codes are updated transactionally. One optional user-verified passkey can be registered with a single-use two-minute challenge. Login creates a fresh 256-bit opaque token. Only its hash is stored. Sessions expire after 30 minutes and are invalidated on logout or owner revision change.
 
-Only owners and assigned editors may prepare draft project media. Both the BFF and service call the access check. A real storage adapter must enforce the returned project, actor, role, session revision, expiration and assignment within the write, even if authorization changes during scanning. The current tests use temporary records. No production storage or identity verifier is bound.
+All workspace pages and admin mutations require an active owner. Protected writes recheck credentials and ownership in the transaction. Publish, unpublish, delete, account security and settings writes require a sign-in within ten minutes. Rate counters are shared in MongoDB. Failed logins return a generic message. The dashboard only shows credential presence and never displays stored authentication material.
 
-## Recommended Session Strategy
+## Session strategy
 
-- **Preferred approach:** **Opaque database-backed sessions** stored in MongoDB (`sessions` collection) with a hashed token (`tokenHash`) and delivered via an **HTTP-only, `Secure` (production), `SameSite=Lax` cookie**.
+- MongoDB stores the session hash as the document ID. The browser holds the opaque token in a host-only cookie with `HttpOnly`, `Secure` and `SameSite=Strict`.
 - **Why not assume JWT by default?** Database-backed sessions allow instant server-side revocation (logout, account disable, compromised device) without complex refresh-token/blocklist machinery. JWT may only be adopted later if stateless multi-service verification becomes necessary (record as an ADR).
 
 ## Password Security
@@ -17,7 +17,7 @@ Only owners and assigned editors may prepare draft project media. Both the BFF a
 ## Login Protection
 
 - Rate-limit login attempts per IP and per account email.
-- Track `failedLoginCount` and temporary lockouts (`lockedUntil`).
+- Record failed attempts in the activity log. Shared rate buckets expire automatically.
 - Return generic failure messages (`"Invalid credentials"`) to prevent account enumeration.
 
 ## Role-Based Access Control (RBAC)
@@ -30,7 +30,9 @@ Proposed minimal roles:
 | `editor` | Manage drafts/content (projects, blog, services, media) and publish if permitted                      |
 | `viewer` | Read-only dashboard/CRM visibility if needed later                                                    |
 
-## Session Lifecycle, Cookies & MFA Evaluation
+## Design notes for future account management
+
+The following are design considerations. Password resets, self-service account recovery and additional roles are outside this release. The current controls are described above.
 
 - **Opaque server-managed sessions** in MongoDB (`sessions`) with CSPRNG entropy (`≥ 256` bits), storing only a cryptographic hash (`tokenHash`).
 - **Cookie flags:** `HttpOnly`, `Secure` (production), `SameSite=Lax` (or `Strict`), explicit expiration (`TTL` index).

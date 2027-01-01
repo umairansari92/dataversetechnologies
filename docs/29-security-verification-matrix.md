@@ -1,5 +1,18 @@
 # 29 — Security Verification Matrix
 
+## Operations verification
+
+The following local checks supersede the earlier adapter-only status. Production evidence remains outstanding.
+
+| Boundary            | Evidence                                                                                                                                      | Remaining verification                                          |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Identity and writes | Real loopback replica set, role, deactivation, revision change, MFA reuse, logout, expiration, cross-origin denial and fresh session tests    | Hosted login, production network grants, incident recovery      |
+| Contact             | Concurrent duplicate protection, persistent inquiry after provider error, retry claim and idempotency tests                                   | Verified domain, delivery and retention                         |
+| Media               | Byte limits, signature and format, scan rejection, re-encoding, managed path, SDK response validation, cleanup and five-image database checks | Live ClamAV configuration, Cloudinary storage, CDN invalidation |
+| Portfolio           | Draft isolation, unpublished 404, publication, metadata, sitemap and guarded deletion                                                         | Load approved content before cutover                            |
+
+A local regression initially returned HTTP 200 with a not-found body for a draft because streaming started first. The project layout now verifies visibility before the loading boundary. An integration test checks both unpublished responses and public content isolation.
+
 ## Purpose
 
 Maps **DataVerse Technologies** security controls to current official industry standards, records authoritative source versions and review dates, and tracks implementation status honestly.

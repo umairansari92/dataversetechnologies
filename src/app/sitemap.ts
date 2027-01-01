@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/lib/projects";
+import { publishedSlugs } from "@/server/services/portfolio";
+export const dynamic = "force-dynamic";
 import { guides } from "@/lib/guides";
 import { coreServices, siteConfig } from "@/lib/site-config";
 
@@ -17,7 +18,7 @@ const staticPublicRoutes = [
   "/terms",
 ] as const;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (process.env.VERCEL_ENV === "preview" || !siteConfig.configuredUrl) {
     return [];
   }
@@ -41,7 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticEntries,
     ...serviceEntries,
-    ...projects.map((project) => ({ url: baseUrl + "/portfolio/" + project.slug })),
+    ...(await publishedSlugs()).map((project) => ({
+      url: baseUrl + "/portfolio/" + project.slug,
+    })),
     ...guides.map((guide) => ({ url: baseUrl + "/insights/" + guide.slug })),
   ];
 }

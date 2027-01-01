@@ -1,5 +1,9 @@
 # Project Status — DataVerse Technologies
 
+## Phase 2 release candidate, 2027-01-01
+
+The owner requested deployment. The working branch includes a MongoDB-backed inbox and notification outbox, private owner authentication, audit history, settings, media processing and portfolio publishing. See [setup and release checks](../docs/34-operations.md). No production configuration or release has been performed. The deployed Contact form remains on the earlier draft-only release. Provider credentials, private scanner, staging checks, real project links and retention approval remain outstanding.
+
 **Contact form approved for production, 2027-01-01**
 
 The shared project brief accepts an optional mobile number. The browser and server check its format. The number appears in the manual email or WhatsApp draft only when provided. The server does not store it.

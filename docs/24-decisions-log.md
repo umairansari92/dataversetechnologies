@@ -1,5 +1,9 @@
 # 24 — Architecture & Decisions Log
 
+## ADR-009. Owner operations, 2027-01-01
+
+The Phase 2 directive authorizes the existing Next.js backend, MongoDB replica-set transactions, Zod, opaque sessions, Resend and Cloudinary. This supersedes the draft-only scope for local implementation. The browser sends bounded image bytes to a server-side scanner before the Cloudinary SDK signs the cleaned output. The project policy requires the scan before storage. No browser signature endpoint or unsigned preset is available. A separate provider account and launch approval are still required. See [operations](34-operations.md).
+
 ## Purpose
 
 Tracks **confirmed**, **recommended**, **pending**, and **rejected** decisions so nothing is assumed or silently changed.

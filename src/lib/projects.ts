@@ -1,3 +1,4 @@
+// Historical catalog for one-time import and regression tests only.
 export type Project = {
   slug: string;
   title: string;

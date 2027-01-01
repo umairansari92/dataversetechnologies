@@ -7,7 +7,7 @@ Defines what is in scope, out of scope, and deferred so development stays focuse
 ## Current Phase Status
 
 - Public site, interactive demonstrations and inquiry draft review are implemented.
-- Protected access and media policies run against test adapters only. Live identity, lead delivery, database, admin dashboard and CMS remain pending.
+- The owner dashboard, inquiry storage and project CMS are implemented locally. See [operations](34-operations.md) for pending provider setup.
 
 ## Public website pages
 
