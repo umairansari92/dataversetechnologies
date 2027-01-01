@@ -8,6 +8,7 @@ Tracks planned, legacy, and pending third-party integrations. **Do not install o
 | ------------------------------------- | ------------------------------ | ----------------------------------------- | ---------------------------------------------- |
 | **MongoDB Atlas**                     | Primary database               | Gateway installed, Atlas pending          | Schema drafted in `09-database-schema.md`      |
 | **Cloudinary**                        | Media upload & optimization    | Installed, live test pending              | Signed/validated uploads only                  |
+| **Gmail SMTP**                        | Owner inquiry notifications    | Transport tested with simulated responses | Dedicated App Password, exclusive with Resend  |
 | **Resend**                            | Inquiry notification emails    | Outbox implemented                        | Verified sender required                       |
 | **Google Analytics (`G-0K5EEQB813`)** | Traffic analytics              | Found in `legacy/` — **Pending decision** | Confirm whether to retain; load lazily         |
 | **Tawk.to Live Chat**                 | Live visitor chat widget       | Found in `legacy/` — **Pending decision** | Confirm whether to retain; evaluate perf/UX    |

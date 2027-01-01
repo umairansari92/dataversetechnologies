@@ -8,12 +8,12 @@ import { logEvent, reject } from "../db";
 import { views } from "../services/project-views";
 import { authorizedWrite, owner } from "../security/owner";
 import { protectedData } from "./guard";
-import { imageLimit } from "../config";
+import { uploadLimit } from "../config";
 import { projectList, type Search } from "./queries";
 
 export async function projectEditor(id: string) {
   const { records } = await protectedData("projects");
-  if (id === "new") return { project: null, limit: imageLimit() };
+  if (id === "new") return { project: null, limit: uploadLimit() };
   if (!z.uuid().safeParse(id).success) notFound();
   const item = await records.projects.findOne({
     _id: id,
@@ -23,7 +23,7 @@ export async function projectEditor(id: string) {
   const [project] = await views(records, [item], 900);
   if (!project || project.images.length !== item.images.length)
     throw Error("Restore image configuration before editing");
-  return { project, limit: imageLimit() };
+  return { project, limit: uploadLimit() };
 }
 export async function library(search: Search) {
   const { records } = await protectedData("projects");

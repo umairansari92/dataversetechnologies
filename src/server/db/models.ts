@@ -50,6 +50,7 @@ export type Delivery = Stamped & {
   nextAttempt: Date;
   lastAttemptAt?: Date;
   firstAttemptAt?: Date;
+  provider?: "gmail" | "resend";
   providerId?: string;
 };
 export type EventLog = {

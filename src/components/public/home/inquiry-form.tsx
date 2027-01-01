@@ -40,13 +40,21 @@ const fields = [
   { key: "description", title: "Project description" },
 ] as const;
 
-function Review({ inquiry, edit }: { inquiry: Inquiry; edit: () => void }) {
+function Review({
+  inquiry,
+  edit,
+  direct,
+}: {
+  inquiry: Inquiry;
+  edit: () => void;
+  direct: boolean;
+}) {
   const draft = composeDraft(inquiry);
   const [sending, setSending] = useState(false);
   const [received, setReceived] = useState(false);
   const [issue, setIssue] = useState("");
   async function send() {
-    if (sending || received) return;
+    if (!direct || sending || received) return;
     setSending(true);
     setIssue("");
     try {
@@ -91,7 +99,9 @@ function Review({ inquiry, edit }: { inquiry: Inquiry; edit: () => void }) {
         Your draft is ready. Nothing has been sent.
       </p>
       <p className="lead">
-        Send your inquiry directly to DataVerse, or use email or WhatsApp instead.
+        {direct
+          ? "Send your inquiry directly to DataVerse, or use email or WhatsApp instead."
+          : "Open your draft in email or WhatsApp, then send it from there."}
       </p>
       <p
         className="border-foreground/20 bg-foreground/5 my-5 max-h-[32dvh] overflow-auto rounded-xl border p-5 [overflow-wrap:anywhere] whitespace-pre-wrap"
@@ -105,16 +115,18 @@ function Review({ inquiry, edit }: { inquiry: Inquiry; edit: () => void }) {
         </p>
       )}
       <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          className="action primary"
-          onClick={send}
-          disabled={sending}
-        >
-          {sending ? "Sending…" : "Send inquiry"} <ArrowRight aria-hidden="true" />
-        </button>
+        {direct && (
+          <button
+            type="button"
+            className="action primary"
+            onClick={send}
+            disabled={sending}
+          >
+            {sending ? "Sending…" : "Send inquiry"} <ArrowRight aria-hidden="true" />
+          </button>
+        )}
         <a
-          className="action"
+          className={direct ? "action" : "action primary"}
           href={
             "mailto:" + contact.email + "?subject=Project%20inquiry&body=" + encoded
           }
@@ -141,6 +153,7 @@ function Review({ inquiry, edit }: { inquiry: Inquiry; edit: () => void }) {
 
 export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
   const prefix = useId();
+  const [direct, setDirect] = useState(false);
   const [draft, setDraft] = useState<Inquiry | null>(null);
   const [errors, setErrors] = useState<Issues>({});
   const [pending, setPending] = useState(false);
@@ -196,6 +209,7 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
         body.data.valid !== true
       )
         throw new Error("Unexpected response");
+      setDirect(response.headers.get("X-Inquiry-Delivery") === "direct");
       setDraft(result.inquiry);
     } catch {
       if (!controller.signal.aborted)
@@ -211,6 +225,7 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
     <div>
       {draft && (
         <Review
+          direct={direct}
           inquiry={draft}
           edit={() => {
             setDraft(null);
@@ -287,8 +302,8 @@ export function InquiryForm({ division }: { division?: ServiceDivisionId }) {
           })}
         </fieldset>
         <p className="text-muted my-4 text-sm leading-relaxed">
-          Review your details first. We save your brief when you choose Send inquiry.
-          Leave out passwords and sensitive details.{" "}
+          We check your draft without saving it. You choose how to send it. Leave out
+          passwords and sensitive details.{" "}
           <Link href="/privacy-policy" className="underline">
             Privacy
           </Link>

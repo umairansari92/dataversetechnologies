@@ -1,4 +1,4 @@
-// Historical catalog for one-time import and regression tests only.
+// Retain approved public work until the owner activates the published database catalog.
 export type Project = {
   slug: string;
   title: string;

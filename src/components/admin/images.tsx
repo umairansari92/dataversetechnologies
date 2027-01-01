@@ -105,6 +105,7 @@ export function Images({
     update(reordered);
   }
   function chooser(index?: number) {
+    if (!limit) return null;
     return (
       <label className="filepick">
         {index === undefined ? "Add images" : "Replace"}
@@ -126,10 +127,17 @@ export function Images({
         <h2>Project images · {images.length} of 5</h2>
         {images.length < MAX_IMAGES && chooser()}
       </div>
-      <p>
-        JPEG, PNG, WebP or AVIF. Up to {Math.round(limit / 1024)} KB and 8 megapixels
-        per image. Save within one hour to keep new uploads.
-      </p>
+      {limit ? (
+        <p>
+          JPEG, PNG, WebP or AVIF. Up to {Math.round(limit / 1024)} KB and 8 megapixels
+          per image. Save within one hour to keep new uploads.
+        </p>
+      ) : (
+        <p>
+          Uploads are unavailable until image storage and scanning are configured. You
+          can still save your project.
+        </p>
+      )}
       {images.map((image, index) => (
         <div className="image-row" key={image.id}>
           <Image unoptimized src={image.url} alt={image.alt} width={160} height={100} />

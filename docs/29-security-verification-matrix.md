@@ -6,6 +6,8 @@ The following local checks supersede the earlier adapter-only status. Production
 
 | Boundary            | Evidence                                                                                                                                      | Remaining verification                                          |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Setup               | Public draft checks without storage, four project links, blocked direct intake and disabled workspace without activation                      | Confirm preview and production defaults                         |
+| Gmail               | Simulated SMTP rejection, retry, timeout, interrupted lease, fixed recipient and mixed configuration rejection                                | Verify mailbox access and delivery on isolated staging          |
 | Identity and writes | Real loopback replica set, role, deactivation, revision change, MFA reuse, logout, expiration, cross-origin denial and fresh session tests    | Hosted login, production network grants, incident recovery      |
 | Contact             | Concurrent duplicate protection, persistent inquiry after provider error, retry claim and idempotency tests                                   | Verified domain, delivery and retention                         |
 | Media               | Byte limits, signature and format, scan rejection, re-encoding, managed path, SDK response validation, cleanup and five-image database checks | Live ClamAV configuration, Cloudinary storage, CDN invalidation |

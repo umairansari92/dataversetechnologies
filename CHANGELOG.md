@@ -4,7 +4,8 @@
 
 - Added persistence after explicit inquiry submission, notification retries, private notes and search.
 - Added owner provisioning, mandatory second factor for passwords, device passkey support, revocable sessions and activity history.
-- Added project management, signed image processing and published-only portfolio pages. The historical examples are excluded from production queries.
+- Added project management, signed image processing and published-only portfolio pages. The original portfolio remains public until CMS activation.
+- Kept manual inquiry drafts in setup mode and added private import mode. Added Gmail notifications with a dedicated App Password and safeguards for unconfirmed SMTP attempts.
 
 All notable changes to the DataVerse Technologies platform are documented in this file.
 

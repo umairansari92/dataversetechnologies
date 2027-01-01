@@ -7,6 +7,7 @@ import {
   success,
   throttle,
 } from "@/server/bff/operations";
+import { workspaceEnabled } from "@/server/config";
 import { sessionCookie } from "@/server/security/access";
 import { signOut, login, invalidLogin, authorizedWrite } from "@/server/security/owner";
 import { challenge, authenticateKey, registerKey } from "@/server/security/passkeys";
@@ -24,6 +25,7 @@ export async function POST(
     const { action } = await context.params;
     const body = await jsonRequest(request, "sessions", 30, 32768);
     if (body instanceof Response) return body;
+    if (!workspaceEnabled()) return failure(503, "UNAVAILABLE");
     const token = request.cookies.get(sessionCookie)?.value;
     const origin = request.headers.get("origin");
     if (!origin) return failure(403, "ORIGIN_REJECTED");

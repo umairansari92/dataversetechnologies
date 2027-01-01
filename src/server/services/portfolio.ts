@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
-import { hasDatabase } from "../config";
+import { cmsPublished, workspaceEnabled } from "../config";
+import { initialCatalog } from "./initial-catalog";
 import { tables } from "../db";
 import { views } from "./project-views";
 import { preferences, defaults } from "@/lib/cms";
@@ -11,13 +12,26 @@ const visible = {
   publishedAt: { $type: "date" as const },
 };
 export const publishedProject = cache(async (slug: string) => {
-  if (!hasDatabase() || !/^[a-z0-9-]{1,96}$/.test(slug)) return null;
+  if (!/^[a-z0-9-]{1,96}$/.test(slug)) return null;
+  if (!cmsPublished())
+    return initialCatalog.find((project) => project.slug === slug) ?? null;
+  if (!workspaceEnabled()) return null;
   const records = await tables();
   const project = await records.projects.findOne({ ...visible, slug });
   return project ? (await views(records, [project], 1500))[0] : null;
 });
 export async function publishedProjects(all: boolean, page: number) {
-  if (!hasDatabase()) return { selected: [], more: false };
+  if (!cmsPublished()) {
+    const catalog = all
+      ? initialCatalog
+      : initialCatalog.filter((project) => project.isFeatured);
+    const size = all ? 12 : defaults.featuredLimit;
+    return {
+      selected: catalog.slice((page - 1) * size, page * size),
+      more: all && catalog.length > page * size,
+    };
+  }
+  if (!workspaceEnabled()) return { selected: [], more: false };
   const records = await tables();
   const settings = await records.settings.findOne({ _id: "default" });
   const limit = all
@@ -37,7 +51,8 @@ export async function publishedProjects(all: boolean, page: number) {
   };
 }
 export async function publishedSlugs() {
-  if (!hasDatabase()) return [];
+  if (!cmsPublished()) return initialCatalog.map(({ slug }) => ({ slug }));
+  if (!workspaceEnabled()) return [];
   return (await tables()).projects
     .find(visible, { projection: { _id: 0, slug: 1 } })
     .limit(49000)

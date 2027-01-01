@@ -18,7 +18,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  serverExternalPackages: ["@node-rs/argon2", "mongodb", "cloudinary"],
+  serverExternalPackages: ["@node-rs/argon2", "mongodb", "cloudinary", "nodemailer"],
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],

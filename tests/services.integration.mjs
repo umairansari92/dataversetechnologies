@@ -200,3 +200,110 @@ test("Abandoned media cleanup retries failures without touching attached images"
   assert.ok(await records.assets.findOne({ _id: kept }));
   await records.assets.deleteOne({ _id: kept });
 });
+
+test("Google notifications use a fixed TLS server, reject mixed credentials and avoid uncertain resends", async (context) => {
+  const { default: nodemailer } = await import("nodemailer");
+  const { mailConfig } = await import("../src/server/config.ts");
+  const records = await tables();
+  const sender = "sender@example.test";
+  const key = randomBytes(8).toString("hex");
+  const fields = [
+    "GMAIL_USER",
+    "GMAIL_APP_PASSWORD",
+    "CONTACT_NOTIFICATION_EMAIL",
+    "RESEND_FROM_EMAIL",
+    "RESEND_API_KEY",
+  ];
+  const original = fields.map((field) => process.env[field]);
+  const calls = [];
+  const ids = [];
+  context.after(async () => {
+    fields.forEach((field, index) => {
+      if (original[index] === undefined) delete process.env[field];
+      else process.env[field] = original[index];
+    });
+    await records.leads.deleteMany({ _id: { $in: ids } });
+    await records.deliveries.deleteMany({ _id: { $in: ids } });
+  });
+  const makeRecord = async (state = {}) => {
+    const id = randomUUID();
+    ids.push(id);
+    const now = new Date();
+    await records.leads.insertOne({
+      _id: id,
+      fullName: "Test Visitor",
+      email: "visitor@example.test",
+      createdAt: now,
+      description: "Help with our software.",
+      interest: "AI Solutions",
+      mobileNumber: "+1 202 555 0123",
+    });
+    await records.deliveries.insertOne({
+      _id: id,
+      status: "pending",
+      nextAttempt: now,
+      attempts: 0,
+      createdAt: now,
+      updatedAt: now,
+      ...state,
+    });
+    return id;
+  };
+  process.env.GMAIL_USER = sender;
+  process.env.CONTACT_NOTIFICATION_EMAIL = sender;
+  process.env.RESEND_FROM_EMAIL = "";
+  process.env.RESEND_API_KEY = "";
+  assert.equal(mailConfig().success, false);
+  process.env.GMAIL_APP_PASSWORD = key.match(/.{4}/g).join(" ");
+  process.env.RESEND_FROM_EMAIL = sender;
+  assert.equal(mailConfig().success, false);
+  process.env.RESEND_FROM_EMAIL = "";
+  assert.equal(mailConfig().data.provider, "gmail");
+  let closed = 0;
+  context.mock.method(nodemailer, "createTransport", (settings) => ({
+    close() {
+      closed += 1;
+    },
+    async sendMail(message) {
+      calls.push({ settings, message });
+      if (calls.length === 1)
+        throw Object.assign(new Error("Rejected"), { responseCode: 451 });
+      if (calls.length === 2) return { accepted: [sender], rejected: [] };
+      throw Object.assign(new Error("Timeout"), { code: "ETIMEDOUT" });
+    },
+  }));
+  const id = await makeRecord();
+  const status = async (key) => (await records.deliveries.findOne({ _id: key })).status;
+  const retry = (key) => deliver(key, sendNotification, true);
+  assert.equal(await deliver(id), false);
+  assert.equal(await status(id), "failed");
+  assert.equal(await retry(id), true);
+  assert.equal(await status(id), "sent");
+  const { settings, message } = calls[0];
+  assert.equal(settings.host, "smtp.gmail.com");
+  assert.equal(settings.port, 465);
+  assert.ok(settings.secure && settings.tls.rejectUnauthorized);
+  assert.ok(settings.disableFileAccess && settings.disableUrlAccess);
+  assert.deepEqual(settings.auth, { user: sender, pass: key });
+  assert.equal(message.to, sender);
+  assert.equal(message.from, sender);
+  assert.equal(message.messageId, calls[1].message.messageId);
+  assert.ok(
+    message.text.includes("visitor@example.test") &&
+      message.text.includes("+1 202 555 0123"),
+  );
+  assert.ok(!message.text.includes(key));
+  const timeout = await makeRecord();
+  assert.equal(await deliver(timeout), false);
+  assert.equal(await status(timeout), "uncertain");
+  assert.equal(await retry(timeout), false);
+  const interrupted = await makeRecord({
+    status: "sending",
+    attempts: 1,
+    provider: "gmail",
+  });
+  assert.equal(await deliver(interrupted), false);
+  assert.equal(await status(interrupted), "uncertain");
+  assert.equal(calls.length, 3);
+  assert.equal(closed, 3);
+});

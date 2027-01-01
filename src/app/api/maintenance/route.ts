@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { drainNotifications } from "@/server/integrations/notifications";
 import { cleanAssets } from "@/server/services/cleanup";
+import { workspaceEnabled, acceptsInquiries } from "@/server/config";
 import { failure } from "@/server/bff/request";
 import { operationFailure, success } from "@/server/bff/operations";
 export const maxDuration = 60;
@@ -16,7 +17,8 @@ export async function GET(request: Request) {
   )
     return failure(401, "DENIED");
   try {
-    await Promise.all([drainNotifications(), cleanAssets()]);
+    if (!workspaceEnabled()) return failure(503, "UNAVAILABLE");
+    await Promise.all([acceptsInquiries() && drainNotifications(), cleanAssets()]);
     return success({ processed: true });
   } catch (error) {
     return operationFailure(error);

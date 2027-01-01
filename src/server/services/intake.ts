@@ -3,9 +3,11 @@ import { randomUUID } from "node:crypto";
 import { MongoServerError } from "mongodb";
 import { digest, throttle } from "../bff/operations";
 import { reject, tables, transaction } from "../db";
+import { acceptsInquiries } from "../config";
 import { parseInquiry } from "./inquiries";
 
 export async function recordInquiry(candidate: unknown, address: string) {
+  if (!acceptsInquiries()) reject(503, "UNAVAILABLE");
   const inquiry = parseInquiry(candidate);
   if (!inquiry || (inquiry.description.match(/https?:\/\//gi)?.length ?? 0) > 5)
     reject(422, "VALIDATION_ERROR");

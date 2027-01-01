@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { sendGmail, UnconfirmedDelivery } from "./gmail.ts";
 import { mailConfig } from "../config.ts";
 import { tables } from "../db/index.ts";
 import type { Lead } from "../db/models.ts";
@@ -28,6 +29,10 @@ export async function sendNotification(lead: Lead) {
   const config = mailConfig();
   if (!config.success) throw new Error("Email not configured");
   const { key, from, to } = config.data;
+  const subject = "New Project Inquiry | DataVerse Technologies";
+  const text = message(lead);
+  if (config.data.provider === "gmail")
+    return sendGmail(config.data, lead._id, subject, text);
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     redirect: "error",
@@ -41,8 +46,8 @@ export async function sendNotification(lead: Lead) {
     body: JSON.stringify({
       from,
       to: [to],
-      subject: "New Project Inquiry | DataVerse Technologies",
-      text: message(lead),
+      subject,
+      text,
     }),
   });
   if (!response.ok) throw new Error("Email provider rejected notification");
@@ -72,7 +77,7 @@ export async function deliver(id: string, send = sendNotification, manual = fals
         nextAttempt: new Date(now.getTime() + 60000),
       },
     },
-    { returnDocument: "after" },
+    { returnDocument: "before" },
   );
   if (!delivery) return false;
   const claim = { _id: id, status: "sending" as const, updatedAt: now };
@@ -89,7 +94,13 @@ export async function deliver(id: string, send = sendNotification, manual = fals
       },
     });
   };
+  // SMTP cannot deduplicate a second attempt after a worker interrupted mid-send.
+  if (delivery.provider === "gmail" && delivery.status === "sending") {
+    await finish("uncertain");
+    return false;
+  }
   if (
+    delivery.provider !== "gmail" &&
     delivery.firstAttemptAt &&
     now.getTime() - delivery.firstAttemptAt.getTime() >= windowMs
   ) {
@@ -101,23 +112,39 @@ export async function deliver(id: string, send = sendNotification, manual = fals
     await finish("disabled");
     return false;
   }
-  if (send === sendNotification && !mailConfig().success) {
+  const config = mailConfig();
+  if (send === sendNotification && !config.success) {
     await finish("failed");
+    return false;
+  }
+  const provider = config.data?.provider ?? "resend";
+  if (delivery.attempts && (delivery.provider ?? "resend") !== provider) {
+    await finish("uncertain");
     return false;
   }
   const reservation = await deliveries.updateOne(claim, {
     $inc: { attempts: 1 },
-    $set: { lastAttemptAt: now, firstAttemptAt: delivery.firstAttemptAt ?? now },
+    $set: {
+      provider,
+      lastAttemptAt: now,
+      firstAttemptAt: delivery.firstAttemptAt ?? now,
+    },
   });
   if (!reservation.matchedCount) return false;
+  let providerId: string;
   try {
-    const providerId = await send(lead);
-    await finish("sent", providerId);
-    return true;
-  } catch {
-    await finish(delivery.attempts + 1 >= deliveryLimit ? "uncertain" : "failed");
+    providerId = await send(lead);
+  } catch (error) {
+    await finish(
+      error instanceof UnconfirmedDelivery || delivery.attempts + 1 >= deliveryLimit
+        ? "uncertain"
+        : "failed",
+    );
     return false;
   }
+  // If persistence fails after acceptance, let lease recovery handle the outcome.
+  await finish("sent", providerId);
+  return true;
 }
 export async function drainNotifications() {
   // Do not loop over records when no provider is configured.

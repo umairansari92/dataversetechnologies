@@ -2,7 +2,7 @@
 
 ## Operations workspace release candidate (2027-01-01)
 
-The owner requested rollout of the Phase 2 inbox and portfolio CMS on `feat/operations-cms`. Treat a successful build as a preview until [the target checks](../docs/34-operations.md) pass. Confirm isolated staging storage, backup and recovery, an active owner and provider tests. Verify the existing public portfolio links against the approved published records before switching traffic. Test a submission, an owner sign-in, a publication and an unpublish on staging. Smoke check public routes and private access after promotion. Roll back the application to `f3dbbdb` if needed and retain the database and pending notifications for reconciliation.
+The owner requested a setup deployment without credentials. Verify the four public projects, manual draft review and inactive sign-in. The owner will add the settings directly. Keep data collection and the CMS disabled until [the target checks](../docs/34-operations.md) pass. Confirm isolated staging storage, backup and recovery, an active owner and provider tests. Verify the existing public portfolio links against the approved published records before switching traffic. Test a submission, an owner sign-in, a publication and an unpublish on staging. Smoke check public routes and private access after promotion. Roll back the application to `f3dbbdb` if needed and retain the database and pending notifications for reconciliation.
 
 ## Optional mobile number (2027-01-01)
 

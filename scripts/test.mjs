@@ -17,6 +17,7 @@ const endpoint = "127.0.0.1:" + port;
 const uri = "mongodb://" + endpoint + "/";
 const environment = {
   ...process.env,
+  DATAVERSE_MODE: "active",
   MONGODB_URI: uri + "?replicaSet=dvtest",
   MONGODB_DATABASE: "dvtest",
   MFA_ENCRYPTION_KEY: randomBytes(32).toString("base64"),
@@ -27,6 +28,8 @@ environment.TEST_OWNER_PASSWORD = randomBytes(32).toString("hex");
 environment.TEST_OTP = randomBytes(20).toString("hex");
 environment.TEST_RECOVERY = randomBytes(16).toString("hex");
 for (const key of [
+  "GMAIL_USER",
+  "GMAIL_APP_PASSWORD",
   "RESEND_API_KEY",
   "RESEND_FROM_EMAIL",
   "CONTACT_NOTIFICATION_EMAIL",

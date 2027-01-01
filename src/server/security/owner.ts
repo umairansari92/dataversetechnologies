@@ -3,6 +3,7 @@ import type { ClientSession } from "mongodb";
 import { accessControl, type SessionStore } from "./access";
 import { tables, transaction, reject, logEvent } from "../db";
 import type { Tables } from "../db/models";
+import { workspaceEnabled } from "../config";
 import { throttle } from "../bff/operations";
 import { comparePassword, verifyFactor } from "./credentials";
 
@@ -76,7 +77,7 @@ export async function owner(
   fresh = false,
   session?: ClientSession,
 ) {
-  if (!token) reject(401, "LOGIN_REQUIRED");
+  if (!token || !workspaceEnabled()) reject(401, "LOGIN_REQUIRED");
   const records = await tables();
   const identity = await accessControl(sessionStore(records, session)).current(token);
   if (

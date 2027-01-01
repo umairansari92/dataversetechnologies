@@ -1,7 +1,30 @@
 import "server-only";
 import { z } from "zod";
 
-export const hasDatabase = () => !!process.env.MONGODB_URI;
+// Adding credentials alone must never replace the catalog or start collecting data.
+export const cmsPublished = () => process.env.DATAVERSE_MODE === "active";
+export function workspaceEnabled() {
+  if (!cmsPublished() && process.env.DATAVERSE_MODE !== "admin") return false;
+  try {
+    databaseConfig();
+    encryptionKey();
+    return true;
+  } catch {
+    return false;
+  }
+}
+export const acceptsInquiries = () => cmsPublished() && workspaceEnabled();
+
+export function uploadLimit() {
+  try {
+    cloudConfig();
+    scanConfig();
+    return imageLimit();
+  } catch {
+    return 0;
+  }
+}
+
 export function databaseConfig() {
   const uri = process.env.MONGODB_URI ?? "";
   const local =
@@ -27,11 +50,36 @@ export function encryptionKey() {
   return key;
 }
 export function mailConfig() {
+  const to = process.env.CONTACT_NOTIFICATION_EMAIL;
+  const gmail = !!(process.env.GMAIL_USER || process.env.GMAIL_APP_PASSWORD);
+  const resend = !!(process.env.RESEND_FROM_EMAIL || process.env.RESEND_API_KEY);
+  // Reject mixed settings rather than silently selecting a provider.
+  if (gmail) {
+    return z
+      .strictObject({
+        provider: z.literal("gmail"),
+        from: z.email(),
+        to: z.email(),
+        key: z.string().regex(/^[a-zA-Z0-9]{16}$/),
+      })
+      .safeParse({
+        provider: "gmail",
+        from: process.env.GMAIL_USER,
+        to,
+        key: resend ? undefined : process.env.GMAIL_APP_PASSWORD?.replaceAll(" ", ""),
+      });
+  }
   return z
-    .strictObject({ from: z.email(), to: z.email(), key: z.string().trim().min(10) })
+    .strictObject({
+      provider: z.literal("resend"),
+      from: z.email(),
+      to: z.email(),
+      key: z.string().trim().min(10),
+    })
     .safeParse({
+      provider: "resend",
       from: process.env.RESEND_FROM_EMAIL,
-      to: process.env.CONTACT_NOTIFICATION_EMAIL,
+      to,
       key: process.env.RESEND_API_KEY,
     });
 }
