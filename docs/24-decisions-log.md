@@ -1,5 +1,11 @@
 # 24 — Architecture & Decisions Log
 
+## ADR-012. Publish portfolio records independently of inquiry storage, 2027-01-02
+
+The owner will add projects individually. This supersedes the static catalog and private import behavior in ADR-010. Both configured `admin` and `active` deployments serve only published, dated, non-deleted database projects. Drafts and archives stay private. The homepage additionally requires a featured flag, with a four-project maximum. Setup has no portfolio records. Empty lists omit the section and keep working software demonstrations available.
+
+This change performs no import or database writes. It leaves direct inquiry storage restricted to `active`. Review any existing published records before deploying in `admin` mode.
+
 ## ADR-011. Reconstruct owner portfolio images, 2027-01-02
 
 At the owner's request, replace the external scanner in ADR-009 only for `POST /api/admin/projects/[id]/images`. No public or document uploads are authorized. Keep originals in bounded request memory. Reject format mismatches, invalid containers, animations and excessive dimensions. Use Sharp to decode to raw pixels and encode a new static WebP. Check the result before signed, authenticated storage. See [upload policy](12-security-policy.md) and [limits](34-operations.md).

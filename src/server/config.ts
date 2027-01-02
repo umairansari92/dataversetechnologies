@@ -1,10 +1,10 @@
 import "server-only";
 import { z } from "zod";
 
-// Adding credentials alone must never replace the catalog or start collecting data.
-export const cmsPublished = () => process.env.DATAVERSE_MODE === "active";
+// Both workspace modes publish approved projects. Only active mode accepts inquiries.
 export function workspaceEnabled() {
-  if (!cmsPublished() && process.env.DATAVERSE_MODE !== "admin") return false;
+  const mode = process.env.DATAVERSE_MODE;
+  if (mode !== "active" && mode !== "admin") return false;
   try {
     databaseConfig();
     encryptionKey();
@@ -13,7 +13,8 @@ export function workspaceEnabled() {
     return false;
   }
 }
-export const acceptsInquiries = () => cmsPublished() && workspaceEnabled();
+export const acceptsInquiries = () =>
+  process.env.DATAVERSE_MODE === "active" && workspaceEnabled();
 
 export function uploadLimit() {
   try {

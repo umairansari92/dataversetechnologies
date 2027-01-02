@@ -4,17 +4,25 @@ import { randomUUID, createHash } from "node:crypto";
 import sharp from "sharp";
 import { accessControl } from "../src/server/security/access.ts";
 import { draftMedia, mediaLimit } from "../src/server/services/media.ts";
-import { featuredProjects, projects } from "../src/lib/projects.ts";
+import { pageHtml } from "./site.mjs";
 
-test("Only four featured entries appear when the catalog grows", () => {
-  const catalog = [...projects, ...projects, ...projects];
-  assert.equal(featuredProjects(catalog).length, 4);
-  assert.equal(
-    featuredProjects(catalog.map((project) => ({ ...project, featured: false })))
-      .length,
-    0,
-  );
-  assert.equal(catalog.length, 12);
+test("The homepage shows only the first four featured records and the library paginates", async () => {
+  const homepage = await pageHtml("/");
+  const library = await pageHtml("/portfolio");
+  const links = (html) =>
+    [...html.matchAll(/href="\/portfolio\/([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(links(homepage), [
+    "fixture-b",
+    "fixture-c",
+    "fixture-d",
+    "fixture-e",
+  ]);
+  assert.equal(links(library).length, 12);
+  assert.ok(links(library).includes("fixture-a"));
+  assert.ok(library.includes('href="/portfolio?page=2#work"'));
+  const next = await pageHtml("/portfolio?page=2");
+  assert.ok(links(next).includes("fixture-m"));
+  assert.ok(next.includes('href="/portfolio?page=1#work"'));
 });
 
 function fixture() {

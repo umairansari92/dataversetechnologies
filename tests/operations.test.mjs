@@ -280,7 +280,7 @@ test("Only an authorized owner can stage a new WebP through the real project ima
   const { Writable } = await import("node:stream");
   const { default: https } = await import("node:https");
   const account = await users.findOne({ role: "owner" });
-  const project = await database.collection("projects").findOne({ slug: "cvifypro" });
+  const project = await database.collection("projects").findOne({ slug: "fixture-a" });
   const assets = database.collection("media_assets");
   const token = randomBytes(32).toString("base64url");
   const sessionId = createHash("sha256").update(token).digest("hex");

@@ -3,7 +3,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { HeroSection } from "@/components/public/hero-section";
 import { ServicesSection } from "@/components/public/services-section";
 import { Challenges } from "@/components/public/business/challenges";
-import { Work } from "@/components/public/business/work";
+import { FeaturedWork } from "@/components/public/business/work";
 import {
   Why,
   Industries,
@@ -60,7 +60,7 @@ export default async function HomePage() {
       <HeroSection />
       <ServicesSection />
       <Challenges />
-      <Work />
+      <FeaturedWork />
       <Why />
       <ProcessSection />
       <Industries />

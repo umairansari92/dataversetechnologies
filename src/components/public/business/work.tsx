@@ -1,20 +1,26 @@
 import Link from "next/link";
+import type { ProjectView } from "@/lib/cms";
 import { ProjectCover } from "./project-cover";
 import { ArrowUpRight } from "lucide-react";
 import { publishedProjects } from "@/server/services/portfolio";
 import styles from "./work.module.css";
 
-export async function Work({
-  all = false,
-  page = 1,
+export async function FeaturedWork() {
+  const { selected } = await publishedProjects(false, 1);
+  return <Work projects={selected} />;
+}
+
+export function Work({
+  projects,
+  page,
+  more = false,
 }: {
-  all?: boolean;
+  projects: ProjectView[];
   page?: number;
+  more?: boolean;
 }) {
-  const { selected, more } = await publishedProjects(all, page).catch(() => {
-    console.error(JSON.stringify({ event: "portfolio.unavailable" }));
-    return { selected: [], more: false };
-  });
+  if (!projects.length) return null;
+  const all = page !== undefined;
   return (
     <section
       className={"frame " + styles.wrap}
@@ -31,36 +37,30 @@ export async function Work({
           </Link>
         )}
       </div>
-      {!selected.length && (
-        <p className="lead">
-          No projects to display here yet.{" "}
-          <Link href="/interactive-demos" className="underline">
-            Explore interactive demos
-          </Link>
-        </p>
-      )}
       <div className={styles.projects}>
-        {selected.map((project) => (
+        {projects.map((project) => (
           <article key={project.slug} className="reveal">
             <ProjectCover project={project} />
-            <p className={styles.category}>{project.category}</p>
-            <h3>{project.title}</h3>
-            <p className={styles.summary}>{project.tagline}</p>
-            <p className={styles.status}>{project.kind}</p>
-            <p className={styles.stack}>
-              {project.technologies.slice(0, 2).join(" · ")}
-            </p>
-            <Link
-              className="jump"
-              href={"/portfolio/" + project.slug}
-              aria-label={"View project, " + project.title}
-            >
-              View project <ArrowUpRight />
-            </Link>
+            <div className={styles.details}>
+              <p className={styles.category}>{project.category}</p>
+              <h3>{project.title}</h3>
+              <p className={styles.summary}>{project.tagline}</p>
+              <p className={styles.status}>{project.kind}</p>
+              <p className={styles.stack}>
+                {project.technologies.slice(0, 2).join(" · ")}
+              </p>
+              <Link
+                className="jump"
+                href={"/portfolio/" + project.slug}
+                aria-label={"View project, " + project.title}
+              >
+                View project <ArrowUpRight />
+              </Link>
+            </div>
           </article>
         ))}
       </div>
-      {all && (
+      {all && (page > 1 || more) && (
         <div className="actions">
           {page > 1 && (
             <Link className="action" href={"/portfolio?page=" + (page - 1) + "#work"}>
