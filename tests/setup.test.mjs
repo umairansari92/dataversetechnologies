@@ -25,13 +25,38 @@ async function manualOnly() {
   assert.equal(draft.status, 200);
   assert.equal(draft.headers.get("X-Inquiry-Delivery"), "manual");
   assert.equal((await post("/api/inquiries", example)).status, 503);
-  const portfolio = await pageHtml("/portfolio");
-  for (const slug of ["cvifypro", "nikhaar", "lifesync-hub", "edu-liaquatabad"]) {
-    assert.ok(portfolio.includes('href="/portfolio/' + slug + '"'));
-  }
-  assert.match(await pageHtml("/portfolio/nikhaar"), /src="\/work\/nikhaar\.webp"/);
 }
-test("Default setup keeps public work and draft review available without a database", async () => {
+
+async function noBuiltInProjects() {
+  const [home, portfolio, sitemap] = await Promise.all(
+    ["/", "/portfolio", "/sitemap.xml"].map(pageHtml),
+  );
+  for (const body of [home, portfolio, sitemap]) {
+    assert.doesNotMatch(
+      body,
+      /cvifypro|edu-liaquatabad|nikhaar|lifesync-hub|Ansari Cattle Farm|src="\/work\//i,
+    );
+  }
+  for (const slug of ["cvifypro", "nikhaar", "lifesync-hub", "edu-liaquatabad"]) {
+    assert.equal((await fetch(origin + "/portfolio/" + slug)).status, 404);
+  }
+  return { home, portfolio, sitemap };
+}
+
+test("Setup has no built-in projects, empty sections or missing section targets", async () => {
+  process.env.DATAVERSE_MODE = "setup";
+  const { home, portfolio, sitemap } = await noBuiltInProjects();
+  assert.doesNotMatch(
+    home + portfolio,
+    /id="work-heading"|href="#work"|href="\/portfolio\//,
+  );
+  assert.doesNotMatch(sitemap, /\/portfolio\//);
+  assert.match(portfolio, /href="#product-demos"/);
+  assert.match(portfolio, /id="product-demos"/);
+  assert.equal((await fetch(origin + "/portfolio/fixture-a")).status, 404);
+});
+
+test("Default setup keeps manual draft review available without a database", async () => {
   delete process.env.DATAVERSE_MODE;
   delete process.env.MONGODB_URI;
   await manualOnly();
@@ -43,7 +68,8 @@ test("Default setup keeps public work and draft review available without a datab
   const response = await fetch(origin + "/admin", { redirect: "manual" });
   assert.equal(response.headers.get("location"), "/admin/login");
 });
-test("Configuring credentials alone does not activate the CMS or accept inquiries", async () => {
+
+test("Admin mode publishes only database projects and keeps inquiries manual", async () => {
   process.env.MONGODB_URI = uri;
   process.env.DATAVERSE_MODE = "setup";
   await manualOnly();
@@ -51,16 +77,31 @@ test("Configuring credentials alone does not activate the CMS or accept inquirie
   process.env.DATAVERSE_MODE = "admin";
   await manualOnly();
   assert.match(await pageHtml("/admin/login"), /<form/);
+  const { home, portfolio, sitemap } = await noBuiltInProjects();
+  assert.ok(home.includes('href="/portfolio/fixture-b"'));
+  assert.ok(portfolio.includes('href="/portfolio/fixture-a"'));
+  if (
+    process.env.VERCEL_ENV === "production" &&
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+  )
+    assert.ok(sitemap.includes("/portfolio/fixture-a</loc>"));
+  const detail = await pageHtml("/portfolio/fixture-a");
+  assert.ok(detail.includes('href="https://example.test/fixture-a"'));
+  assert.equal((await fetch(origin + "/portfolio?page=9999")).status, 404);
+});
+
+test("Active mode retains database projects and enables direct intake only while configured", async () => {
+  process.env.MONGODB_URI = uri;
   process.env.DATAVERSE_MODE = "active";
   assert.equal(
     (await post("/api/drafts/validate", example)).headers.get("X-Inquiry-Delivery"),
     "direct",
   );
-  // The test migration supplies the same slug with a test-only URL and no cover.
-  const published = await pageHtml("/portfolio/nikhaar");
-  assert.ok(published.includes('href="https://example.test/nikhaar"'));
-  assert.ok(!published.includes("/work/nikhaar.webp"));
+  const published = await pageHtml("/portfolio/fixture-a");
+  assert.ok(published.includes('href="https://example.test/fixture-a"'));
+  assert.ok(!published.includes("/work/"));
   delete process.env.MONGODB_URI;
-  assert.equal((await fetch(origin + "/portfolio/nikhaar")).status, 404);
+  assert.equal((await fetch(origin + "/portfolio/fixture-a")).status, 404);
+  assert.doesNotMatch(await pageHtml("/"), /id="work-heading"/);
   assert.equal((await post("/api/inquiries", example)).status, 503);
 });

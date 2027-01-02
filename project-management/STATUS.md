@@ -1,5 +1,9 @@
 # Project Status — DataVerse Technologies
 
+## Owner-managed portfolio, 2027-01-02
+
+The owner can publish projects one at a time in `admin` mode without turning on direct inquiry storage. The homepage hides featured work until a project qualifies. Our Work keeps interactive demos available. No database migration or import is required for this change. See [ADR-012](../docs/24-decisions-log.md).
+
 ## Owner image processing, 2027-01-02
 
 The setup deployment uses [Sharp reconstruction](../docs/24-decisions-log.md) for owner project images. No separate scanner credentials are needed. Verify signed delivery and deletion with a dedicated Cloudinary environment before enabling real uploads.

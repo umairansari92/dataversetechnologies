@@ -203,7 +203,7 @@ test("Repeated submissions share a bounded request limit", async () => {
 
 test("Every rendered page has a fresh nonce and restrictive script policy", async () => {
   const nonces = new Set();
-  for (const path of ["/", "/", "/services", "/portfolio/nikhaar"]) {
+  for (const path of ["/", "/", "/services", "/portfolio/fixture-a"]) {
     const response = await fetch(origin + path);
     const policy = response.headers.get("content-security-policy");
     const nonce = policy?.match(/'nonce-([^']+)'/)?.[1];

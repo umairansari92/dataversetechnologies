@@ -1,5 +1,10 @@
 # Changelog
 
+## Owner-managed projects, 2027-01-02
+
+- Removed the bundled portfolio from public listings, detail routes and the sitemap. Only published records appear in `admin` and `active` modes.
+- Hide empty project sections. Interactive examples remain available independently of the catalog. Contact behavior is unchanged.
+
 ## Owner project images, 2027-01-02
 
 - Removed ClamAV setup for owner-only portfolio images. Sharp rebuilds a still WebP from validated pixels before signed storage. Input and output are capped at 2 MiB.

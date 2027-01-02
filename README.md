@@ -5,7 +5,7 @@
 
 DataVerse Technologies is a founder-led digital solutions company operated by Umair from Pakistan, serving clients internationally. This repository hosts the Next.js platform replacing the preserved legacy static portfolio (`legacy/`).
 
-> The public site and private workspace share one Next.js deployment. The default mode keeps the current portfolio and manual inquiry drafts. Set `DATAVERSE_MODE` only after reviewing the activation steps. See [operations setup](docs/34-operations.md) for migration, owner provisioning and provider requirements. See [project status](./project-management/STATUS.md).
+> The public site and private workspace share one Next.js deployment. The default mode offers demos and manual inquiry drafts. Only published database projects appear in `admin` and `active` modes. Direct inquiry submission requires `active`. Set `DATAVERSE_MODE` only after reviewing the activation steps. See [operations setup](docs/34-operations.md) for migration, owner provisioning and provider requirements. See [project status](./project-management/STATUS.md).
 
 ## Current Tech Stack
 

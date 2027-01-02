@@ -40,7 +40,7 @@ function ResumeCover() {
   return (
     <span aria-hidden="true" className={cn(styles.art, styles.product)}>
       <span className={styles.cvBrand}>
-        <span className={styles.cvMark}>C</span>CVifyPro
+        <span className={styles.cvMark}>R</span>Resume editor
       </span>
       <span className={styles.productView}>
         <span className={styles.miniSidebar}>
@@ -67,9 +67,9 @@ function FarmCover() {
         sizes="(max-width: 767px) 90vw, (max-width: 1280px) 46vw, 600px"
       />
       <span className={styles.farmTitle}>
-        Ansari
+        Farm
         <br />
-        Cattle Farm
+        visits
       </span>
       <span className={styles.farmChat}>
         <MessageCircle className="size-[3cqw]" />
@@ -139,7 +139,7 @@ function FarmDemo() {
   const [visit, setVisit] = useState<string[]>([]);
   const [animal, day, time] = visit;
   const prompt = !animal
-    ? "Welcome to Ansari Cattle Farm. What would you like to see?"
+    ? "What would you like to see on your visit?"
     : !day
       ? "When would you like to visit?"
       : !time
@@ -204,7 +204,7 @@ function FarmDemo() {
 export function ProjectDemo({ kind }: { kind: "resume" | "farm" }) {
   const [isOpen, setOpen] = useState(false);
   const isResume = kind === "resume";
-  const title = isResume ? "CVifyPro" : "Ansari Cattle Farm";
+  const title = isResume ? "Resume builder" : "Booking assistant";
   return (
     <div className="min-w-0">
       <button
@@ -218,7 +218,7 @@ export function ProjectDemo({ kind }: { kind: "resume" | "farm" }) {
             {title}
           </span>
           <span className="text-detail text-sm">
-            {isResume ? "Resume builder" : "AI booking assistant"}
+            {isResume ? "Try a layout" : "Plan a visit"}
           </span>
         </span>
       </button>

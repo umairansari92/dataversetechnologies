@@ -1,5 +1,9 @@
 # Release Notes
 
+## Database portfolio (2027-01-02)
+
+Confirm current published records are intended for public display in `admin` mode. Verify the homepage, Our Work, detail pages and sitemap against those records. Empty catalogs should have working demo links and no empty grids. Confirm contact stays manual in `admin`. No data migration or configuration change. An application rollback to `ff9492f` restores the previous static fallback and leaves database records intact.
+
 ## Owner project uploads (2027-01-02)
 
 Keep the current activation mode. No database changes. Confirm the public portfolio and admin access boundary. In isolated staging, check authorized upload of a still image, WebP delivery without metadata, rejection of a corrupt file and deletion. Check the [size limit](../docs/34-operations.md) before activation. To roll back, restore `7d13525` and leave uploads disabled unless the previous private scanner is configured.
